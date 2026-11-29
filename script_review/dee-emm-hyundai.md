@@ -74,3 +74,17 @@ Isiliye do-teen saal mein bechni hai, toh January ka wait samajh aata hai.
 Par gaadi lambe samay tak chalani hai, toh December mein lijiye, aur ek mahina pehle enjoy kijiye.
 Aur booking se pehle manufacturing month poochiye, kyunki gaadi ki umar wahi batata hai.
 Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo har saal "January mein lunga" bolta hai!
+
+## 2026-11-29 · Topic 2 rephrased (user: info correct, phrase it better)
+- Score: 9/10 (hook 9, idea 9, accuracy 9, flow 9, voice 9, CTA 9, shootability 9). 93 words.
+- Main fixes: hook names the real choice ("January ka wait karein?"); "resale pe kaam aata hai" instead of a
+  question-and-answer pair; "saalon tak saath rakhni hai" for the keep-long buyer.
+
+Script:
+Gaadi December mein lein ya January ka wait karein? Simple samajhiye.
+December mein registration hua, toh gaadi 2026 ki ginti mein aayegi.
+Aur ye saal resale pe kaam aata hai.
+Agar do-teen saal mein badalni hai, toh January ka wait theek hai.
+Lekin agar gaadi saalon tak saath rakhni hai, toh December mein lijiye, aur ek mahina pehle enjoy kijiye.
+Aur booking se pehle manufacturing month poochiye, kyunki gaadi ki umar wahi batata hai.
+Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo har saal "January mein lunga" bolta hai!
