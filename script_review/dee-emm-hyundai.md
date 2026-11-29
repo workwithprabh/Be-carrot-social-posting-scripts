@@ -38,3 +38,7 @@ Par der tak band hawa se fog aur neend aa sakti hai, isiliye beech-beech mein fr
 Bahar toh pollution hai? Isiliye cabin air filter zaroori hai, kyunki fresh air usi se aati hai.
 Ye jaldi bharta hai, toh service se pehle check karwaiye.
 Dee Emm Hyundai ke kisi bhi service centre aaiye, aur ye video us dost ko bhejiye jo recirculation kabhi band nahi karta.
+
+## 2026-11-29 · Topic 1: user chose the first version
+- User: "the previous script was okay, lets stick to that only". The doc now has the first (95-word) script; the NCR
+  rework above is not used.
