@@ -244,3 +244,15 @@ Dono chala ke dekhiye. Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo
 - Exter and BAYON MT vs iVT added to the doc, 29 Nov 2026 (doc now has 7 topics).
 
 - Daulatabad service: user confirmed pick-up and drop (29 Nov 2026); added to the doc as Topic 8. Score 9/10. Free or paid not stated in the script.
+
+## 2026-11-29 · BAYON MT vs iVT: line 3 rewritten (user: "a bit confusing")
+- Old line listed three situations then a fragment ("Na clutch, na baar-baar gear"). New line is one situation,
+  one answer, one reason, matching the highway line below it. 95 words. Doc updated.
+
+Script:
+Gurgaon ke traffic mein roz clutch dabaate-dabaate pair thak jaata hai? Toh BAYON mein ye choice samajhiye.
+BAYON mein 1.5 litre petrol engine hai, aur do options: 6-speed manual, ya iVT automatic.
+Roz Golf Course Road ke jam mein phaste hain? Toh iVT lijiye, isme na clutch dabana, na gear badalna.
+Highway pe zyada chalate hain, aur gear apne haath mein chahiye? Toh manual.
+Bas dhyaan rahe, automatic HX5 variant se milta hai.
+Dono chala ke dekhiye. Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo traffic mein clutch se pareshaan hai!
