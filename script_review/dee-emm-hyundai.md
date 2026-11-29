@@ -59,3 +59,18 @@ Par 1 December se Hyundai ne kuch models ke price badha diye hain, aur pichhle d
 Toh gaadi lambe samay tak chalani hai? December mein lijiye, saal ka farak utna nahi padta.
 Do-teen saal mein bechni hai? Tab January soch sakte hain.
 Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo har saal "January mein lunga" bolta hai!
+
+## 2026-11-29 · Topic 2 reworked (user: no price-rise line; fix continuity)
+- Score: 9/10 (hook 8, idea 9, accuracy 9, flow 9, voice 9, CTA 9, shootability 9). 95 words.
+- Main fixes: dropped all price talk; one chain of reasoning (saal ka farak -> matters at resale -> so decide by how
+  long you keep the car); manufacturing-month tip now carries its reason.
+- To verify: none.
+
+Script:
+Gaadi December mein lein ya January mein?
+Asli farak saal ka hai. December mein registration hua, toh gaadi 2026 ki maani jaayegi.
+Ye kab kaam aata hai? Jab aap gaadi bechte hain.
+Isiliye do-teen saal mein bechni hai, toh January ka wait samajh aata hai.
+Par gaadi lambe samay tak chalani hai, toh December mein lijiye, aur ek mahina pehle enjoy kijiye.
+Aur booking se pehle manufacturing month poochiye, kyunki gaadi ki umar wahi batata hai.
+Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo har saal "January mein lunga" bolta hai!
