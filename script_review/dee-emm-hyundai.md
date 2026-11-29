@@ -242,3 +242,5 @@ Bas dhyaan rahe, automatic HX5 variant se milta hai.
 Dono chala ke dekhiye. Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo traffic mein clutch se pareshaan hai!
 
 - Exter and BAYON MT vs iVT added to the doc, 29 Nov 2026 (doc now has 7 topics).
+
+- Daulatabad service: user confirmed pick-up and drop (29 Nov 2026); added to the doc as Topic 8. Score 9/10. Free or paid not stated in the script.
