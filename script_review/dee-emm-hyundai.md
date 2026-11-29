@@ -116,3 +116,5 @@ Isiliye do-teen saal mein bechni hai, toh January ka wait theek hai.
 Lekin agar gaadi saalon tak saath rakhni hai, toh December mein lijiye, aur year-end offers ka fayda uthaiye.
 Bas booking ke time pe manufacturing month bhi check kijiye.
 Offers aur stock, dono dekhne Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo har saal "January mein lunga" bolta hai!
+
+- Topic 2 added to the doc (29 Nov 2026), final 94-word version above.
