@@ -20,3 +20,21 @@ Traffic mein dhuan ya dhool ho, toh recirculation button dabaiye. Yaani bahar ki
 Par hawa saaf hote hi fresh air pe wapas aaiye, warna sheeshe pe fog aur neend aa sakti hai.
 Aur cabin air filter? Hyundai ise har 10,000 km ya saal mein badalne ko kehta hai, par pollution mein pehle check karwaiye.
 Dee Emm Hyundai ke kisi bhi service centre aaiye, aur ye video us dost ko bhejiye jo roz traffic mein phasta hai.
+
+## 2026-11-29 · Topic 1 reworked for Delhi/Gurgaon (user: people don't switch to fresh air; PM2.5)
+- Score: 9/10 (hook 9, idea 9, accuracy 9, flow 9, voice 9, CTA 9, shootability 9). 95 words. Added to the doc as Topic 1.
+- Main fixes: hook now names PM2.5 and the NCR habit of leaving recirculation on; answers the "bahar toh pollution
+  hai" doubt by linking fresh air to the cabin filter; CTA targets the friend who never turns recirculation off.
+- Facts: Venue manual (above) for fogging/drowsiness and "replaced sooner" in polluted cities; the manual says the
+  filter cleans air coming in from outside. Cabin CO2 builds up fast on full recirculation (PMC10076388, Volvo
+  simulation), which backs "beech-beech mein fresh air".
+- To verify: whether Dee Emm Hyundai service stocks a PM2.5-rated cabin filter for Hyundai models (no Hyundai India
+  page found; Maruti and Honda sell PM2.5 filters). Not claimed in the script until confirmed.
+
+Script (doc version):
+Gurgaon ki hawa mein PM2.5 bhara hai, isiliye recirculation on karke bhool jaate hain. Par kya ye sahi hai?
+Traffic mein dhuan ho, toh recirculation sahi hai.
+Par der tak band hawa se fog aur neend aa sakti hai, isiliye beech-beech mein fresh air pe kijiye.
+Bahar toh pollution hai? Isiliye cabin air filter zaroori hai, kyunki fresh air usi se aati hai.
+Ye jaldi bharta hai, toh service se pehle check karwaiye.
+Dee Emm Hyundai ke kisi bhi service centre aaiye, aur ye video us dost ko bhejiye jo recirculation kabhi band nahi karta.
