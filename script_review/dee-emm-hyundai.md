@@ -118,3 +118,16 @@ Bas booking ke time pe manufacturing month bhi check kijiye.
 Offers aur stock, dono dekhne Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo har saal "January mein lunga" bolta hai!
 
 - Topic 2 added to the doc (29 Nov 2026), final 94-word version above.
+
+## 2026-11-29 · Topic 3 draft: Hyundai service in Daulatabad (user brief; written by Claude)
+- Score: 8/10 until offers are filled in (hook 9, idea 9, accuracy 7, flow 9, voice 9, CTA 9, shootability 9). 92 words with placeholders.
+- Phone number: not spoken (rule of 14 Nov); "screen pe diye number" with the number on screen and in the caption.
+- To verify with the client: the service offers (on screen "T&C apply"); pick-up and drop from home at Daulatabad;
+  which number to show (clients.json has 97736 47900).
+
+Script (draft):
+Daulatabad ya aas-paas rehte hain, aur Hyundai ki service due hai? Toh ye reel aapke liye hai.
+Dee Emm Hyundai ka service centre aapke paas, Daulatabad mein hi hai.
+Aur abhi service pe mil rahe hain [OFFER 1] aur [OFFER 2].
+Time nahi hai? Koi baat nahi. Screen pe diye number pe call kijiye, hum gaadi ghar se le jaayenge aur service ke baad wapas chhod denge.
+Toh service ke liye door mat jaaiye. Dee Emm Hyundai, Daulatabad aaiye, aur ye video us padosi ko bhejiye jiski Hyundai ki service due hai!
