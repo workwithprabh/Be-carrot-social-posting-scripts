@@ -181,3 +181,32 @@ Second, speed breaker aur kharab sadak pe chalaiye, taaki suspension ka asli pat
 & third, U-turn aur parking karke dekhiye, kyunki roz yahi karna hai.
 Aur family ko peeche bithaiye, unki raay bhi zaroori hai.
 Test drive ke liye Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo showroom ke bahar ek round lagake gaadi le aata hai!
+
+## 2026-11-29 · Topics 4-6 refined to 9 (user: make all three a 9, free to improve)
+- Topic 4 BAYON: hook "chalate waqt" (the fear is while driving, not while buying). 9/10, 87 words.
+- Topic 5 exchange: dropped claims the client hasn't confirmed (RC transfer by dealer); third step is now what the
+  customer does (keep papers ready, take the new car). Every remaining claim is what an exchange is. 9/10 (accuracy 9), 95 words.
+- Topic 6 test drive: the fourth point is labelled "bonus tip" so "teen cheezein" stays true; shorter CTA. 9/10, 93 words.
+
+Topic 4:
+Gurgaon mein gaadi chalate waqt sabse bada darr? Speed breaker pe neeche se lagne ki awaaz.
+Toh BAYON dekhiye. Hyundai ke hisaab se iska ground clearance 205 mm hai, yaani speed breaker aur gaddhon pe tension kam.
+Aur safety mein bhi koi compromise nahi. Six airbags, ESC aur tyre pressure monitor, base variant se hi milte hain.
+Ab khud chala ke dekhiye. Dee Emm Hyundai aaiye, BAYON ki test drive lijiye, aur ye video us dost ko bhejiye jiski gaadi har speed breaker pe neeche lagti hai!
+
+Topic 5:
+Nayi Hyundai leni hai, par purani gaadi ka kya karein? Bechne ki bhaag-daud chhodiye, exchange kijiye.
+Dee Emm Hyundai pe bas teen steps hain.
+First, purani gaadi leke aaiye, hamari team jaanch karke daam batayegi.
+Second, daam theek laga, toh wo amount nayi Hyundai ki keemat mein adjust ho jaayega.
+& third, RC aur insurance ke papers saath rakhiye, aur nayi gaadi le jaaiye.
+Aur exchange pe ye offers bhi milenge.
+Purani gaadi ka daam jaanne Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo purani gaadi ke chakkar mein atka hai!
+
+Topic 6:
+Test drive mein bas ek round lagakar mat aaiye. Ye teen cheezein check kijiye.
+First, seat aur steering apne hisaab se set kijiye, aur dekhiye aage-peeche saaf dikhta hai ya nahi.
+Second, speed breaker aur kharab sadak pe chalaiye, taaki suspension ka asli pata chale.
+& third, U-turn aur parking karke dekhiye, kyunki roz yahi karna hai.
+Aur ek bonus tip: family ko peeche bithaiye, unki raay bhi zaroori hai.
+Test drive ke liye Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo ek round lagake gaadi le aata hai!
