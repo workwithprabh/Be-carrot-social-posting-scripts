@@ -212,3 +212,31 @@ Aur ek bonus tip: family ko peeche bithaiye, unki raay bhi zaroori hai.
 Test drive ke liye Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo ek round lagake gaadi le aata hai!
 
 - Topics 4-6 (BAYON, exchange, test drive; refined versions) added to the doc, 29 Nov 2026. Daulatabad (Topic 3 draft) not added yet.
+
+## 2026-11-29 · Topic: Exter, pehli car ke liye sahi? (written by Claude)
+- Score: 9/10 (hook 9, idea 9, accuracy 9, flow 9, voice 9, CTA 9, shootability 9). 91 words.
+- Facts (hyundai.com/in Exter price/features/specification pages, Nov 2026): from Rs 5,80,600 ex-showroom
+  (indicative); said as "6 lakh ke andar" so the 1 Dec price change (up to Rs 8,000 on some models, media) can't
+  break it; six airbags, ESC standard on all variants; 1.2 petrol 5MT / AMT; CNG (MT only); 3,830 mm long.
+- Not used: mileage (not published), variant names (Hyundai's pages disagree: HX vs EX/S/SX).
+- On screen: "Ex-showroom, T&C apply" on the price line.
+
+Script:
+Pehli car le rahe hain? Toh teen sawaal honge: budget, safety, aur chalana kitna aasaan hai.
+Budget? Hyundai Exter 6 lakh ke andar shuru hoti hai. Aur kharcha kam rakhna hai, toh CNG bhi hai.
+Safety? Six airbags aur ESC, har variant mein standard.
+Aur chalana? Nayi driving hai toh AMT lijiye, clutch ki tension khatam.
+Lambai 4 metre se kam, toh parking bhi aasaan.
+Pehli car ki shuruaat yahin se. Dee Emm Hyundai aaiye, Exter ki test drive lijiye, aur ye video us dost ko bhejiye jo pehli car dhoondh raha hai!
+
+## 2026-11-29 · Topic: BAYON manual ya iVT automatic (written by Claude)
+- Score: 9/10 (hook 9, idea 9, accuracy 9, flow 9, voice 9, CTA 9, shootability 9). 93 words.
+- Facts (BAYON pages, read 21 Nov 2026): 1.5 MPi petrol, 6MT or iVT; iVT from HX5. No mileage claim.
+
+Script:
+Gurgaon ke traffic mein roz clutch dabaate-dabaate pair thak jaata hai? Toh BAYON mein ye choice samajhiye.
+BAYON mein 1.5 litre petrol engine hai, aur do options: 6-speed manual, ya iVT automatic.
+Roz office, Golf Course Road ka jam, aur stop-and-go traffic? Toh iVT. Na clutch, na baar-baar gear.
+Highway pe zyada chalate hain, aur gear apne haath mein chahiye? Toh manual.
+Bas dhyaan rahe, automatic HX5 variant se milta hai.
+Dono chala ke dekhiye. Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo traffic mein clutch se pareshaan hai!
