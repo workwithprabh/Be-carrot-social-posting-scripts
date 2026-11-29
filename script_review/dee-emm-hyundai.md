@@ -88,3 +88,17 @@ Agar do-teen saal mein badalni hai, toh January ka wait theek hai.
 Lekin agar gaadi saalon tak saath rakhni hai, toh December mein lijiye, aur ek mahina pehle enjoy kijiye.
 Aur booking se pehle manufacturing month poochiye, kyunki gaadi ki umar wahi batata hai.
 Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo har saal "January mein lunga" bolta hai!
+
+## 2026-11-29 · Topic 2, user edits
+- User flagged "Simple samajhiye" and "ginti mein aayegi"; asked for year-end offers in the December line and a plain
+  manufacturing-month line ("Just this"). 92 words.
+- To verify: year-end offers are on at the showroom; on-screen text "T&C apply" on the offers line.
+
+Script:
+Gaadi December mein lein ya January ka wait karein? Chaliye, samajhte hain.
+December mein registration hua, toh RC pe saal 2026 hi aayega.
+Aur ye saal resale pe kaam aata hai.
+Agar do-teen saal mein badalni hai, toh January ka wait theek hai.
+Lekin agar gaadi saalon tak saath rakhni hai, toh December mein lijiye, aur year-end offers ka poora fayda uthaiye.
+Aur booking ke time pe aap manufacturing month bhi check kijiye.
+Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo har saal "January mein lunga" bolta hai!
