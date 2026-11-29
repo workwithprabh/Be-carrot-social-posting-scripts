@@ -210,3 +210,5 @@ Second, speed breaker aur kharab sadak pe chalaiye, taaki suspension ka asli pat
 & third, U-turn aur parking karke dekhiye, kyunki roz yahi karna hai.
 Aur ek bonus tip: family ko peeche bithaiye, unki raay bhi zaroori hai.
 Test drive ke liye Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo ek round lagake gaadi le aata hai!
+
+- Topics 4-6 (BAYON, exchange, test drive; refined versions) added to the doc, 29 Nov 2026. Daulatabad (Topic 3 draft) not added yet.
