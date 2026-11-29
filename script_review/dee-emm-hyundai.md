@@ -102,3 +102,17 @@ Agar do-teen saal mein badalni hai, toh January ka wait theek hai.
 Lekin agar gaadi saalon tak saath rakhni hai, toh December mein lijiye, aur year-end offers ka poora fayda uthaiye.
 Aur booking ke time pe aap manufacturing month bhi check kijiye.
 Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo har saal "January mein lunga" bolta hai!
+
+## 2026-11-29 · Topic 2, continuity pass (user: last two lines not connected)
+- Score: 9/10 (hook 8, idea 9, accuracy 9, flow 9, voice 9, CTA 9, shootability 9).
+- Main fixes: "yaani resale pe ek saal purani" states why the year matters; "Isiliye" ties the sell-soon buyer to it;
+  "Bas" makes the manufacturing month a closing tip; CTA "Offers aur stock, dono dekhne" picks up both lines above.
+- To verify: year-end offers running; "T&C apply" on screen.
+
+Script:
+Gaadi December mein lein ya January ka wait karein? Chaliye, samajhte hain.
+December mein registration hua, toh RC pe 2026 aayega, yaani resale pe gaadi ek saal purani maani jaayegi.
+Isiliye do-teen saal mein bechni hai, toh January ka wait theek hai.
+Lekin agar gaadi saalon tak saath rakhni hai, toh December mein lijiye, aur year-end offers ka fayda uthaiye.
+Bas booking ke time pe manufacturing month bhi check kijiye.
+Offers aur stock, dono dekhne Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo har saal "January mein lunga" bolta hai!
