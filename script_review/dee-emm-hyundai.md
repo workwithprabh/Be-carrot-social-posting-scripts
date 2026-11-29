@@ -42,3 +42,20 @@ Dee Emm Hyundai ke kisi bhi service centre aaiye, aur ye video us dost ko bhejiy
 ## 2026-11-29 · Topic 1: user chose the first version
 - User: "the previous script was okay, lets stick to that only". The doc now has the first (95-word) script; the NCR
   rework above is not used.
+
+## 2026-11-29 · Topic 2: December mein gaadi lein ya January mein (written by Claude)
+- Score: 9/10 (hook 9, idea 9, accuracy 8, flow 9, voice 9, CTA 9, shootability 9). 94 words.
+- Main fixes vs the MR Hyundai version (20 Nov): uses the new 1 Dec 2026 Hyundai price rise; viewer-first
+  question lines; shorter.
+- Facts: Hyundai raised prices 1 Jan 2025 and 1 Jan 2026 (0.6%, Business Standard); 1 Dec 2026 rise on selected
+  models, up to Rs 8,000, per Hyundai's regulatory filing as reported by media (Udaipur Times, 26 Nov; Zee Business
+  paywalled). No January 2027 Hyundai rise announced as of 29 Nov.
+- To verify: showroom confirms the 1 Dec price list; any December offer (add with "T&C apply" only if confirmed).
+
+Script:
+Gaadi December mein lein ya January mein? Aaj seedha jawab.
+Log January ka wait isiliye karte hain, kyunki December mein li gaadi 2026 ki maani jaati hai.
+Par 1 December se Hyundai ne kuch models ke price badha diye hain, aur pichhle do saal January mein bhi badhaaye the.
+Toh gaadi lambe samay tak chalani hai? December mein lijiye, saal ka farak utna nahi padta.
+Do-teen saal mein bechni hai? Tab January soch sakte hain.
+Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo har saal "January mein lunga" bolta hai!
