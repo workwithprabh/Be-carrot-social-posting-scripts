@@ -240,3 +240,5 @@ Roz office, Golf Course Road ka jam, aur stop-and-go traffic? Toh iVT. Na clutch
 Highway pe zyada chalate hain, aur gear apne haath mein chahiye? Toh manual.
 Bas dhyaan rahe, automatic HX5 variant se milta hai.
 Dono chala ke dekhiye. Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo traffic mein clutch se pareshaan hai!
+
+- Exter and BAYON MT vs iVT added to the doc, 29 Nov 2026 (doc now has 7 topics).
