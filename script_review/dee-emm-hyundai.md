@@ -131,3 +131,14 @@ Dee Emm Hyundai ka service centre aapke paas, Daulatabad mein hi hai.
 Aur abhi service pe mil rahe hain [OFFER 1] aur [OFFER 2].
 Time nahi hai? Koi baat nahi. Screen pe diye number pe call kijiye, hum gaadi ghar se le jaayenge aur service ke baad wapas chhod denge.
 Toh service ke liye door mat jaaiye. Dee Emm Hyundai, Daulatabad aaiye, aur ye video us padosi ko bhejiye jiski Hyundai ki service due hai!
+
+## 2026-11-29 · Topic 3: offers line made generic (user: offers not known at shoot; added on screen in the edit)
+- Spoken line points to the screen; the editor adds the client's offers + "T&C apply" as on-screen text later.
+- Score: 9/10 (accuracy no longer depends on the spoken offers). Still to confirm: pick-up and drop at Daulatabad.
+
+Script:
+Daulatabad ya aas-paas rehte hain, aur Hyundai ki service due hai? Toh ye reel aapke liye hai.
+Dee Emm Hyundai ka service centre aapke paas, Daulatabad mein hi hai.
+Aur abhi service pe aapko milenge ye offers.
+Time nahi hai? Koi baat nahi. Screen pe diye number pe call kijiye, hum gaadi ghar se le jaayenge aur service ke baad wapas chhod denge.
+Toh service ke liye door mat jaaiye. Dee Emm Hyundai, Daulatabad aaiye, aur ye video us padosi ko bhejiye jiski Hyundai ki service due hai!
