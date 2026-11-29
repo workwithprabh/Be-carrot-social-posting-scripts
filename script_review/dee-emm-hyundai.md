@@ -142,3 +142,42 @@ Dee Emm Hyundai ka service centre aapke paas, Daulatabad mein hi hai.
 Aur abhi service pe aapko milenge ye offers.
 Time nahi hai? Koi baat nahi. Screen pe diye number pe call kijiye, hum gaadi ghar se le jaayenge aur service ke baad wapas chhod denge.
 Toh service ke liye door mat jaaiye. Dee Emm Hyundai, Daulatabad aaiye, aur ye video us padosi ko bhejiye jiski Hyundai ki service due hai!
+
+## 2026-11-29 · Topic 4 draft: BAYON for Gurgaon roads (written by Claude)
+- Score: 9/10 (hook 9, idea 9, accuracy 9, flow 9, voice 9, CTA 9, shootability 9). 87 words.
+- Facts (hyundai.com/in BAYON pages, read 21 Nov 2026 for MR Hyundai): 205 mm ground clearance; six airbags, ESC,
+  TPMS standard from HX2. "Hyundai ke hisaab se" on the clearance figure.
+- To verify: BAYON on the floor for the test-drive shot.
+
+Script:
+Gurgaon mein gaadi lete waqt sabse bada darr? Speed breaker pe neeche se lagne ki awaaz.
+Toh BAYON dekhiye. Hyundai ke hisaab se iska ground clearance 205 mm hai, yaani speed breaker aur gaddhon pe tension kam.
+Aur safety mein bhi koi compromise nahi. Six airbags, ESC aur tyre pressure monitor, base variant se hi milte hain.
+Ab khud chala ke dekhiye. Dee Emm Hyundai aaiye, BAYON ki test drive lijiye, aur ye video us dost ko bhejiye jiski gaadi har speed breaker pe neeche lagti hai!
+
+## 2026-11-29 · Topic 5 draft: purani gaadi exchange (written by Claude)
+- Score: 8/10 until confirmed (hook 9, idea 9, accuracy 7, flow 9, voice 9, CTA 9, shootability 9). 91 words.
+- Offers spoken generically; editor adds them on screen with "T&C apply" (same as Topic 3).
+- To verify with the client: any brand accepted; evaluation free; value adjusted against the new car's price;
+  dealer handles RC transfer; papers needed (and bank NOC if a loan is running).
+
+Script:
+Nayi Hyundai leni hai, par purani gaadi ka kya karein? Bechne ki bhaag-daud chhodiye, exchange kijiye.
+Dee Emm Hyundai pe ye bas teen steps hain.
+First, purani gaadi leke aaiye, hamari team jaanch karke daam batayegi.
+Second, daam theek laga, toh wo amount nayi Hyundai ki keemat mein adjust ho jaayega.
+& third, RC aur insurance jaise papers dijiye, transfer hum sambhalenge.
+Aur exchange pe ye offers bhi milenge.
+Purani gaadi ka daam jaanne Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo purani gaadi ke chakkar mein atka hai!
+
+## 2026-11-29 · Topic 6 draft: test drive mein kya dhyaan dein (written by Claude)
+- Score: 9/10 (hook 9, idea 9, accuracy 10, flow 9, voice 9, CTA 9, shootability 8). 95 words.
+- General buyer advice, no brand facts. Needs a route with a speed breaker and space for a U-turn.
+
+Script:
+Test drive mein bas ek round lagakar mat aaiye. Ye teen cheezein check kijiye.
+First, seat aur steering apne hisaab se set kijiye, aur dekhiye ki aage-peeche saaf dikhta hai ya nahi.
+Second, speed breaker aur kharab sadak pe chalaiye, taaki suspension ka asli pata chale.
+& third, U-turn aur parking karke dekhiye, kyunki roz yahi karna hai.
+Aur family ko peeche bithaiye, unki raay bhi zaroori hai.
+Test drive ke liye Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo showroom ke bahar ek round lagake gaadi le aata hai!
