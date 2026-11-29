@@ -214,7 +214,7 @@ Test drive ke liye Dee Emm Hyundai aaiye, aur ye video us dost ko bhejiye jo ek 
 - Topics 4-6 (BAYON, exchange, test drive; refined versions) added to the doc, 29 Nov 2026. Daulatabad (Topic 3 draft) not added yet.
 
 ## 2026-11-29 · Topic: Exter, pehli car ke liye sahi? (written by Claude)
-- Score: 9/10 (hook 9, idea 9, accuracy 9, flow 9, voice 9, CTA 9, shootability 9). 91 words.
+- Score: 9/10 (hook 9, idea 9, accuracy 9, flow 9, voice 9, CTA 9, shootability 9). 93 words.
 - Facts (hyundai.com/in Exter price/features/specification pages, Nov 2026): from Rs 5,80,600 ex-showroom
   (indicative); said as "6 lakh ke andar" so the 1 Dec price change (up to Rs 8,000 on some models, media) can't
   break it; six airbags, ESC standard on all variants; 1.2 petrol 5MT / AMT; CNG (MT only); 3,830 mm long.
