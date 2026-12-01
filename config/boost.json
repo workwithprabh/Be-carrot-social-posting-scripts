@@ -1,11 +1,11 @@
 {
-  "_note": "Boost rules set by the user. Instagram only, Advantage+ audience, created paused and activated only after the user says yes.",
+  "_note": "Boost rules set by the user. Instagram only, Advantage+ audience, created paused and activated only after the user says yes. Duration 48 hours (user, 27 Nov 2026: \"2 days, 48 hours only, nothing more is required\"; was 65 hours from 13 Nov 2026) at Rs 100/day: Rs 200 per reel.",
   "daily_budget_inr": 100,
-  "days": 2,
+  "hours": 48,
   "per_reel_inr": 200,
   "placement": "instagram_only",
   "audience": "advantage_plus",
-  "goal": "profile_visits (OUTCOME_TRAFFIC, destination INSTAGRAM_PROFILE, optimisation VISIT_INSTAGRAM_PROFILE)",
+  "goal": "engagement for every boost (user, 15 Nov 2026): OUTCOME_ENGAGEMENT, optimisation POST_ENGAGEMENT, destination ON_POST. Profile visits (--goal visits) only when the user asks",
   "clients": {
     "CH": {
       "name": "Capital Hyundai",
@@ -40,7 +40,8 @@
       ],
       "page_id": "1796813873933984",
       "ig_user": "17841404103430378",
-      "ig_username": "capitalhyundai"
+      "ig_username": "capitalhyundai",
+      "country": "IN"
     },
     "MRH": {
       "name": "M R Hyundai",
@@ -57,7 +58,8 @@
       ],
       "page_id": "423738584167015",
       "ig_user": "17841470355540620",
-      "ig_username": "hyundaimr_sg"
+      "ig_username": "hyundaimr_sg",
+      "country": "IN"
     },
     "DEH": {
       "name": "Dee Emm Hyundai",
@@ -74,7 +76,8 @@
       ],
       "page_id": "222490927623865",
       "ig_user": "17841430529180239",
-      "ig_username": "hyundaidm"
+      "ig_username": "hyundaidm",
+      "country": "IN"
     },
     "CB": {
       "name": "Car and Bike",
@@ -91,7 +94,9 @@
       ],
       "page_id": "979679125237339",
       "ig_user": "17841475932990498",
-      "ig_username": "dm_carandbike"
+      "ig_username": "dm_carandbike",
+      "_rule": "User, 13 Nov 2026: Car & Bike boosts always use the Dee Emm Hyundai ad account (768739352110216) only; no other account.",
+      "country": "IN"
     },
     "AM": {
       "name": "Mahindra Arav",
@@ -114,7 +119,8 @@
       ],
       "page_id": "111768271764481",
       "ig_user": "17841457116100505",
-      "ig_username": "mahindraarav"
+      "ig_username": "mahindraarav",
+      "country": "IN"
     },
     "DEM": {
       "name": "Dee Emm Mahindra",
@@ -131,9 +137,14 @@
       ],
       "page_id": "1143134585858524",
       "ig_user": "17841415265612306",
-      "ig_username": "mahindradm"
+      "ig_username": "mahindradm",
+      "country": "IN"
     }
   },
-  "fallback_rule": "Use the fallback account only when the client's own account cannot cover the boost (balance or spend cap). Capital Hyundai and M R Hyundai never use another account.",
-  "_locations_note": "Approximate showroom areas; radius in km. Adjust if the client wants a different area."
+  "fallback_rule": "Use the fallback account only when the client's own account cannot cover the boost (balance or spend cap). Capital Hyundai and M R Hyundai never use another account. Car & Bike always uses the Dee Emm Hyundai account only (user, 13 Nov 2026).",
+  "_locations_note": "Approximate showroom areas; radius in km. Adjust if the client wants a different area.",
+  "area_rule": "User, 13 Nov 2026: all clients boost to all of India (country IN) for more results; the locations lists are kept only for reference.",
+  "engagement": {
+    "_note": "User, 15 Nov 2026: engagement for all boosts from now (likes, comments, shares, saves), all of India, same budget and hours. It is the default in boost_reel.py."
+  }
 }

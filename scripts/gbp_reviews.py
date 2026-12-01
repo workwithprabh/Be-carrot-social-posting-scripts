@@ -9,7 +9,8 @@ Usage:
   python scripts/gbp_reviews.py reviews [--min-stars 5] [--since 2026-10-01] [--out reviews.json]
 
 `reviews` prints candidate rows in the column order of the sheet's Reviews tab (A-M). A person then keeps only
-reviews in clear English that need at most typo-level fixes in column M (Text for post); never reword. Never prints a token.
+good reviews and writes column M (Text for post) in correct English: grammar corrected or rephrased, keeping the
+customer's meaning and facts (statics/CONTENT_BUCKETS.md). Never prints a token.
 """
 import argparse
 import datetime as dt
@@ -27,7 +28,7 @@ CLIENTS = [  # location title keyword -> client name used in the sheet
     (r'dee\s*emm\s*hyundai|deeemm\s*hyundai|dm\s*hyundai', 'Dee Emm Hyundai'),
     (r'\bm\.?\s*r\.?\s*hyundai', 'M R Hyundai'),
     (r'arav', 'Mahindra Arav'),
-    (r'dee\s*emm\s*mahindra|deeemm\s*mahindra|dm\s*mahindra', 'Dee Emm Mahindra'),
+    (r'dee\s*emm\s*mahindra|deeemm\s*mahindra|dm\s*mahindra|mahindra\b.*\bdee\s*emm', 'Dee Emm Mahindra'),
     (r'car\s*(&|and)\s*bike|first\s*choice', 'Car and Bike'),
 ]
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
@@ -64,14 +65,15 @@ def get(url, tok, **params):
         raise RuntimeError(f'{e.code} {url.split("?")[0]}: {msg}') from None
 
 
-def paged(url, tok, key, **params):
+def paged(url, tok, key, stop=None, **params):
+    """All pages of `key`; `stop(page_items)` returning True ends paging early (e.g. past the --since date)."""
     out, token = [], None
     while True:
         p = dict(params, **({'pageToken': token} if token else {}))
         d = get(url, tok, **p)
         out += d.get(key, [])
         token = d.get('nextPageToken')
-        if not token:
+        if not token or (stop and stop(d.get(key, []))):
             return out
 
 
@@ -134,8 +136,11 @@ if __name__ == '__main__':
             continue
         loc_id = l['location'].split('/')[-1]
         try:
+            # newest-updated first, and a review is created no later than it is updated, so once a page ends
+            # before --since every later page is older too
+            past = (lambda page: bool(page) and page[-1]['updateTime'] < since.astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S')) if since else None
             revs = paged(f"https://mybusiness.googleapis.com/v4/{l['account']}/locations/{loc_id}/reviews", tok, 'reviews',
-                         pageSize=50, orderBy='updateTime desc')
+                         stop=past, pageSize=50, orderBy='updateTime desc')
         except RuntimeError as e:
             print(f"# {l['title']}: {e}", file=sys.stderr)
             continue
@@ -149,8 +154,9 @@ if __name__ == '__main__':
                 continue          # too thin to look genuine, or too long to quote in full on a card
             who = (r.get('reviewer') or {})
             display = 'A Google user' if who.get('isAnonymous') else who.get('displayName', '')
-            rows.append([r['reviewId'], l['client'], l['area'] or l['title'], stars, display, post_name(display), text,
-                         when.strftime('%-d %b %Y'), l['maps'], 'New', '', '', text])   # M: Text for post (typo fixes only, by a person)
+            photos = '\n'.join(re.sub(r'=[^/=]*$', '=s0', m['thumbnailUrl']) for m in r.get('reviewMediaItems', []) if m.get('thumbnailUrl'))
+            rows.append([r.get('name') or r['reviewId'], l['client'], l['area'] or l['title'], stars, display, post_name(display), text,
+                         when.strftime('%-d %b %Y'), l['maps'], 'New', '', '', text, photos, ''])   # M: Text for post (correct English, by a person); N photos; O customer in photo? (by a person)
     rows.sort(key=lambda x: dt.datetime.strptime(x[7], '%d %b %Y'), reverse=True)
     if a.out:
         json.dump(rows, open(a.out, 'w'), ensure_ascii=False, indent=1)
