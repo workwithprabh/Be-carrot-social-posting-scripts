@@ -24,7 +24,7 @@ The tax block moves down when there are more items, so read the tab before chang
 ## Rules
 
 - **Invoice numbers are one running sequence across all clients**: 1 (April 2025) to 96 (Phytron, November
-  2026). The next invoice is **98** (#97 = MR Hyundai November 2026, raised 30/11/2026). Two tabs share #84 (MR Hyundai August 2026 and Cynor August 2026); an
+  2026). The next invoice is **101** (November 2026: #97 MR Hyundai, #98 Dee Emm Mahindra, #99 Capital Hyundai, #100 Radhika, all dated 30/11/2026). Two tabs share #84 (MR Hyundai August 2026 and Cynor August 2026); an
   amendment keeps the original number ("Amendment Capital Hyundai October", #26).
 - **Tax depends on the client's state** (first two digits of its GST number; Be Carrot is 09, Uttar Pradesh):
   - 09 (UP): two lines, "Tax (9% CGST)" and "Tax (9% SGST)", each `=subtotal*9%`. MR Hyundai, Capital Hyundai,
