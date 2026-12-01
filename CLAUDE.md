@@ -24,7 +24,8 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   it moves to the new month on the 1st). Client names in Videos C and Statics B must match the `Clients` tab exactly
   ("Arav Mahindra", "Car and Bike"), or the Dashboard won't count them; fill Post date whenever a video is posted.
   Tab `Clients`: code, client, Drive folder. Tab ids (sheetId): `Videos` 589291894, `Dashboard` 1646150369,
-  `Clients` 1351693519, `Calendar` 1271969579, `Reviews` 1119077801 (layouts in `statics/CONTENT_BUCKETS.md`).
+  `Clients` 1351693519, `Statics` 1271969579 (was `Calendar`), `Reviews` 1119077801 (A-O, layouts in
+  `statics/CONTENT_BUCKETS.md`), `Captions` 777001.
   Rows are sorted by Added to Drive (oldest first); never change a Video ID once given.
   Today's date: Dashboard!B4 is `=TODAY()`; the sheet's time zone is Asia/Kolkata (it was America/Los_Angeles,
   which showed the previous day until 12:30 pm IST; fixed 13 Nov 2026). Read B4 to know today's date in India.
