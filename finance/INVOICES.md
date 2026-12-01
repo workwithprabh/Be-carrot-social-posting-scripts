@@ -38,7 +38,9 @@ The tax block moves down when there are more items, so read the tab before chang
   and Arav (bill to "APMP Motors") #1 for September 2026), dated the 1st of the next month, "Payment Terms: 30 Days",
   due the last day of that month, "PO Number: 1", "Tax (0%)", payable to Jiteshwari Bhura's bank account (details on
   the old bills). Items: "Social Media Services For The Month Of <Month Year>" (Dee Emm Hyundai) or "Monthly Retainer
-  for Social Media ( <Month Year> )" plus extra shoots (Arav). Confirm the amounts with the user before raising.
+  for Social Media ( <Month Year> )" plus extra shoots (Arav). Confirm the amounts with the user before raising. From November 2026 these are made as tabs in this workbook ("Dee Emm Hyundai Non GST
+  November 2026", "Mahindra Arav Non GST November 2026"), copied from the previous month's non-GST tab: dated the 1st
+  ("Submitted on 01/12/2026"), due the last day of that month, 0% tax. Next numbers: Dee Emm Hyundai #8, Arav #3.
 
 ## Monthly retainers (latest invoices)
 
