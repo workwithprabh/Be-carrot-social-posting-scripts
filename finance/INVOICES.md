@@ -46,6 +46,36 @@ The tax block moves down when there are more items, so read the tab before chang
 
 Extra shoots and edits are added as their own lines ("Dandiya Night Shoot - 19th October", ₹6,000).
 
+## The billing cycle, end to end (learned from Dec 2023 - Nov 2026)
+
+1. **During the month:** shoots happen; each is noted in the finance month tab (Shoot Date, M:N). An extra shoot
+   for a retainer client becomes an extra invoice line at month end ("Dandiya Night Shoot - 19th October" ₹6,000).
+2. **Last day of the month:** one invoice per GST client in this workbook, dated that day (until early 2026 they
+   were dated the 1st of the next month, which is why the finance tab still says "Bill Raised On 1st").
+3. **Same time, finance sheet:** the month tab's billing table gets one row per client: `retainer` = invoice
+   subtotal, `Final Payment + GST` = subtotal x 1.18 (GST clients) or = retainer (Arav, Dee Emm Hyundai), Status
+   `Not Rec`. One-off jobs get their own row.
+4. **Payment:** GST clients pay Be Carrot's Yes Bank account by NEFT or cheque, usually within 2-6 weeks, **less TDS**:
+   | Client | TDS | Example |
+   |---|---|---|
+   | TROB (Dee Emm Mahindra) | 10% of subtotal | Sept #90: 41,300 billed, 37,800 received |
+   | Cynor | 10% | June #72: 70,800 billed, 64,800 received in two parts |
+   | Capital Hyundai | 1% | Sept #91: 38,940 billed, 38,610 received |
+   | MR Hyundai | 1%, pays several months by one cheque | Jun+Jul+Aug: 1,23,900 billed, 1,22,850 cheque on 2 Sep 2026 |
+   | Radhika ("Sunita Jaina"), Jai Kumar, Shree Shyam, Kalyan, Black Orange | none | 5,900 / 23,600 / 8,260 in full |
+   Arav Mahindra and Dee Emm Hyundai pay without GST and not into the Yes Bank account; their money goes to the
+   partners and is used for the partner settlement ("Settle from Dee Emm Hyundai and Arav invoices", June/July 2026).
+5. **On receipt:** Status -> `Rec`; whatever was paid out of that money to a partner goes in `paid to prabh / jiti /
+   carrot`.
+6. **GST:** paid to the government the next month, as "GST Payment" in Carrot's expenses (e.g. 17,906 on 18 Aug 2026
+   for the July bills).
+7. **Settlement:** profit = received - all three partners' expenses, split in three; each partner gets the share plus
+   their own expenses minus what they already withdrew.
+
+Not tracked anywhere yet: the TDS that clients keep back (Be Carrot can claim it against income tax, so the CA needs
+it), and client ad spends paid by Prabh (MR Hyundai fb funds) which were billed back as an invoice line until
+mid-2025 and are not billed now.
+
 ## How it connects to the Freelance Payment sheet
 
 The billing table in each month tab of the Freelance Payment sheet (see `README.md`) mirrors these invoices:
