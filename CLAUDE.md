@@ -28,6 +28,9 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   tab per month. Layout, how expenses are labelled, and the steps for turning a partner's UPI/bank statement into
   rows (`finance/import_statement.py`, rules in `finance/rules.json`): `finance/README.md`. Statements are never
   committed.
+- **Invoices:** "Be Carrot Social Media Invoice" Google Sheet id `11Pj5_D0I5sVUa5m6ZCKVbFoTGElyfcOZLPnVZhHP-Og`,
+  one tab per invoice, one running invoice number. Layout, tax rules and how to make the next one:
+  `finance/INVOICES.md`.
 
 ## Rules the user set
 
