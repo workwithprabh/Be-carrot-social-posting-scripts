@@ -24,7 +24,7 @@ The tax block moves down when there are more items, so read the tab before chang
 ## Rules
 
 - **Invoice numbers are one running sequence across all clients**: 1 (April 2025) to 96 (Phytron, November
-  2026). The next invoice is **97**. Two tabs share #84 (MR Hyundai August 2026 and Cynor August 2026); an
+  2026). The next invoice is **98** (#97 = MR Hyundai November 2026, raised 30/11/2026). Two tabs share #84 (MR Hyundai August 2026 and Cynor August 2026); an
   amendment keeps the original number ("Amendment Capital Hyundai October", #26).
 - **Tax depends on the client's state** (first two digits of its GST number; Be Carrot is 09, Uttar Pradesh):
   - 09 (UP): two lines, "Tax (9% CGST)" and "Tax (9% SGST)", each `=subtotal*9%`. MR Hyundai, Capital Hyundai,
@@ -33,7 +33,12 @@ The tax block moves down when there are more items, so read the tab before chang
     TROB (Dee Emm Mahindra), Phytron, Magan Wheels, E-Next (Citroen), Black Orange, Cynor (Haryana), Twins.
 - **Non-GST invoices** ("Kaveri Non GST September Invoice", "Gaadi Portal Non GST Invoice") have no tax, are payable
   to Jiteshwari personally, and use their own small numbering (1, 2).
-- Arav Mahindra and Dee Emm Hyundai are not billed in this sheet (they are billed without GST).
+- Arav Mahindra and Dee Emm Hyundai are not billed in this sheet. They get **non-GST bills** made in a separate
+  invoice tool: heading "Prabhjyot Singh Social Media", one number sequence per client (Dee Emm Hyundai reached #6
+  and Arav (bill to "APMP Motors") #1 for September 2026), dated the 1st of the next month, "Payment Terms: 30 Days",
+  due the last day of that month, "PO Number: 1", "Tax (0%)", payable to Jiteshwari Bhura's bank account (details on
+  the old bills). Items: "Social Media Services For The Month Of <Month Year>" (Dee Emm Hyundai) or "Monthly Retainer
+  for Social Media ( <Month Year> )" plus extra shoots (Arav). Confirm the amounts with the user before raising.
 
 ## Monthly retainers (latest invoices)
 
@@ -90,4 +95,6 @@ pays less 1% TDS).
 3. Update the month in each description; add or remove extra-shoot lines; check the subtotal range covers every
    item line and the tax lines match the client's state.
 4. Hide the previous month's tab. Read the tab back and check the total.
-5. Write the subtotal into that month's billing table in the Freelance Payment sheet.
+5. Write the subtotal into that month's billing table in the Freelance Payment sheet (`retainer`), and in its
+   "Invoice raised" column (M, from November 2026) write "GST #<n>, <date>" (or "Non-GST #<n>, <date>"); fill the
+   row light green so it shows which bills are out. Confirm the client and amount with the user first.
