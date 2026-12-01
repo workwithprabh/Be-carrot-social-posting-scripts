@@ -28,6 +28,11 @@ To see or change it, ask Claude in a session that has the claude-code-remote too
 "update the daily sync prompt". If the task is ever lost, recreate it from the prompt below (same schedule,
 Drive + Sheets connectors). Keep this copy in step with the live prompt whenever it changes.
 
+**Out of date (found 1 Dec 2026):** the prompt below still uses the old `Videos` layout (A-M, Video ID in A).
+Since mid-November the tab is A-O: A Planned date, B Video ID, C Client, D Added to Drive, E Month, F Video file,
+G Status, H Platforms, I Caption (ARRAYFORMULA, never write), J Thumbnail, K Post date, L Instagram link,
+M Facebook link, N Notes, O Topic. Update the live prompt (and this copy) before relying on it.
+
 ## Prompt (as of 8 Nov 2026)
 
 ````text

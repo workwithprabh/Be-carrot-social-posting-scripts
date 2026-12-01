@@ -1,0 +1,590 @@
+[
+ {
+  "id": "DEM-2611-02",
+  "theme": "mahindra",
+  "img": "reel_DEM-2611-02.jpg",
+  "tag": "CNG SUV COMPARISON",
+  "kicker": "XUV 3XO ZNG vs NEXON i-CNG",
+  "headline": "Sirf mileage<br>mat <em>dekho.</em>",
+  "sub": "Performance aur braking setup mein bhi fark hai.",
+  "priceLabel": "XUV 3XO ZNG · CNG MODE",
+  "price": "200 Nm torque",
+  "chips": [
+   "200 Nm vs 170 Nm torque in CNG mode",
+   "Disc brakes on all four wheels",
+   "Compare, then take a test drive"
+  ],
+  "vars": {
+   "ht": "270px",
+   "ct": "600px",
+   "ch": "1320px",
+   "pt": "1340px",
+   "chipt": "1480px",
+   "h1": "124px"
+  }
+ },
+ {
+  "id": "DEM-2611-04",
+  "theme": "mahindra",
+  "img": "reel_DEM-2611-04.jpg",
+  "tag": "EMI EXAMPLE",
+  "kicker": "MAHINDRA XUV 3XO ZNG · MX EDGE",
+  "headline": "₹2 lakh down.<br>EMI <em>kitni?</em>",
+  "sub": "Gurgaon on-road price aur EMI ka seedha hisaab.",
+  "priceLabel": "EMI APPROX",
+  "price": "₹19,250/month",
+  "chips": [
+   "Ex-showroom ₹9.99 lakh",
+   "On-road approx ₹11.27 lakh",
+   "Loan ₹9.27 lakh · 5 years · 9%"
+  ],
+  "vars": {
+   "ht": "270px",
+   "ct": "600px",
+   "ch": "1320px",
+   "pt": "1340px",
+   "chipt": "1480px",
+   "h1": "124px"
+  }
+ },
+ {
+  "id": "CB-2611-04",
+  "theme": "carbike",
+  "img": "reel_CB-2611-04.jpg",
+  "tag": "PRE-OWNED MAHINDRA",
+  "kicker": "CAR & BIKE · SECTOR 18, GURGAON",
+  "headline": "Mahindra SUV,<br><em>smart price.</em>",
+  "sub": "Showroom test-drive cars, single owner.",
+  "priceLabel": "20 CARS FROM",
+  "price": "₹8.50 lakh",
+  "chips": [
+   "Scorpio-N, XUV700, XUV 3XO, Thar Roxx",
+   "Petrol, diesel, AT & 4WD",
+   "Showroom-maintained condition"
+  ],
+  "vars": {
+   "ht": "270px",
+   "ct": "600px",
+   "ch": "1320px",
+   "pt": "1340px",
+   "chipt": "1480px",
+   "h1": "124px"
+  }
+ },
+ {
+  "id": "MRH-2611-03",
+  "mode": "dark",
+  "img": "reel_MRH-2611-03.jpg",
+  "tag": "Hyundai connected features",
+  "label": "Selected Hyundai cars",
+  "headline": "Car lock ki thi<br>ya nahi?",
+  "sub": "Ab phone par hi check kijiye.",
+  "priceLabel": "Control on your phone",
+  "price": "Lock · Unlock · Location",
+  "chips": [
+   "Car status on your phone",
+   "Lock or unlock check",
+   "Car location update",
+   "Some features with remote access"
+  ],
+  "vars": {
+   "ht": "270px",
+   "ct": "620px",
+   "ch": "1300px",
+   "pt": "1330px",
+   "pl": "1470px",
+   "h1": "108px"
+  }
+ },
+ {
+  "id": "CH-2610-29",
+  "mode": "dark",
+  "img": "reel_CH-2610-29.jpg",
+  "tag": "Hyundai Shield of Trust",
+  "label": "SOT · 14 covered parts",
+  "headline": "₹15,000 clutch bill?<br>I paid zero.",
+  "sub": "Clutch, brake pads and 12 more selected parts covered.",
+  "priceLabel": "Take SOT at purchase or before",
+  "price": "10,000 km",
+  "chips": [
+   "Clutch: bearing, disc & cover",
+   "Brake pads & discs",
+   "Save up to ₹4,000 in the first 3 months"
+  ],
+  "vars": {
+   "ht": "250px",
+   "ct": "800px",
+   "ch": "1120px",
+   "pt": "1330px",
+   "pl": "1470px",
+   "h1": "84px"
+  }
+ },
+ {
+  "id": "CH-2611-03ctr2",
+  "tpl": "reelcover_ctr.html",
+  "img": "hero_CH-2611-03_official.png",
+  "kick": "WAIT!",
+  "hook": "Don't book<br>your Creta <em>yet!</em>",
+  "sticker": "<small>UP TO</small><b>₹1 LAKH</b><i>benefits</i>",
+  "pills": [
+   "Alcazar up to ₹80,000",
+   "Verna up to ₹90,000"
+  ],
+  "note": "November offers · till 30 Nov · T&C apply",
+  "vars": {
+   "ht": "250px",
+   "h1": "128px",
+   "hx": "-75px",
+   "hy": "755px",
+   "hw": "1225px",
+   "fy": "3000px",
+   "sx": "650px",
+   "sy": "600px",
+   "sw": "400px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "sb": "80px",
+   "pf": "35px",
+   "gy": "1238px",
+   "ly": "0px",
+   "lh": "200px"
+  }
+ },
+ {
+  "id": "CH-2611-01ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "hero_creta_front.png",
+  "kick": "NOIDA, LISTEN UP!",
+  "hook": "Stop driving<br>across <em>Noida!</em>",
+  "sticker": "<small>ALL IN</small><b>SEC 132</b><i>one place</i>",
+  "pills": [
+   "New Hyundais",
+   "Service",
+   "Body shop"
+  ],
+  "note": "Capital Hyundai, Sector 132, Noida",
+  "vars": {
+   "ht": "250px",
+   "h1": "128px",
+   "hx": "-80px",
+   "hy": "660px",
+   "hw": "1240px",
+   "fy": "3000px",
+   "gy": "1378px",
+   "sx": "650px",
+   "sy": "610px",
+   "sw": "400px",
+   "sb": "84px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "35px",
+   "ly": "0px",
+   "lh": "200px"
+  }
+ },
+ {
+  "id": "CH-2611-05ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "hero_verna_side.png",
+  "kick": "PRE-OWNED",
+  "hook": "Looks new?<br>It's <em>pre-owned!</em>",
+  "sticker": "<small>HYUNDAI</small><b>PROMISE</b><i>pre-owned cars</i>",
+  "pills": [
+   "Within your budget",
+   "Buy with confidence"
+  ],
+  "note": "Hyundai Promise at Capital Hyundai",
+  "vars": {
+   "ht": "250px",
+   "h1": "118px",
+   "hx": "-90px",
+   "hy": "860px",
+   "hw": "1260px",
+   "fy": "3000px",
+   "gy": "1283px",
+   "sx": "660px",
+   "sy": "640px",
+   "sw": "380px",
+   "sb": "70px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "35px",
+   "ly": "0px",
+   "lh": "200px"
+  }
+ },
+ {
+  "id": "CH-2611-06ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "hero_bayon_front.png",
+  "kick": "NEW BAYON",
+  "hook": "Your car<br><em>talks back!</em>",
+  "sticker": "<small>BUILT-IN</small><b>GEN AI</b><i>voice assistant</i>",
+  "pills": [
+   "12.3\" curved screens",
+   "Blind-spot view"
+  ],
+  "note": "Hyundai BAYON HX10",
+  "vars": {
+   "ht": "250px",
+   "h1": "128px",
+   "hx": "-120px",
+   "hy": "700px",
+   "hw": "1320px",
+   "fy": "3000px",
+   "gy": "1301px",
+   "sx": "650px",
+   "sy": "560px",
+   "sw": "400px",
+   "sb": "86px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "35px",
+   "ly": "0px",
+   "lh": "200px"
+  },
+  "bg": "radial-gradient(700px 600px at 50% 62%,rgba(0,200,230,.75) 0%,rgba(0,120,170,.45) 40%,rgba(0,20,40,0) 75%),linear-gradient(180deg,#000 0%,#031423 45%,#062236 70%,#000 100%)",
+  "floor": "linear-gradient(180deg,rgba(150,240,255,.35) 0,rgba(0,90,120,.55) 3px,rgba(0,50,70,.6) 90px,rgba(0,15,25,.92) 300px,#000 100%)",
+  "floorlight": "radial-gradient(50% 50% at 50% 45%,rgba(90,230,255,.45),rgba(0,160,200,.2) 55%,rgba(0,40,60,0) 100%)"
+ },
+ {
+  "id": "CH-2611-07ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "hero_bayon_side.png",
+  "kick": "DELIVERY DAY",
+  "hook": "The wait<br>is <em>OVER!</em>",
+  "sticker": "<small>NEW</small><b>BAYON</b><i>delivered!</i>",
+  "pills": [
+   "Welcome to the Capital Hyundai family"
+  ],
+  "note": "New keys. New era.",
+  "vars": {
+   "ht": "250px",
+   "h1": "128px",
+   "hx": "-100px",
+   "hy": "800px",
+   "hw": "1280px",
+   "fy": "3000px",
+   "gy": "1287px",
+   "sx": "650px",
+   "sy": "600px",
+   "sw": "400px",
+   "sb": "88px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "35px",
+   "ly": "0px",
+   "lh": "200px"
+  },
+  "bg": "radial-gradient(760px 620px at 50% 60%,rgba(255,190,90,.85) 0%,rgba(230,120,40,.5) 40%,rgba(40,10,0,0) 78%),linear-gradient(180deg,#120700 0%,#2a1206 45%,#3a1a08 70%,#120700 100%)",
+  "floor": "linear-gradient(180deg,rgba(255,210,150,.35) 0,rgba(110,50,15,.6) 3px,rgba(70,30,8,.65) 90px,rgba(30,12,2,.92) 300px,#0c0400 100%)",
+  "floorlight": "radial-gradient(50% 50% at 50% 45%,rgba(255,190,110,.5),rgba(220,120,50,.2) 55%,rgba(80,30,0,0) 100%)"
+ },
+ {
+  "id": "CH-2611-04ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "hero_CH-2611-04.png",
+  "kick": "REAL CUSTOMER STORY",
+  "hook": "My son's<br><em>accident…</em>",
+  "sticker": "<small>I PAID</small><b>₹0</b><i>cash</i>",
+  "pills": [
+   "24×7 roadside help",
+   "Daily repair updates",
+   "Cashless claim"
+  ],
+  "note": "13 years with Capital Hyundai",
+  "bg": "radial-gradient(760px 640px at 50% 58%,rgba(0,150,210,.7) 0%,rgba(0,80,150,.4) 40%,rgba(0,20,45,0) 76%),linear-gradient(180deg,#00122b 0%,#002C5F 50%,#00122b 100%)",
+  "vars": {
+   "ht": "250px",
+   "h1": "132px",
+   "hx": "-30px",
+   "hy": "590px",
+   "hw": "1140px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sx": "690px",
+   "sy": "560px",
+   "sw": "360px",
+   "sb": "140px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "33px",
+   "ly": "0px",
+   "lh": "0px"
+  }
+ },
+ {
+  "id": "AM-2611-02ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "hero_x3xo.png",
+  "kick": "XUV 3XO ZNG",
+  "hook": "Petrol ya CNG?<br><em>Galti mat karo!</em>",
+  "sticker": "<small>CNG MEIN</small><b>24.7</b><i>km/kg*</i>",
+  "pills": [
+   "200 Nm dono mein",
+   "270 L boot"
+  ],
+  "note": "Mahindra XUV 3XO ZNG · *claimed",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "floor": "linear-gradient(180deg,rgba(255,255,255,.35) 0,rgba(70,72,80,.6) 3px,rgba(40,42,48,.7) 90px,rgba(12,12,14,.94) 300px,#030303 100%)",
+  "floorlight": "radial-gradient(50% 50% at 50% 45%,rgba(240,245,255,.5),rgba(160,170,190,.22) 55%,rgba(40,40,50,0) 100%)",
+  "vars": {
+   "ht": "250px",
+   "h1": "112px",
+   "hx": "-80px",
+   "hy": "760px",
+   "hw": "1240px",
+   "fy": "3000px",
+   "gy": "1324px",
+   "sx": "650px",
+   "sy": "610px",
+   "sw": "400px",
+   "sb": "96px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "35px",
+   "ly": "0px",
+   "lh": "200px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff"
+  }
+ },
+ {
+  "id": "DEM-2611-04ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "hero_x3xo.png",
+  "kick": "XUV 3XO ZNG",
+  "hook": "₹2 lakh down?<br><em>EMI kitni?</em>",
+  "sticker": "<small>EMI APPROX</small><b>₹19,250</b><i>per month*</i>",
+  "pills": [
+   "₹9.99 lakh ex-showroom",
+   "5 saal · 9%"
+  ],
+  "note": "*Indicative example · T&C apply",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "floor": "linear-gradient(180deg,rgba(255,255,255,.35) 0,rgba(70,72,80,.6) 3px,rgba(40,42,48,.7) 90px,rgba(12,12,14,.94) 300px,#030303 100%)",
+  "floorlight": "radial-gradient(50% 50% at 50% 45%,rgba(240,245,255,.5),rgba(160,170,190,.22) 55%,rgba(40,40,50,0) 100%)",
+  "vars": {
+   "ht": "250px",
+   "h1": "124px",
+   "hx": "-80px",
+   "hy": "760px",
+   "hw": "1240px",
+   "fy": "3000px",
+   "gy": "1324px",
+   "sx": "650px",
+   "sy": "610px",
+   "sw": "400px",
+   "sb": "68px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "35px",
+   "ly": "0px",
+   "lh": "200px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff"
+  }
+ },
+ {
+  "id": "AM-2611-03ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "hero_cyl.png",
+  "kick": "CNG SAFETY",
+  "hook": "Gas leak ho<br><em>gayi toh?</em>",
+  "sticker": "<small>BHARAT NCAP</small><b>5★</b><i>safety</i>",
+  "pills": [
+   "Leak? Car khud petrol pe",
+   "6 airbags + ESC"
+  ],
+  "note": "Mahindra XUV 3XO ZNG",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "h1": "132px",
+   "hx": "-40px",
+   "hy": "600px",
+   "hw": "1160px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sx": "680px",
+   "sy": "560px",
+   "sw": "370px",
+   "sb": "130px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff"
+  }
+ },
+ {
+  "id": "AM-2611-04ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "card_am04.png",
+  "kick": "BE 6 SPORTEQ",
+  "hook": "EV sirf<br><em>₹11.45 lakh?</em>",
+  "sticker": "<small>BATTERY</small><b>₹3.75</b><i>per km</i>",
+  "pills": [
+   "Battery as a Service",
+   "Full car ₹19.45 lakh"
+  ],
+  "note": "Mahindra BE 6 SPORTEQ · ex-showroom, T&C apply",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff",
+   "h1": "128px",
+   "hx": "-50px",
+   "hy": "690px",
+   "hw": "1180px",
+   "sx": "660px",
+   "sy": "600px",
+   "sw": "400px",
+   "sb": "104px"
+  }
+ },
+ {
+  "id": "AM-2611-05ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "card_am05.png",
+  "kick": "EV CHARGING",
+  "hook": "Society bole<br><em>charger nahi?</em>",
+  "sticker": "<small>20→80%</small><b>20</b><i>min*</i>",
+  "pills": [
+   "180 kW fast charger",
+   "Arav Sector 83"
+  ],
+  "note": "Mahindra BE 6 · *Mahindra's claim, on a fast charger",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff",
+   "h1": "128px",
+   "hx": "-50px",
+   "hy": "760px",
+   "hw": "1180px",
+   "sx": "660px",
+   "sy": "690px",
+   "sw": "380px",
+   "sb": "130px"
+  }
+ },
+ {
+  "id": "AM-2611-06ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "card_am06.png",
+  "kick": "SHOWROOM VISIT",
+  "hook": "Price online hai,<br><em>showroom kyun?</em>",
+  "sticker": "<small>EK HI</small><b>Jagah</b><i>sab kuch</i>",
+  "pills": [
+   "Sahi variant",
+   "EMI + exchange"
+  ],
+  "note": "Mahindra Arav · Gurgaon | Manesar",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff",
+   "h1": "104px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "580px",
+   "sw": "370px",
+   "sb": "96px"
+  }
+ },
+ {
+  "id": "AM-2611-07ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "card_amr6.png",
+  "kick": "SERVICE TIP",
+  "hook": "Service matlab<br><em>sirf oil change?</em>",
+  "sticker": "<small>BILKUL</small><b>NAHI!</b>",
+  "pills": [
+   "Poori checklist",
+   "Genuine parts"
+  ],
+  "note": "Mahindra Arav workshop",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff",
+   "h1": "120px",
+   "hx": "70px",
+   "hy": "560px",
+   "hw": "940px",
+   "sx": "680px",
+   "sy": "620px",
+   "sw": "360px",
+   "sb": "96px"
+  }
+ },
+ {
+  "id": "MRH-2611-05ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "hero_creta_front.png",
+  "kick": "CAR LENE KA PLAN?",
+  "hook": "December<br>ya <em>January?</em>",
+  "sticker": "<small>REGISTRATION</small><b>2026</b><i>ya 2027?</i>",
+  "pills": [
+   "Resale value",
+   "Manufacturing month"
+  ],
+  "note": "Booking se pehle ye zaroor dekhiye",
+  "vars": {
+   "ht": "250px",
+   "h1": "128px",
+   "hx": "-80px",
+   "hy": "660px",
+   "hw": "1240px",
+   "fy": "3000px",
+   "gy": "1378px",
+   "sx": "650px",
+   "sy": "610px",
+   "sw": "400px",
+   "sb": "84px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "35px",
+   "ly": "0px",
+   "lh": "200px"
+  }
+ }
+]

@@ -35,7 +35,26 @@ Prices change; re-read the sites before using a price in a post, and label it "e
 
 ## Rules the user set for statics
 
-- Capital Hyundai Dadri number: 072900 77380.
+- Capital Hyundai Dadri showroom number: 72900 77273, as on Capital Hyundai's reel end card (user, 9 Nov 2026: the end
+  card and Google numbers are both correct; use the end card one everywhere so posts match). It replaces 072900 77380.
+  Service posts keep the Google Business Profile service numbers the user approved on 8 Nov (Dadri service 072900 79106).
+- Phone numbers are settled (user, 9 Nov 2026): keep using the numbers already on our posts and in `clients.json`. Reel end
+  cards are the client's own and may list other numbers; don't compare against them or raise it again.
+- Capital Hyundai's showrooms and service centres post on one account (@capitalhyundai): plan showroom and service
+  content together on its calendar (user, 8 Nov 2026).
+- Footer numbers follow the post's topic (user, 8 Nov 2026): a service post (service review, service tip, camp)
+  shows the service centre numbers, a showroom/sales post shows the showroom numbers, a general post shows both.
+  Service numbers per client are in `statics/clients.json` ("service"); use only ones marked confirmed.
+- Static image quality (user, 8 Nov 2026): keep masters at 2160x2700 (4:5), JPEG q95 4:4:4, high-resolution logos;
+  post a 1080x1350 copy to Instagram and the 2160x2700 file to Facebook. Details in `statics/review_card/README.md`.
+- Logo size on our cards (user, 8 Nov 2026): keep the larger size, not the smaller size the old feed posts use. On a
+  1080px-wide card the logo is 74px tall for Capital Hyundai and Dee Emm Hyundai (about 395px wide), 110px for the
+  stacked M R Hyundai logo, 84px for Mahindra Arav and 108px for the Dee Emm Mahindra twin-peaks logo, inside a
+  130px header 64px from the top.
+- Dee Emm Mahindra logo depends on the topic (user, 8 Nov 2026): a post or review about EVs (BE 6, XEV 9e, XEV 9S,
+  XUV 3XO EV, XUV400, charging) uses the EV logo (white loop mark); everything else, i.e. petrol/diesel/CNG cars,
+  service, insurance, uses the twin-peaks "DEE EMM MAHINDRA, SERVING GURGAON SINCE 2019" logo (white version on dark
+  backgrounds, black on light). File ids are in `statics/clients.json`.
 - Car & Bike phone: 98185 64808; the Dee Emm logo may sit alongside the car&bike logo.
 - Dee Emm Mahindra: everyday footer (CTA + phone); add its six locations only when they fit cleanly.
 - Mahindra Arav sells personal SUVs and commercial **pickups only** (Bolero Pik-Up, Bolero Camper, Maxx City, Maxx HD,
