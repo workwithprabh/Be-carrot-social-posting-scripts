@@ -586,5 +586,202 @@
    "ly": "0px",
    "lh": "200px"
   }
+ },
+ {
+  "id": "MRH-2611-04ctr",
+  "img": "card_mrh04.png",
+  "kick": "FOG DRIVING",
+  "hook": "Fog mein<br><em>high beam?</em>",
+  "sticker": "<small>HAMESHA</small><b>LOW</b><i>beam</i>",
+  "pills": [
+   "Fog lamps ON",
+   "Speed kam, doori zyada"
+  ],
+  "note": "M R Hyundai · Shalimar Garden",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "124px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "580px",
+   "sw": "370px",
+   "sb": "96px"
+  },
+  "tpl": "reelcover_ctr.html"
+ },
+ {
+  "id": "MRH-2611-06ctr",
+  "img": "card_mrh06.png",
+  "kick": "DASHBOARD ALERT",
+  "hook": "Ye light jali?<br><em>Ignore mat karo!</em>",
+  "sticker": "<small>YE</small><b>4</b><i>lights</i>",
+  "pills": [
+   "Oil",
+   "Temperature",
+   "Battery",
+   "Brake"
+  ],
+  "note": "M R Hyundai service · Shalimar Garden",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "104px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "580px",
+   "sw": "370px",
+   "sb": "150px"
+  },
+  "tpl": "reelcover_ctr.html"
+ },
+ {
+  "id": "MRH-2611-07ctr",
+  "img": "card_mrh07.png",
+  "kick": "HYUNDAI LENE KA PLAN?",
+  "hook": "Gaadi yahan se,<br><em>service kahan se?</em>",
+  "sticker": "<small>EK HI</small><b>Jagah</b><i>dono</i>",
+  "pills": [
+   "Showroom",
+   "Service"
+  ],
+  "note": "M R Hyundai · Loni Road, opp. Shalimar Garden",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "100px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "580px",
+   "sw": "370px",
+   "sb": "96px"
+  },
+  "tpl": "reelcover_ctr.html"
+ },
+ {
+  "id": "DEM-2612-01ctr",
+  "img": "card_dem01.png",
+  "kick": "BE 6 SPORTEQ",
+  "hook": "Battery ka paisa<br><em>har km pe?</em>",
+  "sticker": "<small>BATTERY EMI</small><b>₹6,975</b><i>se shuru*</i>",
+  "pills": [
+   "BE 6 ₹11.45 lakh se*",
+   "Km ka alag charge nahi"
+  ],
+  "note": "Mahindra BaaS · *ex-showroom, T&C apply",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "100px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "580px",
+   "sw": "370px",
+   "sb": "78px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff"
+  },
+  "tpl": "reelcover_ctr.html"
+ },
+ {
+  "id": "DEM-2612-02ctr",
+  "img": "card_dem02.png",
+  "kick": "GURGAON WALON!",
+  "hook": "EV pe road tax<br><em>maaf!</em>",
+  "sticker": "<small>BACHAT</small><b>₹2.44L+</b><i>Gurugram*</i>",
+  "pills": [
+   "₹30 lakh tak 100% maaf",
+   "Upar 50% maaf"
+  ],
+  "note": "Haryana EV policy · *Mahindra EV, Gurugram rate",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "112px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "580px",
+   "sw": "370px",
+   "sb": "78px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff"
+  },
+  "tpl": "reelcover_ctr.html"
+ },
+ {
+  "id": "DEM-2612-04ctr",
+  "img": "card_dem04.png",
+  "kick": "XEV 9e CINELUXE",
+  "hook": "Cinema yaad<br><em>aaya na?</em>",
+  "sticker": "<small>SIRF</small><b>₹29.35</b><i>lakh*</i>",
+  "pills": [
+   "16 Harman Kardon speakers",
+   "Satin finish"
+  ],
+  "note": "Mahindra XEV 9e Cineluxe · *ex-showroom",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "118px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "580px",
+   "sw": "370px",
+   "sb": "82px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff"
+  },
+  "tpl": "reelcover_ctr.html"
  }
 ]
