@@ -7,3 +7,5 @@ finance/*.xls
 finance/*.xlsx
 finance/*.pdf
 statement_rows.json
+# invoice PDFs (bank details)
+/*Invoice*.pdf

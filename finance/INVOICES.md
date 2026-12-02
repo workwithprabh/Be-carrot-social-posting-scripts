@@ -42,6 +42,15 @@ The tax block moves down when there are more items, so read the tab before chang
   November 2026", "Mahindra Arav Non GST November 2026"), copied from the previous month's non-GST tab: dated the 1st
   ("Submitted on 01/12/2026"), due the last day of that month, 0% tax. Next numbers: Dee Emm Hyundai #8, Arav #3.
 
+## MR Hyundai ad spends (separate bill, payable to Prabh)
+
+Prabh tops up MR Hyundai's Meta ad account and bills MR Hyundai for it separately, made in the same outside invoice
+tool as the non-GST bills: title "MR Hyundai Ad Spends Invoice", from "Prabhjyot Singh", bill to "MR Hyundai Shalimar
+Garden", own numbering, dated the 1st, 30 days, PO Number 1, Tax (0%), one line per month ("Meta Ad Spends
+<Month> 2026"), payable to Prabh's own account. An unpaid bill's months are carried into the next one.
+#1 (1 Nov 2026) = August-October; #2 (1 Dec 2026) = August-November, made as a PDF by Claude from the user's
+figures (the November figure came from the user).
+
 ## Monthly retainers (latest invoices)
 
 | Client (legal name) | Tab name | Item | Subtotal |
