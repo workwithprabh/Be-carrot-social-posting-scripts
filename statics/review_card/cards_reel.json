@@ -783,5 +783,37 @@
    "kickfg": "#fff"
   },
   "tpl": "reelcover_ctr.html"
+ },
+ {
+  "id": "CH-2611-09ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "card_ch09.png",
+  "kick": "REAL CUSTOMER STORY",
+  "hook": "One call.<br><em>Help arrived.</em>",
+  "sticker": "<small>CAR BACK IN</small><b>24</b><i>hours</i>",
+  "pills": [
+   "Family dropped home",
+   "Cost explained upfront"
+  ],
+  "note": "Gaurav, Capital Hyundai customer",
+  "bg": "radial-gradient(760px 640px at 50% 58%,rgba(0,150,210,.7) 0%,rgba(0,80,150,.4) 40%,rgba(0,20,45,0) 76%),linear-gradient(180deg,#00122b 0%,#002C5F 50%,#00122b 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "124px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "580px",
+   "sw": "370px",
+   "sb": "150px"
+  }
  }
 ]
