@@ -48,8 +48,9 @@ Prabh tops up MR Hyundai's Meta ad account and bills MR Hyundai for it separatel
 tool as the non-GST bills: title "MR Hyundai Ad Spends Invoice", from "Prabhjyot Singh", bill to "MR Hyundai Shalimar
 Garden", own numbering, dated the 1st, 30 days, PO Number 1, Tax (0%), one line per month ("Meta Ad Spends
 <Month> 2026"), payable to Prabh's own account. An unpaid bill's months are carried into the next one.
-#1 (1 Nov 2026) = August-October; #2 (1 Dec 2026) = August-November, made as a PDF by Claude from the user's
-figures (the November figure came from the user).
+#1 (1 Nov 2026) = August-October; #2 (1 Dec 2026) = August-November, ₹6,286.14, made in this workbook as the tab
+"MR Hyundai Ad Spends November 2026" (copied from a non-GST tab; payable to Prabh). Make the next one the same way:
+copy the tab, add the new month's line, keep unpaid months, raise the number. The month's figure comes from the user.
 
 ## Monthly retainers (latest invoices)
 
