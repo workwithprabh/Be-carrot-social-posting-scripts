@@ -177,18 +177,20 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   client, add a row: copy the last row's formulas down (copyPaste PASTE_FORMULA), then set A, B and D (and for
   statics C, E "—", G and P). Post Capital content only when its row here says Approved, on its planned date.
 - Capital Hyundai Dadri showroom number is 72900 77273 everywhere (user, 9 Nov 2026; matches the reel end card).
-- Boosting: rules and ad accounts are in `config/boost.json` (Instagram only, Advantage+ audience, all of India, goal engagement (user, 15 Nov 2026: "engagement for all boosts from now"), Rs 100/day for
+- Boosting: rules and ad accounts are in `config/boost.json` (Instagram only, Advantage+ audience, all of India, goal profile visits (user, 2 Dec 2026), Rs 100/day for
   48 hours, Rs 200 per reel; user, 27 Nov 2026: "2 days, 48 hours only, nothing more is required"; was 65 hours from 13 Nov). Capital Hyundai and M R Hyundai always use their own ad account; Car & Bike always uses the Dee Emm Hyundai
   ad account only (user, 13 Nov 2026); every client's boost targets all of India (user, 13 Nov 2026; `country` in boost.json); Mahindra Arav and Dee Emm Mahindra fall
   back to the Dee Emm Hyundai / Car & Bike account only when their own can't cover the boost. Create boosts paused,
   show the batch, and activate only after the user says yes. `python scripts/check_ads.py` checks access and balances;
   `python scripts/boost_reel.py plan|create|activate|delete` makes the boost (create = paused, no spend);
   `boost_reel.py results <campaign_id> ...` reads spend, reach, profile visits, likes, comments, shares, saves (read-only).
-  Every boost, every client, uses the engagement goal (likes, comments, shares, saves; OUTCOME_ENGAGEMENT /
-  POST_ENGAGEMENT), the script's default since 15 Nov 2026. `--goal visits` (profile visits) only if the user asks for it.
-  User, 18 Nov 2026, after comparing results (engagement: ~Rs 0.10 per like, 2.4x the reach, but ~4 profile visits
-  per Rs 100 against 147 with the visits goal; comments ~0 either way): stick to engagement only; enquiry reels get a
-  comment-for-reply call to action in the caption instead (`captions/STYLE.md`).
+  **Profile visits for every boost from 2 Dec 2026 (user: "engagement ads are just getting more views but not profile
+  followers").** OUTCOME_TRAFFIC / VISIT_INSTAGRAM_PROFILE, the script's default; `--goal engagement` only if the user
+  asks. Meta has no goal that optimises for follows, so profile visits is the closest; judge boosts on cost per follow
+  (Ads Manager's "Instagram follows" column: spend / follows), not views. Earlier data (18 Nov 2026): engagement gave
+  ~Rs 0.10 per like and 2.4x the reach but ~4 profile visits per Rs 100, against 147 with the visits goal. Engagement
+  was the default from 15 Nov to 2 Dec 2026. Enquiry reels keep the comment-for-reply call to action in the caption
+  (`captions/STYLE.md`).
 - Posting rhythm and static-post rules: `statics/BRAND_SOURCES.md` (a post every second day, cycling 2 videos then 1
   static, flexible when videos are short). Client contacts and logos: `statics/clients.json`.
 - Static content buckets and the Calendar/Reviews tabs: `statics/CONTENT_BUCKETS.md`. Google reviews come from

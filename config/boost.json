@@ -5,7 +5,7 @@
   "per_reel_inr": 200,
   "placement": "instagram_only",
   "audience": "advantage_plus",
-  "goal": "engagement for every boost (user, 15 Nov 2026): OUTCOME_ENGAGEMENT, optimisation POST_ENGAGEMENT, destination ON_POST. Profile visits (--goal visits) only when the user asks",
+  "goal": "profile visits for every boost from 2 Dec 2026 (user: engagement brought views but not followers): OUTCOME_TRAFFIC, optimisation VISIT_INSTAGRAM_PROFILE, the script's default. Engagement (--goal engagement) only when the user asks. Judge boosts on cost per Instagram follow (Ads Manager 'Instagram follows' column), not views",
   "clients": {
     "CH": {
       "name": "Capital Hyundai",
