@@ -11,10 +11,8 @@ import os
 import tempfile
 import time
 
-from PIL import Image
-
 from publish_reel import GRAPH, already_posted, call, post_form
-from publish_static import page_token, upload_photo
+from publish_static import ig_copy_of, page_token, upload_photo
 
 
 def wait_ready(cid, token):
@@ -33,7 +31,7 @@ def publish_instagram(a, token, ptoken, caption):
     try:
         for path in a.images:
             ig_copy = os.path.join(tempfile.mkdtemp(), 'ig.jpg')
-            Image.open(path).convert('RGB').resize((1080, 1350), Image.LANCZOS).save(ig_copy, quality=95, subsampling=0)
+            ig_copy_of(path, ig_copy)
             h = upload_photo(a.page_id, ptoken, ig_copy, {'published': 'false'})['id']
             helpers.append(h)
             url = max(call('GET', f'{GRAPH}/{h}', ptoken, {'fields': 'images'})['images'], key=lambda i: i['width'])['source']
