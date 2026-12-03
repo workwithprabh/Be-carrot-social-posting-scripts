@@ -144,6 +144,11 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   show the user and ask: don't repost or replace it yourself. `publish_static.py` and `publish_reel.py` refuse to post
   when a live post on the target platform opens with the same caption line (ALREADY POSTED); never get around that
   with `--allow-repost` unless the user has said in so many words to post that one again.
+- **Never delete a live post (user, 3 Dec 2026).** Capital Hyundai's reel CH-2610-08 vanished from Instagram and
+  Facebook between 13 Nov 10:10 pm and 15 Nov 10:11 am IST with no Meta notice and nothing in the Page's activity log;
+  the most likely cause is an ad-hoc API delete by an earlier session. Never send DELETE to a post, reel, story or
+  video id on any client account (only to our own helper photos and our own paused boost campaigns), unless the user
+  names that exact link and says to delete it. Record every deletion, with the link and time, in the row's Notes.
 - Stories (user, 15 Nov 2026): the user wants each post SHARED to the Instagram and Facebook Story (the post card that
   links back to the post), not a separate Story image. Meta's API can't share a post to a Story, so the team does it
   in the app after each post (Instagram: paper plane > Add post to your story; Facebook: Share > Share to your story).
