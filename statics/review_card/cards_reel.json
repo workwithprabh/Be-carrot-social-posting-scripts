@@ -815,5 +815,36 @@
    "sw": "370px",
    "sb": "150px"
   }
+ },
+ {
+  "id": "DEH-2612-01ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "card_deh2612_01.png",
+  "kick": "AQI ALERT",
+  "hook": "Car ke andar ki<br><em>hawa saaf hai?</em>",
+  "sticker": "<small>FILTER BADLO</small><b>10,000</b><i>km ya 1 saal</i>",
+  "pills": [
+   "Recirculation ON",
+   "Cabin filter check"
+  ],
+  "note": "Dee Emm Hyundai service",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "104px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "590px",
+   "sw": "370px",
+   "sb": "84px"
+  }
  }
 ]
