@@ -45,6 +45,9 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
 
 ## Rules the user set
 
+- **Capital Hyundai is no longer a client (user, 6 Dec 2026).** Don't check, caption, make covers for, post, boost
+  or schedule anything for Capital Hyundai (CH-...), and ignore the Capital rules below unless the user brings the
+  client back.
 - Post only when the user says to upload specific Video IDs. The Post date column is not a schedule.
 - **No reposts (user, 17 Nov 2026).** The sheet's Status isn't enough: the team sometimes posts a reel from the app
   without marking it Posted (AM-2610-07 was on Instagram since 23 Oct, still "Approved", and was posted again on
