@@ -24,13 +24,9 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   Video ID. `scripts/fetch_thumbnail.py <ID>` copies one into `thumbnails/`; its raw GitHub URL on `main` is the
   Instagram `cover_url`.
 
-- **Company finances:** "Freelance Payment" Google Sheet id `1tucoQHv6ktk28JxGw2dtAqWJQKqwPYTStugQQ5mqo_Y`, one
-  tab per month. Layout, how expenses are labelled, and the steps for turning a partner's UPI/bank statement into
-  rows (`finance/import_statement.py`, rules in `finance/rules.json`): `finance/README.md`. Statements are never
-  committed.
-- **Invoices:** "Be Carrot Social Media Invoice" Google Sheet id `11Pj5_D0I5sVUa5m6ZCKVbFoTGElyfcOZLPnVZhHP-Og`,
-  one tab per invoice, one running invoice number. Layout, tax rules and how to make the next one:
-  `finance/INVOICES.md`.
+- **Company finances and invoices:** "Freelance Payment" sheet `1tucoQHv6ktk28JxGw2dtAqWJQKqwPYTStugQQ5mqo_Y` and
+  "Be Carrot Social Media Invoice" sheet `11Pj5_D0I5sVUa5m6ZCKVbFoTGElyfcOZLPnVZhHP-Og`. The playbook and statement
+  importer moved to the `workwithprabh/becarrot-website` repo, folder `finance/` (README.md, INVOICES.md).
 
 ## Rules the user set
 
