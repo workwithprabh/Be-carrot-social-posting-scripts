@@ -846,5 +846,36 @@
    "sw": "370px",
    "sb": "84px"
   }
+ },
+ {
+  "id": "DEH-2612-02ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "card_deh2612_02.png",
+  "kick": "GAADI KAB LEIN?",
+  "hook": "December ya<br><em>January?</em>",
+  "sticker": "<small>RC PE SAAL</small><b>2026</b><i>ya 2027?</i>",
+  "pills": [
+   "Resale value",
+   "Year-end offers"
+  ],
+  "note": "Dee Emm Hyundai",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "104px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "590px",
+   "sw": "370px",
+   "sb": "84px"
+  }
  }
 ]
