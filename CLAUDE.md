@@ -36,6 +36,9 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
 - **Daily sync:** a scheduled task adds new videos and Dee Emm Hyundai reviews to the sheet every day at 8:45 IST.
   What it does, its ID and its full prompt: `ops/DAILY_SYNC.md` (update that file whenever the prompt changes, and
   update the prompt whenever a tab's columns change).
+- **Posting reminder (user, 10 Dec 2026):** scheduled task `trig_01GC6F6RtNjCQh1HHTdxehF3` runs every second day at
+  10:47 IST (cron `*/2` day of month, so 31st and 1st run back to back), reads the last Instagram post of AM, DEM, DEH
+  and MRH (read-only, Meta tokens) and pushes a "POST DUE / OK" table to the user's phone. No connectors; it never posts.
 - **Edited videos:** owned by becarrotsocial@gmail.com, one root folder per client, one subfolder per month
   ("Nov 2026", "Sept 2026", ...), shared "Anyone with the link can view". Root folder ids are in
   `scripts/list_videos.py`, which finds the month folders by name.
