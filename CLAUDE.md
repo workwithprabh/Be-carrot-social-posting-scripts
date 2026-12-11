@@ -193,7 +193,7 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   type after the approval day, in the order Reel, Reel, Static. When a new Capital reel or static is ready for the
   client, add a row: copy the last row's formulas down (copyPaste PASTE_FORMULA), then set A, B and D (and for
   statics C, E "—", G and P). Post Capital content only when its row here says Approved, on its planned date.
-- **Mahindra Arav Sector 95 number is 98734 35712 (user, 9 Dec 2026)** in every new post and reel; the old 88601 03798
+- **Mahindra Arav has two numbers (user, 11 Dec 2026): 88600 86639 (Manesar, Sector 83) and 98734 35712 (Sector 95).** Either one on an Arav reel or post is correct; anything else is wrong. **Sector 95 is 98734 35712 (user, 9 Dec 2026)** in every new post and reel; the old 88601 03798
   must not be used again (`statics/clients.json` `phone_sector95`). Instagram captions can't be edited through the API
   ("Unknown method"); Facebook post captions can (POST the post id with `message`).
 - Capital Hyundai Dadri showroom number is 72900 77273 everywhere (user, 9 Nov 2026; matches the reel end card).
