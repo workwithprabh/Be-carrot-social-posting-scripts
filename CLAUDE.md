@@ -51,6 +51,12 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
 - **Capital Hyundai is no longer a client (user, 6 Dec 2026).** Don't check, caption, make covers for, post, boost
   or schedule anything for Capital Hyundai (CH-...), and ignore the Capital rules below unless the user brings the
   client back.
+- **Post only after the user's explicit approval in this chat (user, 11 Dec 2026).** Before any upload, show the
+  final image or video and ask in so many words "Should I post X on Y?"; post only after a clear yes to that exact
+  question in the chat. Remarks like "good to go", "looks fine" or "the other one is fine" are not a go-ahead to
+  post: ask first. (On 11 Dec 2026 a corrected DEH offer post went to Instagram on "good to go" and had to be
+  deleted.) A later "don't post" or "hold" cancels any earlier yes. When the user says not to post for now, post
+  nothing until they say otherwise.
 - Post only when the user says to upload specific Video IDs. The Post date column is not a schedule.
 - **No reposts (user, 17 Nov 2026).** The sheet's Status isn't enough: the team sometimes posts a reel from the app
   without marking it Posted (AM-2610-07 was on Instagram since 23 Oct, still "Approved", and was posted again on
