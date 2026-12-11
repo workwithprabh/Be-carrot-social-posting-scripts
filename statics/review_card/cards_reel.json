@@ -939,5 +939,73 @@
    "sw": "370px",
    "sb": "140px"
   }
+ },
+ {
+  "id": "AM-2611-08ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "card_am2611_08.png",
+  "kick": "BUSINESS KE LIYE PICKUP?",
+  "hook": "Pickup lein<br><em>kahan se?</em>",
+  "sticker": "<small>4 PICKUPS</small><b>1</b><i>jagah</i>",
+  "pills": [
+   "Bolero Pik-Up, Camper, MaXX, Veero",
+   "Finance aur service bhi yahin"
+  ],
+  "note": "Mahindra Arav, Gurgaon | Manesar",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff",
+   "h1": "120px",
+   "hx": "40px",
+   "hy": "650px",
+   "hw": "1000px",
+   "sx": "700px",
+   "sy": "560px",
+   "sw": "360px",
+   "sb": "96px"
+  }
+ },
+ {
+  "id": "AM-2611-09ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "card_am2611_09.png",
+  "kick": "ROZ HIGHWAY PE CHALTE HO?",
+  "hook": "Highway pe<br><em>CNG chalegi?</em>",
+  "sticker": "<small>CNG KAM?</small><b>PETROL</b><i>mode</i>",
+  "pills": [
+   "Route pe CNG stations dekhiye",
+   "Daily running se decide kijiye"
+  ],
+  "note": "XUV 3XO ZNG at Mahindra Arav",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff",
+   "h1": "120px",
+   "hx": "40px",
+   "hy": "740px",
+   "hw": "1000px",
+   "sx": "700px",
+   "sy": "560px",
+   "sw": "360px",
+   "sb": "74px"
+  }
  }
 ]
