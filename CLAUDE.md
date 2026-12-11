@@ -198,7 +198,7 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   ("Unknown method"); Facebook post captions can (POST the post id with `message`).
 - Capital Hyundai Dadri showroom number is 72900 77273 everywhere (user, 9 Nov 2026; matches the reel end card).
 - Boosting: rules and ad accounts are in `config/boost.json` (Instagram only, Advantage+ audience, all of India, goal profile visits (user, 2 Dec 2026), Rs 100/day for
-  48 hours, Rs 200 per reel; user, 27 Nov 2026: "2 days, 48 hours only, nothing more is required"; was 65 hours from 13 Nov). Capital Hyundai and M R Hyundai always use their own ad account; Car & Bike always uses the Dee Emm Hyundai
+  72 hours from the moment the boost starts, Rs 300 per reel (user, 11 Dec 2026: "stick to the 3 day rule", no 5-day boosts; was 48 hours from 27 Nov, 65 hours from 13 Nov). Capital Hyundai and M R Hyundai always use their own ad account; Car & Bike always uses the Dee Emm Hyundai
   ad account only (user, 13 Nov 2026); every client's boost targets all of India (user, 13 Nov 2026; `country` in boost.json); Mahindra Arav and Dee Emm Mahindra fall
   back to the Dee Emm Hyundai / Car & Bike account only when their own can't cover the boost. Create boosts paused,
   show the batch, and activate only after the user says yes. `python scripts/check_ads.py` checks access and balances;
