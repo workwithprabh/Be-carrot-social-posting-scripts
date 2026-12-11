@@ -908,5 +908,36 @@
    "sw": "370px",
    "sb": "84px"
   }
+ },
+ {
+  "id": "DEH-2612-04ctr",
+  "tpl": "reelcover_ctr.html",
+  "img": "card_deh2612_04.png",
+  "kick": "NAYI HYUNDAI LENI HAI?",
+  "hook": "Purani gaadi ka<br><em>kya karein?</em>",
+  "sticker": "<small>EXCHANGE IN</small><b>3</b><i>steps</i>",
+  "pills": [
+   "Our team checks it and quotes a price",
+   "Adjusted in your new Hyundai"
+  ],
+  "note": "Exchange at Dee Emm Hyundai",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "104px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "590px",
+   "sw": "370px",
+   "sb": "140px"
+  }
  }
 ]
