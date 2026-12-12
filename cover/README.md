@@ -178,3 +178,43 @@ pop like the presenter used to, so every scene cover gets:
   so the car stays grounded;
 - the background blurred 5 px, kept bright (x0.97), warmed slightly, with a warm light behind and above the subject.
 Rate it against an approved cover before sending: the subject should be the most eye-catching thing on the cover.
+
+## Retired: presenter-face covers (rules 1-8 from CLAUDE.md, 9-11 Nov 2026)
+
+Replaced on 15 Nov 2026 by "Reel covers = the static-post design at 9:16, no presenter faces, every client" and the
+high-CTR rules (CLAUDE.md). Moved here unchanged on 12 Dec 2026; do not use for new covers.
+
+```text
+- **Thumbnail standard (user, 9 Nov 2026: "perfect", use for all future thumbnails).** Recipe in `cover/README.md`
+  (sections "v2 style", "Faces: expression rules", "AI expression edit"); reference covers: AM-2610-05 (the user's
+  pick) and the finals of DEH-2610-04, DEH-2610-05, AM-2610-07.
+  1. Decide the reel's mood first (happy/reassuring = confident closed-mouth smile; shocking news = shocked, brows
+     high, eyes wide, round "O" mouth; emotional = soft brows, closed mouth; advice = calm, confident smile).
+  2. Pick the clearest, front-facing close-up of the presenter, then edit only the expression with Canva's
+     `generate-image` (same person, clothes, setting; no teeth, no mid-word mouth; soft even front light, glowing
+     skin). Never use a talking frame with the mouth open or teeth showing. Check with `cover/face_expr.py`.
+  3. Build with `cover/build_v2.py`: big bright presenter on the right (face ~26% of the width), thin gold (Mahindra)
+     or white-blue (Hyundai) edge glow, lightly blurred real background with no presenter in it, headline of 2 lines
+     plus a neon box with the main question, a small tilted card from the reel on the left. No brand logo on reel
+     thumbnails (user, 9 Nov 2026); the account posting it already shows the brand. No "WATCH THIS FIRST!" banner
+     either (user, 9 Nov 2026: it has been there too long and isn't needed).
+  4. Notes on the row say "presenter's expression edited with AI".
+  5. Hyundai covers (user, 9 Nov 2026: Capital Hyundai looked dim, no glow): set `strong_rim`, `backlight` 0.6,
+     `face_light` 8, `target_L` 66, no `skin_neutral` (it turned the skin white; keep the warm natural tone) (cover/README.md "Hyundai brightness and glow"), and give each
+     reel a distinct expression.
+  6. **Skin tone (user, 9 Nov 2026: approved on CH-2610-06, "looking good").** Keep the warm, natural skin of the
+     earlier covers; never let it go pale or white. Check with `python3 cover/skin_tone.py <cover>`: skin chroma about
+     29-38 (the old covers' range), L about 66-80. If an AI edit comes out pale, warm it gently with `skin_ab`
+     (e.g. [1.25, 1.05]); stronger values turn the face red and the lips magenta, so look at a face crop every time.
+  7. **Skin hue (user, 11 Nov 2026: Car & Bike faces looked "very odd", orange).** Keep skin hue about 48-55 deg (approved
+     covers: DEH-2610-05 48, AM-2610-05 50, CH-2610-06 55); above ~60 reads orange/filtered. When warming a pale frame
+     with `skin_shift`, add red as well as yellow (CB-2611-02: [16, 21]; CB-2611-03: [10, 8]); a yellow-heavy shift
+     ([8, 22]) gave hue 63-72. Too much red tints brown hair and the face pink. Keep the gold backlight low (0.2) on
+     Car & Bike covers. Compare face crops with an approved cover before sending.
+  8. **Car & Bike covers keep the presenter (user, 11 Nov 2026).** A car-only cover was rejected ("looks like the car is
+     flying"). What the approved covers have and the first CB covers lacked: a bright, coloured real showroom behind
+     the presenter (not near-black), a thin glow (no thick gold halo), a distinct expression per reel, and a real photo
+     side card (not a text-heavy stock list). Details in cover/README.md "Approved covers: what they share".
+     Approved references (user, 11 Nov 2026): CB-2611-02 and CB-2611-03 with a natural closed-lip smile edited from a
+     real smiling frame (identity kept), and CH-2611-02.
+```
