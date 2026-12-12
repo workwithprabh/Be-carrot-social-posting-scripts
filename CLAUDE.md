@@ -248,8 +248,8 @@ it reaches all six Pages with CREATE_CONTENT (Dee Emm Mahindra and M R Hyundai a
 their posts, which the old DEM Page token could not). Post with `--system-user` for every client. The older
 non-expiring Page tokens `META_PAGE_TOKEN_DEM` and `META_PAGE_TOKEN_MRH` (the user's personal access) are only a
 fallback: they stop working if the user changes their Facebook password or loses access to the Page (then the user
-regenerates them in Graph API Explorer). The system user posted to Dee Emm Mahindra (Instagram and Facebook) on 12 Dec 2026
-(DEM-OFR-2612-01). Until a first MRH post has gone out with it, fall back to the MRH Page token if that post is refused.
+regenerates them in Graph API Explorer). The system user posted to Dee Emm Mahindra (DEM-OFR-2612-01) and M R Hyundai (MRH-2612-01),
+Instagram and Facebook, on 12 Dec 2026, so the Page tokens are no longer needed for posting.
 
 Google Business Profile (reviews for all clients): `GBP_CLIENT_ID`, `GBP_CLIENT_SECRET`, `GBP_REFRESH_TOKEN`, the
 OAuth client in Google Cloud project `erudite-variety-404318` (same client as the Dee Emm Hyundai website's GitHub
