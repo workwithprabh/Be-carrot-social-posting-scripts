@@ -31,4 +31,13 @@ assert ids['blocked'] == ['DEH-2612-03', 'DEH-2612-04', 'CH-2612-01', 'AM-REV-26
 # the same ID twice blocks both rows
 out = pd.run([ok, ok | {'_row': 3}], [], None, today)
 assert not out['due'] and len(out['blocked']) == 2
+# Review tab: only rows the user approved there go through; a static with a link in H is blocked
+review = {'DEH-2612-01': 'Approve', 'DEH-2612-02': 'Changes', 'AM-REV-2612-01': 'Approve'}
+out = pd.run([ok, ok | {'Video ID': 'DEH-2612-02', '_row': 3}, ok | {'Video ID': 'DEH-2612-06', '_row': 4}],
+             [statics[0], statics[0] | {'Asset link': 'AM-REV-2612-03', 'Instagram link': 'https://instagram.com/p/y'}],
+             None, today, review)
+assert [e['id'] for e in out['due']] == ['DEH-2612-01', 'AM-REV-2612-01'], out
+assert [e['reasons'][-1] for e in out['blocked']] == ['not approved in the Review tab', 'not in the Review tab',
+                                                      'not in the Review tab'], out
+assert 'already has a post link' in out['blocked'][2]['reasons']
 print('all checks passed')

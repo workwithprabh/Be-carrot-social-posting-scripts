@@ -9,16 +9,17 @@ workwithprabh@gmail.com) and no repository.
 | Name | Daily sheet sync |
 | ID | `trig_01A36aTAyZBTeD5J2yijSm2a` |
 | Schedule | `CRON_TZ=Asia/Kolkata 45 8 * * *` |
-| Writes to | Tracker sheet tabs `Videos` and `Reviews` only |
+| Writes to | Tracker sheet tabs `Videos`, `Reviews` and `Review` (new video IDs only) |
 | Reads | Client video folders (Drive), DMU GBP sheet `Reviews_Raw` (read-only) |
-| Created by | the account "Jiti" on 1 Nov 2026; prompt last changed 12 Dec 2026 (Capital Hyundai dropped) |
+| Created by | the account "Jiti" on 1 Nov 2026; prompt last changed 12 Dec 2026 (Capital Hyundai dropped; new videos also go to the Review tab) |
 
 What it does:
 - **Part A, videos:** finds this month's and last month's folder in each client's root folder and adds a `Pending`
   row below the last row for every new video (Video ID in B, Added to Drive date, HYPERLINK to the file). It checks
   the A-O header first and stops if the layout changed. It never sorts, never writes column I (the Caption
   ARRAYFORMULA lives in I2) and never changes the filter's criteria; it only extends the filter's range to cover new
-  rows. It never changes Status, captions, links, Topic or IDs.
+  rows. It never changes Status, captions, links, Topic or IDs. It also adds each new Video ID (and its Drive link)
+  to the `Review` tab, where the user approves posts.
 - **Part B, reviews:** copies up to 3 new 5-star Dee Emm Hyundai reviews per branch per day from the DMU sheet into
   the `Reviews` tab, with the rules in `statics/CONTENT_BUCKETS.md`.
 
@@ -41,7 +42,7 @@ Daily sync of the "Social Posting Tracker" Google Sheet: (A) new edited client v
 - Sheet: spreadsheet id `1bcx0yZ-5C7F6e_WLg9Kbw8FRQQ4jUaPQ_SRGnJts_NY`, tab `Videos` (sheetId 589291894). Columns A-O: A Planned date, B Video ID, C Client, D Added to Drive, E Month, F Video file, G Status, H Platforms, I Caption, J Thumbnail, K Post date, L Instagram post link, M Facebook post link, N Notes, O Topic. Row 1 is the header. Rows are in Added to Drive order (column D), oldest at the top. Clients are mixed together.
 - Before doing anything, read Videos!A1:O1 and check the header is exactly the 15 names above, in that order. If it is not, stop and report the header you found; do not write anything.
 - Column I (Caption) is ONE formula in I2: `=ARRAYFORMULA(...)` that fills the whole column from the `Captions` tab. Never write to column I in any row, never include column I in a write range, and never sort or move rows: a value in I, or a sort that moves I2, breaks the formula for every row. So write each new row in two ranges, A:H and N, as described below.
-- Other tabs: `Dashboard` (formulas only, never write), `Statics`, `Captions`, `Clients`: leave them alone.
+- Other tabs: `Dashboard` (formulas only, never write), `Statics`, `Captions`, `Clients`: leave them alone. `Review`: only add rows for new videos, as in step 9b.
 - The Videos tab has a basic filter (the team changes its criteria to suit their own view). Never clear it and never change its criteria. Read with get_values / get_spreadsheet, which return hidden rows too.
 - Column F holds a formula like `=HYPERLINK("https://drive.google.com/file/d/<FILE_ID>/view","<file name>")`. Read it with get_spreadsheet (includeGridData, ranges ["Videos!B2:F2000"], fields `sheets.data.rowData.values.userEnteredValue`) to get each row's Drive file ID.
 - Column D "Added to Drive" is the date the video file was uploaded to Google Drive: the file's `createdTime` from Drive, converted to India time (UTC+5:30), written like `7 Nov 2026`. Column E "Month" is written like `Nov 2026`. Both are stored as dates; write them with update_formulas (user-entered) so they stay dates.
@@ -67,6 +68,7 @@ Daily sync of the "Social Posting Tracker" Google Sheet: (A) new edited client v
 7. For existing rows whose Drive file is now in a different month folder than the Month column (E) says, update ONLY that Month cell, and clear a Notes cell (N) that is now wrong about the folder. Never change Video IDs. If an existing row's Added to Drive cell (D) is empty, fill it from the file's createdTime.
 8. Never delete rows and never change Planned date (A), Status (G), Platforms (H), Caption (I), Thumbnail (J), Post date (K), post links (L, M) or Topic (O) of existing rows. If a row's file can no longer be found in its month folder, leave the row alone and just mention it in the summary.
 9. Read the written rows back (Videos!A<first>:O<last>) and check: each row's B holds the ID you meant to write there, I shows "Pending" (the formula still works), D/E show dates, and the number of filled rows in B went up by exactly the number of videos added. If anything doesn't match, fix it at once and say so in the summary.
+9b. Review tab (sheetId 1805251212, where the user approves posts): for each video added today, add a row directly below the last filled row of Review!B, oldest first (work out each row number in code from column B, never by eye). Write only B = the Video ID and N = `https://drive.google.com/file/d/<file id>/view`, one update_values call per column. Every other column there is a formula or the user's decision: never write A, C-M or O, and never change existing Review rows. Read Review!B back and check each new ID sits where you meant it.
 
 ## Part B: Dee Emm Hyundai Google reviews
 Source (READ-ONLY): the "DMU GBP Intelligence & Review Audit" sheet, id `1r9c4Bhjsya3kDnBbUldHnZyeg-0T30tP3hPaJpI_3p4`, tab `Reviews_Raw`, filled every 3 hours by a GitHub job. Columns: A Review_ID, C Location_Name, E Reviewer_Name, F Star_Rating, G Review_Text, H Review_Create_Time, O Review_URL, R Current_Status, U Review_Date, W Duplicate_Flag. Newest reviews are at the top.

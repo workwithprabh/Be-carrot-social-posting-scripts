@@ -18,6 +18,18 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   in code, write, then read the written rows back with their ID column and fix at once if one doesn't match. Never reset `textFormat` over the link columns (F, J, L, M): that removes the hyperlinks. A URL
   written through the API stays plain text until its cell gets `textFormat.link`, so set it whenever writing a link.
   Tab `Captions`: ID, Caption (caption text for every video and static, looked up by ID).
+  **Tab `Review` (sheetId 1805251212, first tab; user, 12 Dec 2026: "simplify the sheet, not many columns"):** one
+  row per reel or static waiting for the user. Claude writes only B ID, G Claude check (starts "Pass:", "Fix:" or
+  "Ask:" plus one plain line), M the cover's Drive file id and N the reel's Drive link; the daily sync adds new video
+  IDs (B, N). A Preview (IMAGE of M), C client, D cover link, E topic, F caption, J planned date, K status, L live link
+  and O boost are formulas (row 2 ARRAYFORMULAs): never type in them. H "Your decision" (Approve / Changes) and I
+  remarks are the user's. A filter hides "✅ Posted" and "Skipped" in K. Approve in H does not replace the chat yes
+  until the user says so: still ask "Should I post X on Y?" before every upload. The Preview tiles show only after
+  the user clicks "Allow access" in a desktop browser and the drafts are viewable by link.
+  Statics H Instagram link, I Facebook link (added 12 Dec 2026): write post links there, not in Topic. In Videos,
+  D, E, H, I, K and P:AA are hidden (still there; formulas and scripts read them), and `Clients` is hidden.
+  Dashboard I3:J7 "Automation": J4 Autopost ON/OFF (OFF: nothing posts on a schedule), J5 posts waiting for the
+  user, J6 boost cap per client per month (Rs 3,000 = about 10 reels at Rs 300), J7 boost spent this month (M10:M16).
   Tab `Statics`: the static-post calendar (see `statics/CONTENT_BUCKETS.md`). Tab `Dashboard` (formulas only; don't type into it except the blue inputs): "Ready to post, by client" (approved
   videos and statics against the posts needed until the plan date, at a post every second day and 2 videos per static,
   and the date the ready content lasts until) and "Posted in the month" (from Post date in Videos and Date in Statics;
@@ -25,7 +37,7 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   ("Arav Mahindra", "Car and Bike"), or the Dashboard won't count them; fill Post date whenever a video is posted.
   Tab `Clients`: code, client, Drive folder. Tab ids (sheetId): `Videos` 589291894, `Dashboard` 1646150369,
   `Clients` 1351693519, `Statics` 1271969579 (was `Calendar`), `Reviews` 1119077801 (A-O, layouts in
-  `statics/CONTENT_BUCKETS.md`), `Captions` 777001.
+  `statics/CONTENT_BUCKETS.md`), `Captions` 777001, `Review` 1805251212.
   Rows are sorted by Added to Drive (oldest first); never change a Video ID once given.
   Today's date: Dashboard!B4 is `=TODAY()`; the sheet's time zone is Asia/Kolkata (it was America/Los_Angeles,
   which showed the previous day until 12:30 pm IST; fixed 13 Nov 2026). Read B4 to know today's date in India.

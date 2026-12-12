@@ -1007,5 +1007,206 @@
    "sw": "360px",
    "sb": "74px"
   }
+ },
+ {
+  "id": "DEM-2612-03ctr",
+  "img": "card_dem03.png",
+  "kick": "BE 6 · 79 kWh",
+  "hook": "₹26.95 lakh mein<br><em>kya milta hai?</em>",
+  "sticker": "<small>20-80%</small><b>20</b><i>min*</i>",
+  "pills": [
+   "3 screens + AR head-up display",
+   "Glass roof aur frunk"
+  ],
+  "note": "Mahindra BE 6 · ₹26.95 lakh ex-showroom · *fast charger",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "104px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "580px",
+   "sw": "370px",
+   "sb": "120px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff"
+  },
+  "tpl": "reelcover_ctr.html"
+ },
+ {
+  "id": "DEM-2612-05ctr",
+  "img": "card_dem05.png",
+  "kick": "XUV 3XO ZNG",
+  "hook": "CNG gaadi,<br><em>boot full?</em>",
+  "sticker": "<small>USABLE BOOT</small><b>270 L</b><i>flat floor</i>",
+  "pills": [
+   "2 CNG cylinders floor ke neeche",
+   "24.7 km/kg, certified"
+  ],
+  "note": "XUV 3XO ZNG at Dee Emm Mahindra",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "124px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "580px",
+   "sw": "370px",
+   "sb": "100px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff"
+  },
+  "tpl": "reelcover_ctr.html"
+ },
+ {
+  "id": "DEM-2612-06ctr",
+  "img": "card_dem06.png",
+  "kick": "BIRTHDAY GIFT IDEA",
+  "hook": "Bachche ki<br><em>pehli Mahindra!</em>",
+  "sticker": "<small>SIRF</small><b>₹18,000</b><i>BE 6 ride-on</i>",
+  "pills": [
+   "LED lights, Bluetooth music",
+   "Parents ke liye remote"
+  ],
+  "note": "Mahindra BE 6 kids ride-on · rechargeable battery",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "116px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "580px",
+   "sw": "370px",
+   "sb": "78px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff"
+  },
+  "tpl": "reelcover_ctr.html"
+ },
+ {
+  "id": "DEM-2612-07ctr",
+  "img": "card_dem07.png",
+  "kick": "7 LOG KI FAMILY?",
+  "hook": "Scorpio-N ya<br><em>XUV 7XO?</em>",
+  "sticker": "<small>SEATS</small><b>6 / 7</b><i>dono mein</i>",
+  "pills": [
+   "Pahad, kachcha: Scorpio-N",
+   "City, highway: XUV 7XO"
+  ],
+  "note": "Test drive both at Dee Emm Mahindra",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "120px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "580px",
+   "sw": "370px",
+   "sb": "96px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff"
+  },
+  "tpl": "reelcover_ctr.html"
+ },
+ {
+  "id": "DEM-2612-08ctr",
+  "img": "card_dem08.png",
+  "kick": "NAYI SCORPIO-N",
+  "hook": "Favourite gaadi,<br><em>ghar aa gayi!</em>",
+  "sticker": "<small>ISSUES</small><b>ZERO</b><i>koi nahi</i>",
+  "pills": [
+   "Long drive ke liye badhiya",
+   "Poori family aa jaati hai"
+  ],
+  "note": "Scorpio-N delivery at Dee Emm Mahindra",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "108px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "580px",
+   "sw": "370px",
+   "sb": "96px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff"
+  },
+  "tpl": "reelcover_ctr.html"
+ },
+ {
+  "id": "MRH-2612-01ctr",
+  "img": "card_mrh2612_01.png",
+  "kick": "BAYON HX10",
+  "hook": "Gaadi se<br><em>baat ki hai?</em>",
+  "sticker": "<small>AI</small><b>Voice</b><i>assistant</i>",
+  "pills": [
+   "Sirf commands nahi, normal baatcheet",
+   "Mausam, restaurant, travel plans"
+  ],
+  "note": "M R Hyundai · Loni Road, opp. Shalimar Garden",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "116px",
+   "hx": "60px",
+   "hy": "560px",
+   "hw": "960px",
+   "sx": "660px",
+   "sy": "580px",
+   "sw": "370px",
+   "sb": "96px"
+  },
+  "tpl": "reelcover_ctr.html"
  }
 ]
