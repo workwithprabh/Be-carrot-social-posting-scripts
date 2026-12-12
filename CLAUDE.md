@@ -24,8 +24,11 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   IDs (B, N). A Preview (IMAGE of M), C client, D cover link, E topic, F caption, J planned date, K status, L live link
   and O boost are formulas (row 2 ARRAYFORMULAs): never type in them. H "Your decision" (Approve / Changes) and I
   remarks are the user's. A filter hides "✅ Posted" and "Skipped" in K. Approve in H does not replace the chat yes
-  until the user says so: still ask "Should I post X on Y?" before every upload. The Preview tiles show only after
-  the user clicks "Allow access" in a desktop browser and the drafts are viewable by link.
+  until the user says so: still ask "Should I post X on Y?" before every upload. The Preview tiles need the image viewable
+  by link (Sheets fetches it signed out): the user agreed on 12 Dec 2026, so share every cover or post whose id goes
+  into M as "anyone with the link, viewer" (Drive `share_file`, `anyoneWithLink`, reader), and nothing else in the
+  drafts folder. Layout (12 Dec 2026, user: tiles, spacing, short caption cells): rows 200 px, Preview column 130 px,
+  caption column F clipped and top-aligned, the rest wrapped and centred vertically; keep it when adding rows.
   Statics H Instagram link, I Facebook link (added 12 Dec 2026): write post links there, not in Topic. In Videos,
   D, E, H, I, K and P:AA are hidden (still there; formulas and scripts read them), and `Clients` is hidden.
   Dashboard I3:J7 "Automation": J4 Autopost ON/OFF (OFF: nothing posts on a schedule), J5 posts waiting for the
@@ -120,7 +123,7 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   about 50-60 words with the contact block (hook, at most 3 one-line facts, comment CTA or share line, contact, 5
   hashtags); approved examples AM-2611-04 to AM-2611-07.
 - Drafts go to the Drive folder "Claude drafts" (`1KDnTFCTb2SoIW3168M26spmO3htJwX8o`, workwithprabh Drive; only
-  shared with the people the user adds, so the team needs access to open the draft links), sorted
+  shared with the people the user adds, except the Review-tab images, which are viewable by link), sorted
   as `Video thumbnails/` or `Social media posts/`, then `<YYYY-MM Month>/`, then the client (ids in
   `config/drafts_folders.json`; make the month's folders when a new month starts). Thumbnails are named
   `<Video ID>.jpg`; put the caption in the `Captions` tab (row with the Video ID) and the draft's link in the Thumbnail column, and set Notes to
