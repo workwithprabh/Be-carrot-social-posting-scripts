@@ -10,11 +10,15 @@ Instagram: resumable Reels upload with the cover from --cover-url (Instagram onl
 without --cover-url, --cover-file is put on the Page as an unpublished photo and its link is used, then deleted.
 Facebook: Page Reels upload, then --cover-file is set as the preferred thumbnail.
 Prints one JSON line with the post links. Never prints the token.
+
+--source raw.mp4 instead of --video: encodes it at 720p itself (1080p failed on most clients since 13 Nov 2026) and,
+if Instagram's processing fails, checks nothing went live, re-encodes one step smaller and tries Instagram again.
 """
 import argparse
 import json
 import mimetypes
 import os
+import subprocess
 import time
 import urllib.error
 import urllib.parse
@@ -23,6 +27,27 @@ import uuid
 
 V = 'v24.0'
 GRAPH = f'https://graph.facebook.com/{V}'
+
+
+# 720p steps that went through (CLAUDE.md "Video handling"): crf 28 for all six clients on 17 Nov 2026,
+# crf 30 / 1200k when that still failed (DEH 17 Nov, MRH-2610-03).
+ENCODE_STEPS = [
+    ['-crf', '28', '-maxrate', '1500k', '-bufsize', '3000k', '-b:a', '96k', '-ar', '48000'],
+    ['-crf', '30', '-maxrate', '1200k', '-bufsize', '2400k', '-b:a', '96k', '-ar', '44100'],
+]
+
+
+class ProcessingError(RuntimeError):
+    """Instagram took the upload but couldn't process it: nothing was published, a smaller file may go through."""
+
+
+def encode(src, step):
+    out = f'{os.path.splitext(src)[0]}_720_s{step}.mp4'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-vf', 'scale=720:1280,fps=30',
+                    '-c:v', 'libx264', '-preset', 'medium', '-profile:v', 'main', '-level', '4.0', '-g', '60',
+                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', *ENCODE_STEPS[step], '-movflags', '+faststart', out],
+                   check=True)
+    return out
 
 
 def call(method, url, token, params=None, data=None, headers=None):
@@ -107,11 +132,11 @@ def publish_instagram(a, token, caption):
         if s.get('status_code') == 'FINISHED':
             break
         if s.get('status_code') in ('ERROR', 'EXPIRED'):
-            raise RuntimeError(f'Instagram processing failed: {s.get("status")}')
+            raise ProcessingError(f'Instagram processing failed: {s.get("status")}')
         time.sleep(10)
     else:
         mb = os.path.getsize(a.video) / 1e6
-        raise RuntimeError(f'Instagram container {cid} never finished ({up.get("upload_warning", "upload ok")}). '
+        raise ProcessingError(f'Instagram container {cid} never finished ({up.get("upload_warning", "upload ok")}). '
                            f'File is {mb:.0f} MB: re-encode below 40 MB and retry; nothing was published.')
     media = post_form(f'{GRAPH}/{a.ig_user}/media_publish', token, {'creation_id': cid})
     info = call('GET', f'{GRAPH}/{media["id"]}', token, {'fields': 'permalink'})
@@ -159,9 +184,28 @@ def publish_facebook(a, token, caption):
     return out
 
 
+def publish_ig_with_fallback(a, token, caption):
+    step = 0
+    while True:
+        try:
+            return publish_instagram(a, token, caption)
+        except ProcessingError:
+            if not a.source or step + 1 == len(ENCODE_STEPS):
+                raise
+        # Never retry blind (user, 27 Nov 2026): make sure the failed try didn't go live after all.
+        time.sleep(30)
+        dup = already_posted(token, caption, a.ig_user, platforms='ig')
+        if dup:
+            return {'ig_link': dup[0]['link'], 'ig_note': 'first try went live after reporting a failure; not retried'}
+        step += 1
+        a.video = encode(a.source, step)
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--video', required=True)
+    src = p.add_mutually_exclusive_group(required=True)
+    src.add_argument('--video', help='an already re-encoded file, posted as it is')
+    src.add_argument('--source', help='the editor\'s export: encoded at 720p here, stepped down if Instagram fails')
     p.add_argument('--caption-file', required=True)
     p.add_argument('--token-env', required=True)
     p.add_argument('--ig-user')
@@ -184,6 +228,8 @@ def main():
         if dup:
             print(json.dumps({'error': 'ALREADY POSTED: not posting again', 'matches': dup}))
             return
+    if a.source:
+        a.video = encode(a.source, 0)
     helper = None
     if 'ig' in a.platforms and not a.cover_url and a.cover_file:
         # No public cover link: put the cover on the Page as an unpublished photo and use its CDN link.
@@ -195,7 +241,7 @@ def main():
         for plat in a.platforms.split(','):
             try:
                 if plat == 'ig':
-                    result.update(publish_instagram(a, token, caption))
+                    result.update(publish_ig_with_fallback(a, token, caption))
                 else:
                     result.update(publish_facebook(a, fb_token, caption))
             except RuntimeError as e:
