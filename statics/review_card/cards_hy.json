@@ -290,5 +290,43 @@
    "pt": "860px",
    "h1": "78px"
   }
+ },
+ {
+  "id": "DEH-SRV-2612-01",
+  "kind": "tips",
+  "mode": "dark",
+  "img": "creta_front.jpg",
+  "logo": "DEH_white.png",
+  "logoH": 74,
+  "footer": "DEH_SVC",
+  "label": "Winter car care",
+  "headline": "Fog season is here.<br>Is your Hyundai ready?",
+  "sub": "Four quick checks before the cold, foggy mornings.",
+  "tips": [
+   [
+    "Battery",
+    "Cold mornings are hard on a weak battery. Get it tested."
+   ],
+   [
+    "Lights",
+    "Headlamps, fog lamps and indicators clean and working."
+   ],
+   [
+    "Wipers",
+    "Fresh blades and a topped-up washer bottle."
+   ],
+   [
+    "Tyres",
+    "Check the pressure: it drops when it gets cold."
+   ]
+  ],
+  "fine": "Image for representation only. Get these checked at your nearest Dee Emm Hyundai service centre.",
+  "vars": {
+   "h1": "70px",
+   "ct": "478px",
+   "ch": "420px",
+   "cp": "center 46%",
+   "pt": "872px"
+  }
  }
 ]

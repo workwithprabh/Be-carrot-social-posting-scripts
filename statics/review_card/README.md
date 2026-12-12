@@ -157,3 +157,11 @@ search. `searchbar.js` adds it to `card.html`, `emi.html`, `hyundai.html` and `s
 the name comes from the card's footer key (or `searchName`), colours from the template's text colour. For team designs
 or finished images: `node stamp_search.js in.jpg out.jpg "Dee Emm Mahindra" [--theme light] [--fill "#1f080b"]
 [--top 172 --right 141 --h 106]` (sizes for a 2160 px wide image; `--fill` the background colour to cover an old pill).
+
+## Service tips (Hyundai) and Car & Bike statics (12 Dec 2026)
+- `hyundai.html` `kind: "tips"`: a 2x2 grid of numbered tips (`tips: [[title, line], ...]`) under the photo band;
+  footer `DEH_SVC` lists the three Dee Emm Hyundai service centres with their numbers. First use DEH-SRV-2612-01.
+- `carbike.html` (`node render_cb.js [ID]`, data `cards_cb.json`): Car & Bike's black and gold, Anton headline with a
+  gold second line, numbered checklist, Sector 18 footer with 98185 64808. For posts that need no stock list; stock
+  posts still wait for the user's car list. Logo `CB_logo.png` is the Drive "pre-owned cars white" logo with its stray
+  specks removed (build folder, not the repo).

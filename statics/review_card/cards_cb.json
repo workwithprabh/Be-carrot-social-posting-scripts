@@ -1,0 +1,8 @@
+[
+ {"id":"CB-ENG-2612-01","logo":"CB_logo.png","logoH":82,"footer":"CB",
+  "kicker":"SMART BUYER CHECKLIST",
+  "headline":"Used car le rahe ho?<br><em>Pehle ye 5 check karo!</em>",
+  "items":[["Service history","Ask for the service records, every visit."],["RC and insurance","Papers in order; owner, chassis and engine numbers match."],["Odometer","The km reading should match the service records."],["Accident or flood signs","Look for repaint, rust and water marks."],["Test drive","Always drive it before you decide."]],
+  "fine":"General buying tips. Visit us to see our pre-owned cars and check them yourself.",
+  "vars":{"h1":"96px","lt":"560px"}}
+]

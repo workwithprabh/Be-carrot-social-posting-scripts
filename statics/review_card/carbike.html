@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:500;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:Mont;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Mont;font-weight:700;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+/* Car & Bike statics: black and gold, like its feed (cover/refs/car_and_bike_feed.webp). No stock list needed. */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:Mont,sans-serif;color:#fff;background:#070707;position:relative;--gold:#FFC81E}
+.bg{position:absolute;inset:0;background:radial-gradient(800px 600px at 85% 18%,rgba(255,200,30,.22),transparent 70%),radial-gradient(900px 700px at 10% 95%,rgba(255,200,30,.12),transparent 70%),linear-gradient(180deg,#121212,#050505)}
+header{position:absolute;left:72px;right:72px;top:64px;height:130px;display:flex;align-items:center;justify-content:space-between}
+header img{display:block}
+.head{position:absolute;left:72px;right:72px;top:232px}
+.kick{display:inline-block;background:var(--gold);color:#111;font-weight:800;font-size:24px;letter-spacing:2px;padding:8px 16px;transform:skew(-8deg)}
+h1{margin-top:22px;font-family:Anton;font-weight:400;font-size:var(--h1,104px);line-height:1.02;text-transform:uppercase;letter-spacing:1px}
+h1 em{font-style:normal;color:var(--gold)}
+.list{position:absolute;left:72px;right:72px;top:var(--lt,600px);display:flex;flex-direction:column;gap:14px}
+.it{display:flex;align-items:center;gap:22px;padding:18px 24px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,200,30,.35)}
+.it i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--gold);color:#111;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:28px}
+.it b{display:block;font-weight:800;font-size:29px}
+.it span{display:block;margin-top:4px;font-weight:500;font-size:22px;opacity:.85}
+footer{position:absolute;left:72px;right:72px;bottom:70px;display:flex;justify-content:space-between;align-items:flex-end}
+.big{font-weight:800;font-size:32px;letter-spacing:1px;color:var(--gold)}
+.fsub{margin-top:8px;font-weight:600;font-size:22px;letter-spacing:2px;opacity:.85}
+.ph{text-align:right;font-weight:800;font-size:44px;white-space:nowrap}
+.ph small{display:block;font-size:20px;letter-spacing:3px;color:var(--gold)}
+.fine{position:absolute;left:72px;right:72px;bottom:22px;font-weight:500;font-size:14px;opacity:.6;text-align:center}
+</style></head><body><div id="root"></div>
+<script src="searchbar.js"></script>
+<script>
+function render(c){
+ document.body.setAttribute('style',Object.entries(c.vars||{}).map(([k,v])=>`--${k}:${v}`).join(';'));
+ document.getElementById('root').innerHTML=`<div class="bg"></div>
+ <header><img src="${c.logo}" style="height:${c.logoH}px">${searchBar(c)}</header>
+ <div class="head"><span class="kick">${c.kicker}</span><h1>${c.headline}</h1></div>
+ <div class="list">${c.items.map(([t,d],i)=>`<div class="it"><i>${i+1}</i><div><b>${t}</b><span>${d}</span></div></div>`).join('')}</div>
+ <footer><div><div class="big">DEE EMM CAR &amp; BIKE</div><div class="fsub">SECTOR 18, GURGAON</div></div><div class="ph"><small>CALL US</small>98185 64808</div></footer>
+ <div class="fine">${c.fine}</div>`;
+ const h=document.querySelector('.head').getBoundingClientRect(), l=document.querySelector('.list').getBoundingClientRect(), f=document.querySelector('footer').getBoundingClientRect();
+ return {headBottom:Math.round(h.bottom), listTop:Math.round(l.top), listBottom:Math.round(l.bottom), footTop:Math.round(f.top)};
+}
+</script></body></html>
