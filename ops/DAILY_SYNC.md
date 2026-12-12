@@ -11,7 +11,7 @@ workwithprabh@gmail.com) and no repository.
 | Schedule | `CRON_TZ=Asia/Kolkata 45 8 * * *` |
 | Writes to | Tracker sheet tabs `Videos` and `Reviews` only |
 | Reads | Client video folders (Drive), DMU GBP sheet `Reviews_Raw` (read-only) |
-| Created by | the account "Jiti" on 1 Nov 2026; prompt last changed 1 Dec 2026 |
+| Created by | the account "Jiti" on 1 Nov 2026; prompt last changed 12 Dec 2026 (Capital Hyundai dropped) |
 
 What it does:
 - **Part A, videos:** finds this month's and last month's folder in each client's root folder and adds a `Pending`
@@ -32,7 +32,7 @@ Drive + Sheets connectors). Keep this copy in step with the live prompt whenever
 `Reviews` columns change (1 Dec 2026: the prompt still used the old A-M layout three weeks after the tab moved to
 A-O; it was only caught by a session reading the old handoff).
 
-## Prompt (as of 1 Dec 2026)
+## Prompt (as of 12 Dec 2026)
 
 ````text
 Daily sync of the "Social Posting Tracker" Google Sheet: (A) new edited client videos from Google Drive, and (B) new good Google reviews for Dee Emm Hyundai. Use only the Google Drive and Google Sheets connectors. Do not post anything to social media, do not create thumbnails or captions, and do not write anywhere except the tracker sheet. The DMU review sheet in part B is read-only: never write to it. If either connector is not available in this session, stop and report that instead of trying another way.
@@ -46,12 +46,12 @@ Daily sync of the "Social Posting Tracker" Google Sheet: (A) new edited client v
 - Column F holds a formula like `=HYPERLINK("https://drive.google.com/file/d/<FILE_ID>/view","<file name>")`. Read it with get_spreadsheet (includeGridData, ranges ["Videos!B2:F2000"], fields `sheets.data.rowData.values.userEnteredValue`) to get each row's Drive file ID.
 - Column D "Added to Drive" is the date the video file was uploaded to Google Drive: the file's `createdTime` from Drive, converted to India time (UTC+5:30), written like `7 Nov 2026`. Column E "Month" is written like `Nov 2026`. Both are stored as dates; write them with update_formulas (user-entered) so they stay dates.
 - Client root folders in Drive (owned by becarrotsocial@gmail.com), one subfolder per month:
-  - CH, Capital Hyundai: 150lMiEOdNYDFoTrGrQN_t58GWPEXBFX_
   - DEH, Dee Emm Hyundai: 1gsVkvsqjy89O8K2Tc0rVQCl5p3N80ixP
   - DEM, Dee Emm Mahindra: 1CumF3EbcvxfNhxwIPwZBC6LXlhDEV-1h
   - AM, Arav Mahindra: 1njpvbueNFwJILVlVXStz85jmqulNNlSX
   - MRH, M R Hyundai: 1Tl4Ru87CdTSHUUggIygbYekEKlEWtwxR
   - CB, Car and Bike: 1YQZiRlRM70XV2OvxDQi9BYDxqo9AuOFY
+- Capital Hyundai (CH) is no longer a client (12 Dec 2026): never list its folder or add its videos, and leave its rows alone.
 
 ## Part A: videos
 1. For each client, list the subfolders of its root folder (Drive search_files with `parentId = '<id>' and mimeType = 'application/vnd.google-apps.folder'`; follow next_page_token until it is exhausted, because pages are small). Keep only month folders for the current calendar month and the previous one (India time), matched by month name and year in the folder name, e.g. "oct 2026", "Oct 2026", "Sept 2026", "Nov 2026", "Dec 2026". Ignore 2025 folders and anything else.
