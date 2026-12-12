@@ -40,7 +40,7 @@ for var in ('META_PAGE_TOKEN_DEM', 'META_PAGE_TOKEN_MRH'):
     if tok:
         p = get('me', tok, fields=f'id,name,{IG_FIELDS}')
         ig = p.get('instagram_business_account')
-        if ig:
+        if ig and ig['id'] not in {a[1] for a in accounts}:  # the system user may already reach it
             accounts.append((p['name'], ig['id'], ig.get('username'), tok))
 
 out = []

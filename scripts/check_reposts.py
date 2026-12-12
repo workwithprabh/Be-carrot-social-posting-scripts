@@ -21,6 +21,7 @@ import numpy as np
 
 GRAPH = 'https://graph.facebook.com/v24.0/'
 CFG = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'config', 'boost.json')))['clients']
+# The system user reaches every client since Dec 2026; the personal Page tokens are only a fallback.
 TOKENS = {'MRH': 'META_PAGE_TOKEN_MRH', 'DEM': 'META_PAGE_TOKEN_DEM'}
 
 
@@ -42,7 +43,7 @@ def score(a, b):
 
 def main():
     client, videos = sys.argv[1], sys.argv[2:]
-    tok = os.environ[TOKENS.get(client, 'META_SYSTEM_USER_TOKEN')].strip()
+    tok = (os.environ.get('META_SYSTEM_USER_TOKEN') or os.environ[TOKENS[client]]).strip()
     ig = CFG[client]['ig_user']
     media = get(f'{ig}/media', tok, fields='id,timestamp,permalink,media_type,media_url,caption', limit=45).get('data', [])
     tmp = tempfile.mkdtemp()

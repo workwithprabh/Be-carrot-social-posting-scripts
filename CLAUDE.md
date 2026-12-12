@@ -227,11 +227,13 @@ system user token add `--system-user` so Facebook gets the Page token.
 
 ## Meta access
 
-One system user token for CH, DEH, AM and CB, read from the `META_SYSTEM_USER_TOKEN` environment variable.
-Dee Emm Mahindra and M R Hyundai could not be shared into the agency business portfolio, so each uses a
-non-expiring Page token from the user's personal access: `META_PAGE_TOKEN_DEM` and `META_PAGE_TOKEN_MRH`.
-Those stop working if the user changes their Facebook password or loses access to the Page; if that happens,
-the user regenerates them in Graph API Explorer.
+One system user token for every client, read from the `META_SYSTEM_USER_TOKEN` environment variable: since Dec 2026
+it reaches all six Pages with CREATE_CONTENT (Dee Emm Mahindra and M R Hyundai also with MANAGE, so it can delete
+their posts, which the old DEM Page token could not). Post with `--system-user` for every client. The older
+non-expiring Page tokens `META_PAGE_TOKEN_DEM` and `META_PAGE_TOKEN_MRH` (the user's personal access) are only a
+fallback: they stop working if the user changes their Facebook password or loses access to the Page (then the user
+regenerates them in Graph API Explorer). Until a first DEM and MRH post has gone out with the system user (12 Dec
+2026: checked with GET requests only), fall back to the Page token if that post is refused.
 
 Google Business Profile (reviews for all clients): `GBP_CLIENT_ID`, `GBP_CLIENT_SECRET`, `GBP_REFRESH_TOKEN`, the
 OAuth client in Google Cloud project `erudite-variety-404318` (same client as the Dee Emm Hyundai website's GitHub
