@@ -20,6 +20,13 @@ from PIL import Image
 from publish_reel import GRAPH, already_posted, call, multipart, post_form
 
 
+def ig_copy_of(path, out):
+    """Instagram feed copy at 1080 px wide, keeping the image's own shape (it accepts 4:5 to 1.91:1)."""
+    im = Image.open(path).convert('RGB')
+    assert 0.8 <= im.width / im.height <= 1.91, f'Instagram needs 4:5 to 1.91:1, got {im.width}x{im.height}'
+    im.resize((1080, round(1080 * im.height / im.width)), Image.LANCZOS).save(out, quality=95, subsampling=0)
+
+
 def page_token(a, token):
     return call('GET', f'{GRAPH}/{a.page_id}', token, {'fields': 'access_token'})['access_token'] if a.system_user else token
 
@@ -38,7 +45,7 @@ def publish_facebook(a, ptoken, caption):
 
 def publish_instagram(a, token, ptoken, caption):
     ig_copy = os.path.join(tempfile.mkdtemp(), 'ig.jpg')
-    Image.open(a.image).convert('RGB').resize((1080, 1350), Image.LANCZOS).save(ig_copy, quality=95, subsampling=0)
+    ig_copy_of(a.image, ig_copy)
     helper = upload_photo(a.page_id, ptoken, ig_copy, {'published': 'false'})['id']
     try:
         imgs = call('GET', f'{GRAPH}/{helper}', ptoken, {'fields': 'images'})['images']

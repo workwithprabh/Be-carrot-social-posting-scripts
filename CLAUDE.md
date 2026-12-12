@@ -36,6 +36,9 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
 - **Daily sync:** a scheduled task adds new videos and Dee Emm Hyundai reviews to the sheet every day at 8:45 IST.
   What it does, its ID and its full prompt: `ops/DAILY_SYNC.md` (update that file whenever the prompt changes, and
   update the prompt whenever a tab's columns change).
+- **Posting reminder (user, 10 Dec 2026):** scheduled task `trig_01GC6F6RtNjCQh1HHTdxehF3` runs every second day at
+  10:47 IST (cron `*/2` day of month, so 31st and 1st run back to back), reads the last Instagram post of AM, DEM, DEH
+  and MRH (read-only, Meta tokens) and pushes a "POST DUE / OK" table to the user's phone. No connectors; it never posts.
 - **Edited videos:** owned by becarrotsocial@gmail.com, one root folder per client, one subfolder per month
   ("Nov 2026", "Sept 2026", ...), shared "Anyone with the link can view". Root folder ids are in
   `scripts/list_videos.py`, which finds the month folders by name.
@@ -45,9 +48,16 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
 
 ## Rules the user set
 
-- **Capital Hyundai is no longer a client (user, 12 Dec 2026).** Don't make, check, post or boost anything for it. Its
-  unposted rows were set to Skip (not deleted, so the daily sync, which no longer reads its folder, can't re-add
-  them). The Capital rules below are kept only as history.
+- **Capital Hyundai is no longer a client (user, 6 Dec 2026).** Don't check, caption, make covers for, post, boost
+  or schedule anything for Capital Hyundai (CH-...), and ignore the Capital rules below unless the user brings the
+  client back. On 12 Dec 2026 its unposted rows were set to Skip (not deleted, so they can't come back) and the daily
+  sync stopped reading its Drive folder.
+- **Post only after the user's explicit approval in this chat (user, 11 Dec 2026).** Before any upload, show the
+  final image or video and ask in so many words "Should I post X on Y?"; post only after a clear yes to that exact
+  question in the chat. Remarks like "good to go", "looks fine" or "the other one is fine" are not a go-ahead to
+  post: ask first. (On 11 Dec 2026 a corrected DEH offer post went to Instagram on "good to go" and had to be
+  deleted.) A later "don't post" or "hold" cancels any earlier yes. When the user says not to post for now, post
+  nothing until they say otherwise.
 - Post only when the user says to upload specific Video IDs. The Post date column is not a schedule.
 - **No reposts (user, 17 Nov 2026).** The sheet's Status isn't enough: the team sometimes posts a reel from the app
   without marking it Posted (AM-2610-07 was on Instagram since 23 Oct, still "Approved", and was posted again on
@@ -118,6 +128,11 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   show the user and ask: don't repost or replace it yourself. `publish_static.py` and `publish_reel.py` refuse to post
   when a live post on the target platform opens with the same caption line (ALREADY POSTED); never get around that
   with `--allow-repost` unless the user has said in so many words to post that one again.
+- **Never delete a live post (user, 3 Dec 2026).** Capital Hyundai's reel CH-2610-08 vanished from Instagram and
+  Facebook between 13 Nov 10:10 pm and 15 Nov 10:11 am IST with no Meta notice and nothing in the Page's activity log;
+  the most likely cause is an ad-hoc API delete by an earlier session. Never send DELETE to a post, reel, story or
+  video id on any client account (only to our own helper photos and our own paused boost campaigns), unless the user
+  names that exact link and says to delete it. Record every deletion, with the link and time, in the row's Notes.
 - Stories (user, 15 Nov 2026): the user wants each post SHARED to the Instagram and Facebook Story (the post card that
   links back to the post), not a separate Story image. Meta's API can't share a post to a Story, so the team does it
   in the app after each post (Instagram: paper plane > Add post to your story; Facebook: Share > Share to your story).
@@ -150,19 +165,24 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   type after the approval day, in the order Reel, Reel, Static. When a new Capital reel or static is ready for the
   client, add a row: copy the last row's formulas down (copyPaste PASTE_FORMULA), then set A, B and D (and for
   statics C, E "—", G and P). Post Capital content only when its row here says Approved, on its planned date.
+- **Mahindra Arav has two numbers (user, 11 Dec 2026): 88600 86639 (Manesar, Sector 83) and 98734 35712 (Sector 95).** Either one on an Arav reel or post is correct; anything else is wrong. **Sector 95 is 98734 35712 (user, 9 Dec 2026)** in every new post and reel; the old 88601 03798
+  must not be used again (`statics/clients.json` `phone_sector95`). Instagram captions can't be edited through the API
+  ("Unknown method"); Facebook post captions can (POST the post id with `message`).
 - Capital Hyundai Dadri showroom number is 72900 77273 everywhere (user, 9 Nov 2026; matches the reel end card).
-- Boosting: rules and ad accounts are in `config/boost.json` (Instagram only, Advantage+ audience, all of India, goal engagement (user, 15 Nov 2026: "engagement for all boosts from now"), Rs 100/day for
-  48 hours, Rs 200 per reel; user, 27 Nov 2026: "2 days, 48 hours only, nothing more is required"; was 65 hours from 13 Nov). Capital Hyundai and M R Hyundai always use their own ad account; Car & Bike always uses the Dee Emm Hyundai
+- Boosting: rules and ad accounts are in `config/boost.json` (Instagram only, Advantage+ audience, all of India, goal profile visits (user, 2 Dec 2026), Rs 100/day for
+  72 hours from the moment the boost starts, Rs 300 per reel (user, 11 Dec 2026: "stick to the 3 day rule", no 5-day boosts; was 48 hours from 27 Nov, 65 hours from 13 Nov). Capital Hyundai and M R Hyundai always use their own ad account; Car & Bike always uses the Dee Emm Hyundai
   ad account only (user, 13 Nov 2026); every client's boost targets all of India (user, 13 Nov 2026; `country` in boost.json); Mahindra Arav and Dee Emm Mahindra fall
   back to the Dee Emm Hyundai / Car & Bike account only when their own can't cover the boost. Create boosts paused,
   show the batch, and activate only after the user says yes. `python scripts/check_ads.py` checks access and balances;
   `python scripts/boost_reel.py plan|create|activate|delete` makes the boost (create = paused, no spend);
   `boost_reel.py results <campaign_id> ...` reads spend, reach, profile visits, likes, comments, shares, saves (read-only).
-  Every boost, every client, uses the engagement goal (likes, comments, shares, saves; OUTCOME_ENGAGEMENT /
-  POST_ENGAGEMENT), the script's default since 15 Nov 2026. `--goal visits` (profile visits) only if the user asks for it.
-  User, 18 Nov 2026, after comparing results (engagement: ~Rs 0.10 per like, 2.4x the reach, but ~4 profile visits
-  per Rs 100 against 147 with the visits goal; comments ~0 either way): stick to engagement only; enquiry reels get a
-  comment-for-reply call to action in the caption instead (`captions/STYLE.md`).
+  **Profile visits for every boost from 2 Dec 2026 (user: "engagement ads are just getting more views but not profile
+  followers").** OUTCOME_TRAFFIC / VISIT_INSTAGRAM_PROFILE, the script's default; `--goal engagement` only if the user
+  asks. Meta has no goal that optimises for follows, so profile visits is the closest; judge boosts on cost per follow
+  (Ads Manager's "Instagram follows" column: spend / follows), not views. Earlier data (18 Nov 2026): engagement gave
+  ~Rs 0.10 per like and 2.4x the reach but ~4 profile visits per Rs 100, against 147 with the visits goal. Engagement
+  was the default from 15 Nov to 2 Dec 2026. Enquiry reels keep the comment-for-reply call to action in the caption
+  (`captions/STYLE.md`).
 - Posting rhythm and static-post rules: `statics/BRAND_SOURCES.md` (a post every second day, cycling 2 videos then 1
   static, flexible when videos are short). Client contacts and logos: `statics/clients.json`.
 - Static content buckets and the Calendar/Reviews tabs: `statics/CONTENT_BUCKETS.md`. Google reviews come from
