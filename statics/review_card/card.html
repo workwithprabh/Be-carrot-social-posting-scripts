@@ -63,6 +63,7 @@ footer{position:absolute;left:0;right:0;bottom:0;height:230px;padding:0 72px 56p
 .loc b{font-weight:800;font-size:26px;letter-spacing:3px}
 .pin{color:var(--acc)}
 </style></head><body><div class="bg"></div><div id="root"></div>
+<script src="searchbar.js"></script>
 <script>
 const FOOT={
  CH_SVC:`<div class="rule">CAPITAL HYUNDAI SERVICE CENTRES</div><div class="grid"><div>Sector 132, Noida<b>73031 11937</b></div><div>Sector 63, Noida<b>99994 89444</b></div><div>Sector 58, Noida<b>84480 96129</b></div><div>Sector 3, Noida<b>97177 92239</b></div><div>Sector 83, Noida<b>95606 11466</b></div><div>Faridabad<b>93559 31002</b></div><div>Dadri<b>072900 79106</b></div></div>`,
@@ -75,7 +76,7 @@ const FOOT={
  AM:`<div class="row"><div class="big">BOOK YOUR SUV WITH<br>MAHINDRA ARAV TODAY</div><div class="loc"><b><span class="pin">&#9679;</span> GURGAON</b><br>Manesar · Sector 95 · Sector 83<br><span class="ph">88600 86639</span></div></div>`};
 function render(c){
  document.body.className=c.theme+((c.cut||c.frame)?' photo':'')+(c.frame?' framed':'')+(c.footer==='CH_SVC'?' svc':'');
- document.getElementById('root').innerHTML=`<header><img src="${c.logo}" style="height:${c.logoH}px"><div class="g"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><small>GOOGLE REVIEW</small></div></header>
+ document.getElementById('root').innerHTML=`<header><img src="${c.logo}" style="height:${c.logoH}px">${searchBar(c)}</header>
  <main><div class="kicker">${c.kicker}</div><h1 style="${c.h1W?'max-width:'+c.h1W+'px':''}">${c.headline}</h1><div class="quote"><div class="q" id="q">${c.quote}</div>
  <div class="by"><div class="av">${c.name[0]}</div><div><b>${c.name}</b><span>${c.place}</span></div></div></div></main><footer>${FOOT[c.footer]}</footer>`+(c.cut?`<div class="glow"></div><div class="floor"></div><img class="cut" src="${c.cut}" style="height:${c.cutH||660}px">`:'')+(c.frame?`<div class="frame"><img src="${c.frame}"></div>`:'');
  const q=document.getElementById('q'), box=q.parentElement; let fs=58;

@@ -61,6 +61,7 @@ footer{position:absolute;left:0;right:0;bottom:0;height:230px;padding:0 72px 64p
 .loc b{font-weight:800;font-size:26px;letter-spacing:3px}
 .pin{color:var(--blue)}
 </style></head><body><div id="root"></div>
+<script src="searchbar.js"></script>
 <script>
 const FOOT={
  CH:`<div class="rule">CAPITAL HYUNDAI SHOWROOMS</div><div class="cols"><div>Sector 63, Noida<b>99994 89444</b></div><div>Sector 132, Noida<b>73031 11937</b></div><div>Dadri<b>72900 77273</b></div><div>Faridabad<b>93559 31054</b></div></div>`,
@@ -74,7 +75,7 @@ function render(c){
  if(c.kind==='spot') body=`<div class="price"><small>${c.priceLabel}</small><b>${c.price}</b></div><div class="pills">${c.chips.map(x=>`<div class="pill">${x}</div>`).join('')}</div>`;
  else body=`<div class="card"><div class="tbl">${c.rows.map(([k,v])=>`<div class="tr"><span>${k}</span><b>${v}</b></div>`).join('')}<div class="tr tot"><span>${c.totalLabel}</span><b>${c.total}</b></div></div>
   <div class="emi"><small>EMI FROM</small><b>${c.emi}</b><i>per month*</i><p>${c.emiNote}</p></div></div>`;
- document.getElementById('root').innerHTML=`${bg}<header><img src="${c.logo}" style="height:${c.logoH}px"><div class="tag">${c.tag}</div></header>
+ document.getElementById('root').innerHTML=`${bg}<header><img src="${c.logo}" style="height:${c.logoH}px">${searchBar(c)}</header>
  <div class="head"><span class="label">${c.label}</span><h1>${c.headline}</h1><div class="sub">${c.sub}</div></div>${body}
  <footer>${FOOT[c.footer]}</footer><div class="fine">${c.fine}</div>`;
  const h=document.querySelector('.head').getBoundingClientRect(), b=(document.querySelector('.card')||document.querySelector('.pills')).getBoundingClientRect();

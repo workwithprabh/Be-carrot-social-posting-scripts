@@ -150,3 +150,10 @@ Other clients (user, 26 Nov 2026: the review template is approved, use it for De
 Mahindra colours (user, 26 Nov 2026: "change it to Mahindra colours, no Hyundai or other colours"): for Mahindra clients the review card takes `vars` paper #F4F4F3 (light grey-white, no cream), navy #16171B (charcoal ink), mk #E31837 with mkfg #FFFFFF and mkt .1em / mkb -.04em (a full-height Mahindra-red block with white text on the headline word), mkw rgba(227,24,55,.22) (light red tint behind the review's key phrases), star, hand and rule #E31837 (red stars, handwritten note and arrow, footer rule), black avatar. The Google G keeps its own colours (it is Google's logo). Defaults are unchanged, so the Capital posts render as before.
 
 Photo card (user, 26 Nov 2026, DEM-REV-2611-01: "show a mechanic servicing a Mahindra car" bottom left, so the review feels relevant): an optional `photo` on a review card, `{"src","x","y","w","h","r","pos"}`, draws a white-bordered photo tilted by `r` degrees (default -3) with a soft shadow, in the free space under the review card and beside the handwritten note (DEM: x 84, y 938, 470x234). Use the brand's own service imagery, no face-on person (no models in statics): `m_service.jpg` is Mahindra's "All-in with all the care" banner from auto.mahindra.com (m4u-service-landing, `Care_Maintenance_2_1366 X 470.png`), cropped to x 628-1352, y 95-455 so none of its text shows, upscaled 2x (Lanczos + light unsharp mask): a technician in profile at the wheel of a red XUV 3XO on a lift.
+
+## Google search bar, top right of every static (12 Dec 2026)
+User's request: a Maps pin and a search-bar pill (magnifier, client name, mic) top right, so people know what to
+search. `searchbar.js` adds it to `card.html`, `emi.html`, `hyundai.html` and `spotlight.html` in place of the tag pill;
+the name comes from the card's footer key (or `searchName`), colours from the template's text colour. For team designs
+or finished images: `node stamp_search.js in.jpg out.jpg "Dee Emm Mahindra" [--theme light] [--fill "#1f080b"]
+[--top 172 --right 141 --h 106]` (sizes for a 2160 px wide image; `--fill` the background colour to cover an old pill).

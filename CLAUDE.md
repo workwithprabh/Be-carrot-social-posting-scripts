@@ -160,6 +160,13 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   and no all-over blue gradient (the user found it looked very bad). Template `statics/review_card/hyundai.html`.
 - Logo colours (user, 24 Nov 2026): Hyundai dealer logos only in black, white or Hyundai blue, never recoloured to match
   a design (text colours can change). On light or sky backgrounds use black or blue.
+- **Google search bar top right on every static post (user, 12 Dec 2026).** A Maps-style location pin, then an
+  outline pill with a magnifier, the client's name and a mic, so people know what to search: Dee Emm Mahindra,
+  Mahindra Arav, Dee Emm Hyundai, M R Hyundai, Dee Emm Car & Bike. It replaces the old top-right tag pill (and the
+  stars on review cards). `card.html`, `hyundai.html`, `emi.html` and `spotlight.html` draw it from
+  `statics/review_card/searchbar.js`; for team designs and finished images use `node stamp_search.js in.jpg out.jpg
+  "<name>"` (`--fill <background colour>` to cover an old pill). Not on reel covers. Gurpurab-style greetings keep
+  their empty top-right corner unless the user says otherwise.
 - **Capital Hyundai statics, v2 house style (client feedback via the user, 25 Nov 2026: "too AI").** Flat paper, navy, a yellow marker highlight, handwritten notes; no glows, haze or glass. Google review posts look like a Google review (G logo, stars, the customer's exact words with key phrases highlighted), with no "Straight from our Google reviews" line. Logo 63 px. Same plain paper on every post (no texture). EMI headline: "Own a Creta from Capital Hyundai for", Capital Hyundai larger. EMI posts lead with the per-day cost (monthly EMI × 12 ÷ 365, rounded up, assumptions in the fine print). Template `statics/review_card/ch2.html` (see the README there).
 - **Capital Hyundai client approval sheet (user, 28 Nov 2026: stop sending videos over WhatsApp).** Client sheet
   "Capital Hyundai – Content approvals" (`1fzWIazZb653T-KI7oLaYWnEQYpPP-G4vgA5Nwi0jc0U`, shared with the client) reads

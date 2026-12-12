@@ -70,6 +70,7 @@ footer{position:absolute;left:0;right:0;bottom:0;height:230px;padding:0 72px 64p
 .hyundai .tag{border-color:rgba(0,170,210,.75)}
 .hyundai .car::after{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 70% 30%,#00336e,#001c40);mix-blend-mode:lighten}
 </style></head><body><div class="bg"></div><div id="root"></div>
+<script src="searchbar.js"></script>
 <script>
 const FOOT={
  CH:`<div class="rule">CAPITAL HYUNDAI SHOWROOMS</div><div class="cols"><div>Sector 63, Noida<b>99994 89444</b></div><div>Sector 132, Noida<b>73031 11937</b></div><div>Dadri<b>72900 77273</b></div><div>Faridabad<b>93559 31054</b></div></div>`,
@@ -82,7 +83,7 @@ function render(c){
  document.body.setAttribute('style',Object.entries(c.vars||{}).map(([k,v])=>`--${k}:${v}`).join(';'));
  const rows=c.rows.map(([k,v])=>`<div class="tr"><span>${k}</span><b>${v}</b></div>`).join('');
  document.getElementById('root').innerHTML=`<div class="car" style="background-image:url(${c.img})"></div><div class="shade"></div>
- <header><img src="${c.logo}" style="height:${c.logoH}px"><div class="tag">${c.tag}</div></header>
+ <header><img src="${c.logo}" style="height:${c.logoH}px">${searchBar(c)}</header>
  <div class="head"><div class="kicker">${c.kicker}</div><h1>${c.headline}</h1><div class="sub">${c.sub}</div></div>
  <div class="panel"><div class="tbl">${rows}<div class="tr tot"><span>${c.totalLabel}</span><b>${c.total}</b></div></div>
  <div class="emi"><small>EMI FROM</small><b>${c.emi}</b><i>per month*</i><p>${c.emiNote}</p></div></div>
