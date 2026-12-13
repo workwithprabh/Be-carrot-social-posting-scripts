@@ -1,0 +1,16 @@
+# M R Hyundai script log
+
+Scored on hook, one idea, accuracy, flow and length, voice, call to action, ease of shooting (each /10).
+Doc: "M R Hyundai Video shoot december 2026" (`1aUrbBR5NmbgHUPzzSIfkKgFxwQS-j4G5YlUFmyFhlLk`).
+
+| Date | Topic | Score | Main fixes |
+|---|---|---|---|
+| 13 Dec 2026 | Pick and drop (weekend lost at the service centre) | 8.0 | "laaya hai" implies a new service; weekends, area, charges unconfirmed |
+| 13 Dec 2026 | Service journey, gate to delivery | 6.9 | Weak "kabhi socha hai" hook; cut the unclear "poori tarah haath mein" line |
+| 13 Dec 2026 | Delivery with a customer family | 6.6 | Generic opener; open on the unveil and lean on the customer's own words |
+| 13 Dec 2026 | Christmas: Santa's car check-up, 3 trip checks | 7.6 | Two ideas (wish + checklist); tyre/brake/light checks are a repeat winter topic |
+| 13 Dec 2026 | New Year thank-you, 2026 to 2027 | 7.1 | "Saal khatam hone ko hai" opener is the most common; lead with a real number from the year |
+| 13 Dec 2026 | Loan, insurance, papers in one place | 7.4 | All three services unconfirmed; "zaroori documents" is vague |
+
+Patterns: hooks drift to generic openers ("kabhi socha hai", "saal khatam") on the softer topics; dealer-service
+claims need the dealer's confirmation before the shoot.
