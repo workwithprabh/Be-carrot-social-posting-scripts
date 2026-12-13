@@ -19,3 +19,7 @@ claims need the dealer's confirmation before the shoot.
 service pe di, bill bhi aa gaya, par andar hua kya?" and the unclear line is cut; delivery opens on the unveil;
 Christmas keeps Santa but sells pick and drop instead of the tyre/brake/light checklist; New Year opens with
 "[number] families" (MRH to supply); loan names Aadhaar, PAN and income proof.
+
+13 Dec 2026, final QC: "weekend aaya toh yaad aaya" repeat smoothed; the `?"!` closing on the service journey
+rewritten; New Year says "Saal 2026 mein" (not "Is saal", wrong if posted on 1 Jan); New Year share line no longer
+duplicates the delivery reel's; loan line uses "laaiye" (aap voice).
