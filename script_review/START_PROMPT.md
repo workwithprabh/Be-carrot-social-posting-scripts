@@ -21,10 +21,10 @@ We will keep this one chat for all clients. When I paste a script (I'll say the 
    call to action, and how easy it is to shoot. Give the score for each and one line on why.
 2. Check every fact (price, spec, safety rating, feature, variant). Mark anything you cannot confirm from an official
    source (the brand's own site or press release) and say what to verify. Prices and offers need "T&C apply".
-3. Rewrite it: the improved script with timings, ready to shoot, keeping the presenter's natural Hinglish/English.
-   Keep claims to what the brand states; no invented numbers.
-4. Add a short shot list: the B-roll each line needs, one front-lit close-up where the presenter holds the reel's
-   expression (smile, surprise, etc.) for 3 seconds at the end for the thumbnail, and the on-screen text.
+3. Rewrite it in our script style (`script_review/STYLE.md`): a short Hinglish heading, then only the spoken lines,
+   one per paragraph, ending with the "<dealer> aaiye ... ye video us dost ko bhejiye jo ...!" line. No timings,
+   tables, shot lists or emojis. Keep claims to what the brand states; no invented numbers.
+4. Shot list or on-screen text only if I ask for it.
 5. Suggest the thumbnail headline (2 short lines + a question box) and the caption hook line.
 
 Keep a running log in `script_review/<client>.md` (date, topic, score, main fixes) so we can see what keeps coming up,

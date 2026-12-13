@@ -149,6 +149,9 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   in the app after each post (Instagram: paper plane > Add post to your story; Facebook: Share > Share to your story).
   Don't post standalone Stories with `scripts/publish_story.py` unless the user asks for one. Remind the user to share
   to Stories when reporting a batch as posted.
+- **Reel scripts (user, 13 Dec 2026: tables, timings, shot lists and emojis are "not our style")** follow
+  `script_review/STYLE.md`: a Hinglish heading per reel, then only the spoken lines, one per paragraph, "aap" with
+  -iye verbs, ending "<dealer> aaiye, ... aur ye video us dost ko bhejiye jo ...!". Questions for the client go in chat.
 - Captions are plain text: no bold, no markdown (`**`, `__`), no trailing spaces (user, 9 Nov 2026).
 - Review and other static posts are posted by Claude (user, 9 Nov 2026). Before posting each one, check that the
   caption, the image and the footer numbers belong together (same customer, staff, car, branch; showroom vs service
