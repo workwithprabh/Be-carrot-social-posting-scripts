@@ -11,6 +11,8 @@ Doc: "M R Hyundai Video shoot december 2026" (`1aUrbBR5NmbgHUPzzSIfkKgFxwQS-j4G5
 | 13 Dec 2026 | Christmas: Santa's car check-up, 3 trip checks | 7.6 | Two ideas (wish + checklist); tyre/brake/light checks are a repeat winter topic |
 | 13 Dec 2026 | New Year thank-you, 2026 to 2027 | 7.1 | "Saal khatam hone ko hai" opener is the most common; lead with a real number from the year |
 | 13 Dec 2026 | Loan, insurance, papers in one place | 7.4 | All three services unconfirmed; "zaroori documents" is vague |
+| 13 Dec 2026 | Pehli car: Exter / i20 / Venue by budget | 7.4 | Long (~110 words, 3 prices); i20 line has no real reason; two "Aur" lines in a row |
+| 13 Dec 2026 | Lohri: the new car's first Lohri | 7.6 | Generic "Lohri aa gayi" opener; share line drifts from the car idea; third festive reel in a row selling a new car |
 
 Patterns: hooks drift to generic openers ("kabhi socha hai", "saal khatam") on the softer topics; dealer-service
 claims need the dealer's confirmation before the shoot.
