@@ -23,3 +23,7 @@ Christmas keeps Santa but sells pick and drop instead of the tyre/brake/light ch
 13 Dec 2026, final QC: "weekend aaya toh yaad aaya" repeat smoothed; the `?"!` closing on the service journey
 rewritten; New Year says "Saal 2026 mein" (not "Is saal", wrong if posted on 1 Jan); New Year share line no longer
 duplicates the delivery reel's; loan line uses "laaiye" (aap voice).
+
+13 Dec 2026: user found the Santa/pick-and-drop Christmas script "not making sense". Rewritten as one simple idea:
+"Is Christmas, family ke liye sabse bada gift" (a new Hyundai as the family's Christmas gift). Lesson: keep festive
+gags literal and logical; don't stack a gag on a service pitch.
