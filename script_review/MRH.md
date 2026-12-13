@@ -14,3 +14,8 @@ Doc: "M R Hyundai Video shoot december 2026" (`1aUrbBR5NmbgHUPzzSIfkKgFxwQS-j4G5
 
 Patterns: hooks drift to generic openers ("kabhi socha hai", "saal khatam") on the softer topics; dealer-service
 claims need the dealer's confirmation before the shoot.
+
+13 Dec 2026, fixes applied in the doc: pick and drop says "hai na" (not "laaya hai"); service journey opens "Gaadi
+service pe di, bill bhi aa gaya, par andar hua kya?" and the unclear line is cut; delivery opens on the unveil;
+Christmas keeps Santa but sells pick and drop instead of the tyre/brake/light checklist; New Year opens with
+"[number] families" (MRH to supply); loan names Aadhaar, PAN and income proof.
