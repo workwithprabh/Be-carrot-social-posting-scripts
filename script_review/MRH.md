@@ -27,3 +27,9 @@ duplicates the delivery reel's; loan line uses "laaiye" (aap voice).
 13 Dec 2026: user found the Santa/pick-and-drop Christmas script "not making sense". Rewritten as one simple idea:
 "Is Christmas, family ke liye sabse bada gift" (a new Hyundai as the family's Christmas gift). Lesson: keep festive
 gags literal and logical; don't stack a gag on a service pitch.
+
+13 Dec 2026, added: "Pehli car: kaunsi Hyundai lein?" (Exter / i20 / Venue by budget) and "Lohri di lakh lakh
+vadhaiyan" (13 Jan). Facts from hyundai.com/in price and highlights pages, read 13 Dec 2026 (prices "December 2026",
+ex-showroom, indicative): Exter from Rs 5,80,600, 6 airbags + ESC standard, AMT, CNG, 3,830 mm; i20 from Rs 5,99,000,
+IVT, 3,995 mm (airbags/ESC standard on all trims unclear on the site, so not claimed); Venue from Rs 7,99,900, petrol,
+turbo petrol (DCT), diesel, 3,995 mm. Re-check prices before posting.
