@@ -35,3 +35,7 @@ vadhaiyan" (13 Jan). Facts from hyundai.com/in price and highlights pages, read 
 ex-showroom, indicative): Exter from Rs 5,80,600, 6 airbags + ESC standard, AMT, CNG, 3,830 mm; i20 from Rs 5,99,000,
 IVT, 3,995 mm (airbags/ESC standard on all trims unclear on the site, so not claimed); Venue from Rs 7,99,900, petrol,
 turbo petrol (DCT), diesel, 3,995 mm. Re-check prices before posting.
+
+13 Dec 2026, fixes applied: first-car script cut the 4-metre parking line, i20 line now "aur automatic mein smooth
+IVT", "Bonus tip:" without a second "Aur"; Lohri opens "Is saal ghar mein nayi gaadi aayi hai? Toh ye uski pehli
+Lohri hai!", asks viewers to tag MR Hyundai in their bonfire photo, and the share line is about the car's first Lohri.
