@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#000;overflow:hidden;font-family:'Inter',sans-serif;color:#fff}
+#rays{position:absolute;left:50%;top:860px;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(40,200,90,.22) 0deg 3deg,rgba(0,0,0,0) 3deg 12deg);
+  -webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 18%,transparent 42%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.6) 18%,transparent 42%)}
+#glow{position:absolute;left:50%;top:860px;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;
+  background:radial-gradient(circle,rgba(30,180,80,.35),rgba(30,180,80,0) 65%)}
+.dot{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff}
+#head{position:absolute;top:200px;width:100%;text-align:center;font-weight:800;font-size:76px;letter-spacing:-2px}
+#head .o{color:#ff5a1f}
+#card{position:absolute;left:90px;width:900px;top:420px;background:#f7f4ee;border-radius:34px;padding:34px 40px;color:#222;
+  box-shadow:0 20px 80px rgba(0,0,0,.6)}
+#card .top{display:flex;align-items:center;gap:14px;font-weight:700;font-size:30px;color:#333}
+#card .star{color:#d97757;font-size:44px;line-height:1}
+#card .greet{text-align:center;font-family:Georgia,serif;font-size:46px;color:#3a3a3a;margin:18px 0 22px}
+#card .box{background:#fff;border:2px solid #e6e1d8;border-radius:22px;padding:26px 28px;min-height:170px;font-size:38px;line-height:1.35;position:relative}
+#caret{display:inline-block;width:3px;height:40px;background:#222;vertical-align:-6px;margin-left:2px}
+#send{position:absolute;right:22px;bottom:20px;width:62px;height:62px;border-radius:16px;background:#d97757;color:#fff;font-size:38px;
+  display:flex;align-items:center;justify-content:center;font-weight:800}
+#counter{position:absolute;top:560px;width:100%;text-align:center}
+#counter .lab{font-weight:800;font-size:40px;letter-spacing:4px;color:#cfe9d6}
+#counter .num{font-weight:900;font-size:250px;letter-spacing:-8px;line-height:1;font-variant-numeric:tabular-nums}
+#grid{position:absolute;top:900px;left:70px;width:940px;display:grid;grid-template-columns:repeat(8,1fr);gap:16px}
+.face{width:100px;height:100px;border-radius:50%;position:relative}
+.face svg{width:100%;height:100%;display:block;border-radius:50%}
+.ring{position:absolute;inset:-6px;border-radius:50%;border:7px solid #2fd16b;box-shadow:0 0 22px rgba(47,209,107,.8)}
+.ph{position:absolute;right:-8px;top:-8px;width:40px;height:40px;border-radius:50%;background:#2fd16b;display:flex;align-items:center;justify-content:center}
+#cap{position:absolute;top:1600px;width:100%;text-align:center;font-weight:800;font-size:66px;letter-spacing:-1px}
+#cap span{display:inline-block;margin:0 9px;padding:2px 14px;border-radius:12px}
+#cap span.on{background:#ff5a1f}
+</style></head><body>
+<div id="glow"></div><div id="rays"></div><div id="dots"></div>
+<div id="head"><span class="o">100,000 calls.</span> One prompt.</div>
+<div id="card"><div class="top"><span class="star">✳</span>Claude</div>
+  <div class="greet"><span class="star">✳</span> Good afternoon</div>
+  <div class="box"><span id="typed"></span><span id="caret"></span><div id="send">↑</div></div></div>
+<div id="counter"><div class="lab">CALLS</div><div class="num" id="num">0</div></div>
+<div id="grid"></div>
+<div id="cap"></div>
+<script>
+// deterministic random so every render is identical
+let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const PROMPT="Call every number in my sheet and offer a free test drive.";
+const skins=['#f2c9a0','#e0a878','#c68642','#8d5524','#f5d5b8','#d9a066'];
+const hairs=['#2b1b10','#5a3825','#111','#a0522d','#d8c07a','#777'];
+const bgs=['#ffd6a5','#caffbf','#9bf6ff','#bdb2ff','#ffc6ff','#fdffb6','#ffadad','#a0c4ff'];
+const N=48,grid=document.getElementById('grid'),faces=[];
+for(let i=0;i<N;i++){
+  const sk=skins[i%6],hr=hairs[(i*5)%6],bg=bgs[(i*3)%8],long=rnd()<.4;
+  const d=document.createElement('div');d.className='face';
+  d.innerHTML=`<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/>
+   ${long?`<path d="M22 60 Q20 20 50 18 Q80 20 78 60 L78 95 L22 95Z" fill="${hr}"/>`:''}
+   <path d="M18 100 Q20 76 50 74 Q80 76 82 100Z" fill="${['#3b6fd8','#e0533d','#2a9d8f','#444','#8e5bd8'][i%5]}"/>
+   <rect x="42" y="58" width="16" height="16" fill="${sk}"/>
+   <ellipse cx="50" cy="46" rx="20" ry="23" fill="${sk}"/>
+   <path d="M29 42 Q30 20 50 20 Q71 20 71 42 Q62 30 50 31 Q38 30 29 42Z" fill="${hr}"/>
+   <circle cx="42" cy="48" r="2.6" fill="#222"/><circle cx="58" cy="48" r="2.6" fill="#222"/>
+   <path d="M43 58 Q50 63 57 58" stroke="#7a3b2e" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+   <div class="ring" style="opacity:0"></div>
+   <div class="ph" style="opacity:0"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>`;
+  grid.appendChild(d);faces.push({el:d,ring:d.children[1],ph:d.children[2],t0:3.7+((i*29)%N)/N*.5,t1:4.1+rnd()*1.5});
+}
+const dots=document.getElementById('dots'),dl=[];
+for(let i=0;i<40;i++){const e=document.createElement('div');e.className='dot';dots.appendChild(e);dl.push({e,x:rnd()*1080,y:rnd()*1920,v:10+rnd()*30,p:rnd()*6});}
+// captions: word, start time; shown in groups of up to 3
+const W=[["Sirf",0.16],["ek",0.56],["prompt...",1.0],["Call",1.71],["every",2.0],["number",2.32],["in my sheet",2.64],["aur",3.72],["ho gayi...",3.84],["ek",4.64],["lakh",5.12],["calls!",5.52]];
+const G=[[0,1,2],[3,4,5],[6],[7,8],[9,10,11]];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+window.render=function(t){
+  $('rays').style.transform=`rotate(${t*6}deg) scale(${.9+.1*eo(t/1)})`;
+  $('glow').style.opacity=.7+.3*Math.sin(t*3);
+  dl.forEach(d=>{d.e.style.left=d.x+'px';d.e.style.top=((d.y-d.v*t*6)%1920+1920)%1920+'px';d.e.style.opacity=.25+.35*Math.abs(Math.sin(t*2+d.p))});
+  const h=$('head');h.style.opacity=eo(t/.35);h.style.transform=`translateY(${(1-back(t/.45))*-40}px) scale(${.9+.1*back(t/.45)})`;
+  // prompt card: in 0.2-0.6, types 0.5-1.9, send pulse 1.95, flies up & out 2.05-2.4
+  const card=$('card'),inP=back((t-.2)/.4),out=eo((t-3.65)/.35);
+  card.style.opacity=cl((t-.2)/.2)*(1-out);
+  card.style.transform=`translateY(${(1-inP)*260-out*300}px) scale(${1-out*.35})`;
+  const n=Math.floor(PROMPT.length*cl((t-1.7)/1.8));$('typed').textContent=PROMPT.slice(0,n);
+  $('caret').style.opacity=(Math.floor(t*4)%2||n<PROMPT.length)?1:0;
+  const sp=t>3.5&&t<3.7?1.18:1;$('send').style.transform=`scale(${sp})`;
+  // counter rolls 2.2-4.4 then bumps
+  const c=$('counter'),cp=cl((t-3.75)/1.8),val=Math.round(100000*(1-Math.pow(1-cp,2.2)));
+  c.style.opacity=cl((t-3.65)/.25);
+  const bump=t>5.55?1+.08*Math.sin(cl((t-5.55)/.3)*Math.PI):1;
+  c.style.transform=`scale(${(.7+.3*back((t-3.65)/.4))*bump})`;
+  $('num').textContent=val.toLocaleString('en-US');
+  faces.forEach(f=>{const k=back((t-f.t0)/.35);f.el.style.opacity=cl((t-f.t0)/.15);f.el.style.transform=`scale(${k})`;
+    const on=cl((t-f.t1)/.15);f.ring.style.opacity=on;f.ph.style.opacity=on;f.ph.style.transform=`scale(${back((t-f.t1)/.3)})`;});
+  // captions
+  let wi=-1;W.forEach((w,i)=>{if(t>=w[1])wi=i});
+  const g=G.find(g=>g.includes(wi))||[];
+  $('cap').innerHTML=g.map(i=>`<span class="${i===wi?'on':''}" style="opacity:${i<=wi?1:.35}">${W[i][0]}</span>`).join('');
+  const ws=W[wi]?W[wi][1]:0;$('cap').style.transform=`scale(${.92+.08*eo((t-ws)/.12)})`;
+};
+render(0);
+</script></body></html>
