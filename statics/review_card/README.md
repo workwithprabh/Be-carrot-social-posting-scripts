@@ -165,3 +165,10 @@ or finished images: `node stamp_search.js in.jpg out.jpg "Dee Emm Mahindra" [--t
   gold second line, numbered checklist, Sector 18 footer with 98185 64808. For posts that need no stock list; stock
   posts still wait for the user's car list. Logo `CB_logo.png` is the Drive "pre-owned cars white" logo with its stray
   specks removed (build folder, not the repo).
+
+## Thank-you static (`thanks.html`)
+
+Hyundai light studio look (like MRH-OFR-2612-01): label, big headline, a Google-review style card with five stars and
+no reviewer names, outline pills, navy footer, search bar top right. Made for MRH-REV-2612-01 (15 Dec 2026), when the
+month's reviews were too short to quote. Text and footer are in the HTML; edit them for another client.
+`node render_thanks.js out/<ID>.png`, then `python save.py out/`.
