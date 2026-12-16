@@ -1,8 +1,72 @@
 [
- {"id":"CB-ENG-2612-01","logo":"CB_logo.png","logoH":82,"footer":"CB",
-  "kicker":"SMART BUYER CHECKLIST",
-  "headline":"Used car le rahe ho?<br><em>Pehle ye 5 check karo!</em>",
-  "items":[["Service history","Ask for the service records, every visit."],["RC and insurance","Papers in order; owner, chassis and engine numbers match."],["Odometer","The km reading should match the service records."],["Accident or flood signs","Look for repaint, rust and water marks."],["Test drive","Always drive it before you decide."]],
-  "fine":"General buying tips. Visit us to see our pre-owned cars and check them yourself.",
-  "vars":{"h1":"96px","lt":"560px"}}
+ {
+  "id": "CB-ENG-2612-01",
+  "logo": "CB_logo.png",
+  "logoH": 82,
+  "footer": "CB",
+  "kicker": "SMART BUYER CHECKLIST",
+  "headline": "Used car le rahe ho?<br><em>Pehle ye 5 check karo!</em>",
+  "items": [
+   [
+    "Service history",
+    "Ask for the service records, every visit."
+   ],
+   [
+    "RC and insurance",
+    "Papers in order; owner, chassis and engine numbers match."
+   ],
+   [
+    "Odometer",
+    "The km reading should match the service records."
+   ],
+   [
+    "Accident or flood signs",
+    "Look for repaint, rust and water marks."
+   ],
+   [
+    "Test drive",
+    "Always drive it before you decide."
+   ]
+  ],
+  "fine": "General buying tips. Visit us to see our pre-owned cars and check them yourself.",
+  "vars": {
+   "h1": "96px",
+   "lt": "560px"
+  }
+ },
+ {
+  "id": "CB-ENG-2612-02",
+  "logo": "CB_logo.png",
+  "logoH": 82,
+  "footer": "CB",
+  "kicker": "NEW OWNER CHECKLIST",
+  "headline": "Used car le li?<br><em>Ab ye 5 kaam karo!</em>",
+  "items": [
+   [
+    "RC transfer",
+    "Get the RC moved to your name at the RTO."
+   ],
+   [
+    "Insurance",
+    "Put the policy in your name too."
+   ],
+   [
+    "First service",
+    "Engine oil, filters and a brake check."
+   ],
+   [
+    "Tyres and battery",
+    "Check their age, not just their look."
+   ],
+   [
+    "Keys and papers",
+    "Keep the spare key, manual and service book."
+   ]
+  ],
+  "fine": "General tips for used-car owners. Visit us to see our pre-owned cars.",
+  "vars": {
+   "h1": "96px",
+   "lt": "560px"
+  }
+ }
 ]

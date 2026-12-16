@@ -328,5 +328,44 @@
    "cp": "center 46%",
    "pt": "872px"
   }
+ },
+ {
+  "id": "MRH-SRV-2612-01",
+  "kind": "tips",
+  "mode": "light",
+  "img": "nios_34.jpg",
+  "logo": "MRH_blue_hr.png",
+  "logoH": 96,
+  "footer": "MRH",
+  "searchName": "MR Hyundai Shalimar Garden",
+  "label": "Road trip ready",
+  "headline": "Year-end road trip?<br>Check these 4 first.",
+  "sub": "A quick check keeps the holiday stress-free.",
+  "tips": [
+   [
+    "Tyres",
+    "Pressure and tread, and don't forget the spare."
+   ],
+   [
+    "Brakes",
+    "Pads and brake fluid checked before the long drive."
+   ],
+   [
+    "Fluids",
+    "Engine oil, coolant and washer bottle topped up."
+   ],
+   [
+    "Lights",
+    "Headlamps, indicators and wipers working."
+   ]
+  ],
+  "fine": "Image for representation only. Get your car checked at MR Hyundai, Shalimar Garden.",
+  "vars": {
+   "h1": "70px",
+   "ct": "500px",
+   "ch": "365px",
+   "cp": "center 50%",
+   "pt": "872px"
+  }
  }
 ]

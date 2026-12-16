@@ -137,5 +137,17 @@
   "place": "Sector 95, Gurgaon",
   "footer": "AM",
   "frame": "frame_AM-REV-2611-02.jpg"
+ },
+ {
+  "id": "AM-REV-2612-01",
+  "theme": "mahindra",
+  "logo": "AM_hr.png",
+  "kicker": "CUSTOMER LOVE",
+  "headline": "Delivered on time, sorted with care.",
+  "quote": "Thank you so much for timely and efficient delivery of the vehicle. Mr Sahil was very helpful in getting things sorted for us. Thanks again.",
+  "name": "Sonali A.",
+  "place": "Mahindra Arav, Sector 83, Gurgaon",
+  "footer": "AM",
+  "logoH": 84
  }
 ]
