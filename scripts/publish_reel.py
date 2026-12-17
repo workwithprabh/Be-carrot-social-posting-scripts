@@ -11,8 +11,8 @@ without --cover-url, --cover-file is put on the Page as an unpublished photo and
 Facebook: Page Reels upload, then --cover-file is set as the preferred thumbnail.
 Prints one JSON line with the post links. Never prints the token.
 
---source raw.mp4 instead of --video: encodes it at 720p itself (1080p failed on most clients since 13 Nov 2026) and,
-if Instagram's processing fails, checks nothing went live, re-encodes one step smaller and tries Instagram again.
+--source raw.mp4 instead of --video: encodes it at 1080p itself (user, 17 Dec 2026) and, if Instagram's processing
+fails, checks nothing went live, re-encodes one step smaller (720p crf 28, then crf 30) and tries Instagram again.
 --collaborators user1,user2 invites Instagram collaborators (Facebook has no API equivalent). Only professional
 (business/creator) accounts work: a personal one fails with 'Invalid user id' 2207018 before anything is uploaded
 (17 Dec 2026, @ishitakartikey); then post without it and invite them from the app.
@@ -32,11 +32,16 @@ V = 'v24.0'
 GRAPH = f'https://graph.facebook.com/{V}'
 
 
-# 720p steps that went through (CLAUDE.md "Video handling"): crf 28 for all six clients on 17 Nov 2026,
-# crf 30 / 1200k when that still failed (DEH 17 Nov, MRH-2610-03).
+# 1080p first (user, 17 Dec 2026: the 720p DEM-2612-10 looked blurry), then the 720p steps that went through when
+# 1080p failed (CLAUDE.md "Video handling"): crf 28 for all six clients on 17 Nov 2026, crf 30 / 1200k when that
+# still failed (DEH 17 Nov, MRH-2610-03).
 ENCODE_STEPS = [
-    ['-crf', '28', '-maxrate', '1500k', '-bufsize', '3000k', '-b:a', '96k', '-ar', '48000'],
-    ['-crf', '30', '-maxrate', '1200k', '-bufsize', '2400k', '-b:a', '96k', '-ar', '44100'],
+    ('1080:1920', ['-profile:v', 'high', '-level', '4.1', '-crf', '22', '-maxrate', '4500k', '-bufsize', '9000k',
+                   '-b:a', '128k', '-ar', '48000']),
+    ('720:1280', ['-profile:v', 'main', '-level', '4.0', '-crf', '28', '-maxrate', '1500k', '-bufsize', '3000k',
+                  '-b:a', '96k', '-ar', '48000']),
+    ('720:1280', ['-profile:v', 'main', '-level', '4.0', '-crf', '30', '-maxrate', '1200k', '-bufsize', '2400k',
+                  '-b:a', '96k', '-ar', '44100']),
 ]
 
 
@@ -45,10 +50,11 @@ class ProcessingError(RuntimeError):
 
 
 def encode(src, step):
-    out = f'{os.path.splitext(src)[0]}_720_s{step}.mp4'
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-vf', 'scale=720:1280,fps=30',
-                    '-c:v', 'libx264', '-preset', 'medium', '-profile:v', 'main', '-level', '4.0', '-g', '60',
-                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', *ENCODE_STEPS[step], '-movflags', '+faststart', out],
+    size, args = ENCODE_STEPS[step]
+    out = f'{os.path.splitext(src)[0]}_{size.split(":")[1]}_s{step}.mp4'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-vf', f'scale={size},fps=30',
+                    '-c:v', 'libx264', '-preset', 'medium', '-g', '60',
+                    '-pix_fmt', 'yuv420p', '-c:a', 'aac', *args, '-movflags', '+faststart', out],
                    check=True)
     return out
 
@@ -209,7 +215,7 @@ def main():
     p = argparse.ArgumentParser()
     src = p.add_mutually_exclusive_group(required=True)
     src.add_argument('--video', help='an already re-encoded file, posted as it is')
-    src.add_argument('--source', help='the editor\'s export: encoded at 720p here, stepped down if Instagram fails')
+    src.add_argument('--source', help='the editor\'s export: encoded at 1080p here, stepped down to 720p if Instagram fails')
     p.add_argument('--caption-file', required=True)
     p.add_argument('--token-env', required=True)
     p.add_argument('--ig-user')
@@ -236,6 +242,7 @@ def main():
             return
     if a.source:
         a.video = encode(a.source, 0)
+    best = a.video  # Facebook always gets the first (1080p) file, even if Instagram needed a smaller one
     helper = None
     if 'ig' in a.platforms and not a.cover_url and a.cover_file:
         # No public cover link: put the cover on the Page as an unpublished photo and use its CDN link.
@@ -249,6 +256,7 @@ def main():
                 if plat == 'ig':
                     result.update(publish_ig_with_fallback(a, token, caption))
                 else:
+                    a.video = best
                     result.update(publish_facebook(a, fb_token, caption))
             except RuntimeError as e:
                 result[f'{plat}_error'] = str(e)
