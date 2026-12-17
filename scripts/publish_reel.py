@@ -13,6 +13,7 @@ Prints one JSON line with the post links. Never prints the token.
 
 --source raw.mp4 instead of --video: encodes it at 720p itself (1080p failed on most clients since 13 Nov 2026) and,
 if Instagram's processing fails, checks nothing went live, re-encodes one step smaller and tries Instagram again.
+--collaborators user1,user2 invites Instagram collaborators (Facebook has no API equivalent).
 """
 import argparse
 import json
@@ -121,7 +122,8 @@ def upload_binary(url, token, path):
 def publish_instagram(a, token, caption):
     c = post_form(f'{GRAPH}/{a.ig_user}/media', token, {
         'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption,
-        'cover_url': a.cover_url, 'share_to_feed': 'true'})
+        'cover_url': a.cover_url, 'share_to_feed': 'true',
+        **({'collaborators': json.dumps(a.collaborators.split(','))} if a.collaborators else {})})
     cid = c['id']
     up = upload_binary(f'https://rupload.facebook.com/ig-api-upload/{V}/{cid}', token, a.video)
     # A failed upload leaves the container IN_PROGRESS forever (seen with a 61 MB file; 34-41 MB files upload
@@ -213,6 +215,8 @@ def main():
     p.add_argument('--cover-url')
     p.add_argument('--cover-file')
     p.add_argument('--platforms', default='ig,fb')
+    p.add_argument('--collaborators', help='Instagram usernames to invite as collaborators, comma-separated, no @ '
+                   '(each must accept the invite in the app before the reel shows on their profile)')
     p.add_argument('--system-user', action='store_true',
                    help='token is the system user token: fetch the Page token for Facebook (kept in memory only)')
     p.add_argument('--allow-repost', action='store_true',

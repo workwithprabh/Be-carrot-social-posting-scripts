@@ -1270,5 +1270,39 @@
    "sw": "370px",
    "sb": "84px"
   }
+ },
+ {
+  "id": "DEM-2612-10ctr",
+  "img": "card_dem10.png",
+  "kick": "JUST MARRIED · SCORPIO-N",
+  "hook": "Shaadi ka gift?<br><em>Scorpio-N!</em>",
+  "sticker": "<small>TENSION</small><b>0%</b><i>bilkul nahi</i>",
+  "pills": [
+   "Sabse smooth showroom experience",
+   "Process sirf 3-4 din mein"
+  ],
+  "note": "Kartikeya & Ishita at Dee Emm Mahindra",
+  "bg": "radial-gradient(720px 600px at 50% 60%,rgba(235,240,250,.55) 0%,rgba(120,130,150,.35) 38%,rgba(20,22,28,0) 75%),linear-gradient(180deg,#050506 0%,#15161a 45%,#202228 70%,#050506 100%)",
+  "vars": {
+   "ht": "250px",
+   "fy": "3000px",
+   "gy": "3000px",
+   "sr": "8deg",
+   "fb": "250px",
+   "pf": "34px",
+   "ly": "0px",
+   "lh": "0px",
+   "h1": "108px",
+   "hx": "60px",
+   "hy": "600px",
+   "hw": "960px",
+   "sx": "770px",
+   "sy": "1130px",
+   "sw": "280px",
+   "sb": "84px",
+   "kickbg": "#E31837",
+   "kickfg": "#fff"
+  },
+  "tpl": "reelcover_ctr.html"
  }
 ]
