@@ -13,7 +13,9 @@ Prints one JSON line with the post links. Never prints the token.
 
 --source raw.mp4 instead of --video: encodes it at 720p itself (1080p failed on most clients since 13 Nov 2026) and,
 if Instagram's processing fails, checks nothing went live, re-encodes one step smaller and tries Instagram again.
---collaborators user1,user2 invites Instagram collaborators (Facebook has no API equivalent).
+--collaborators user1,user2 invites Instagram collaborators (Facebook has no API equivalent). Only professional
+(business/creator) accounts work: a personal one fails with 'Invalid user id' 2207018 before anything is uploaded
+(17 Dec 2026, @ishitakartikey); then post without it and invite them from the app.
 """
 import argparse
 import json
