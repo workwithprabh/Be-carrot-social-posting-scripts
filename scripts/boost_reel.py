@@ -9,6 +9,7 @@ Usage:
   python scripts/boost_reel.py plan   <CLIENT> <ig_media_id> [permalink] [--goal engagement]   # what would be created
   python scripts/boost_reel.py create <CLIENT> <ig_media_id> [permalink] [--goal engagement]   # all PAUSED (no spend)
   python scripts/boost_reel.py activate <campaign_id>              # campaign, ad set and ad; only after the user says yes
+  --hours 96 on plan/create AND activate: another duration when the user asks (budget stays daily_budget_inr a day)
   python scripts/boost_reel.py delete <campaign_id>                 # remove a test boost
   python scripts/boost_reel.py results <campaign_id> ...            # read-only: spend, reach, visits, likes, comments
 
@@ -141,6 +142,9 @@ if __name__ == '__main__':
     if '--goal' in args:
         k = args.index('--goal'); goal = args[k + 1]; del args[k:k + 2]
         assert goal in ('visits', 'engagement'), goal
+    if '--hours' in args:   # user, 17 Dec 2026: a 4-day boost for one reel; config stays the default
+        k = args.index('--hours'); CFG['hours'] = int(args[k + 1]); del args[k:k + 2]
+        CFG['per_reel_inr'] = CFG['daily_budget_inr'] * CFG['hours'] // 24
     sys.argv = [sys.argv[0]] + args
     cmd = sys.argv[1]
     if cmd in ('plan', 'create'):
