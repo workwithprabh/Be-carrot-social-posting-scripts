@@ -27,9 +27,14 @@ and emojis are "not our style". Write every script like that doc.
 3. **Facts:** only what the brand states, credited where useful ("Hyundai ke hisaab se iska ground clearance 205 mm
    hai"). Offers are not read out: "Aur abhi service pe aapko milenge ye offers." (the offers go on screen). The phone
    number isn't read out either: "Screen pe diye number pe call kijiye".
-4. **Close, always the same pattern:** "<Dealer> aaiye, <action>, aur ye video us dost ko bhejiye jo <the topic's
-   pain, said with a smile>!" e.g. "...us dost ko bhejiye jo har saal 'January mein lunga' bolta hai!",
-   "...us padosi ko bhejiye jiski Hyundai ki service due hai!"
+4. **Close, by client:**
+   - Dee Emm Hyundai (and M R Hyundai, written the same way): "<Dealer> aaiye, <action>, aur ye video us dost ko
+     bhejiye jo <the topic's pain, said with a smile>!" e.g. "...us dost ko bhejiye jo har saal 'January mein lunga'
+     bolta hai!", "...us padosi ko bhejiye jiski Hyundai ki service due hai!"
+   - Mahindra Arav (team doc "Mahindra Arav November Video Shoot 2026", `1yMX00zh7LQ8o9hANWgetZ5LwZgS9eviBAqAJ3yTA8ZU`):
+     no share line. "Mahindra Arav aaiye, Gurgaon ya Manesar." then what we'll do for them ("hum calculate karke bata
+     denge...") and often "Aur test drive toh banta hai!". Reels are headed "Video 1", "Video 2"... in that doc; lines
+     are a little longer and mix "aap" with casual "batao/aao".
 
 ## Example
 
