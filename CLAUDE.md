@@ -208,6 +208,24 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   than on other statics, no "Guru Nanak Dev Ji's teaching" label; the Punjabi wish in Gurmukhi.
 - Both CH-2610-07 and CH-2610-08 (Reel 3 offer and Reel 3) are meant to be posted.
 
+## Video shoot scripts
+
+**Format (user, 18 Dec 2026: read the earlier docs first, every time).** Before writing scripts, read the last Claude-made
+shoot docs in Drive ("Dee Emm Mahindra Video shoot november 2026", "Dee Emm Hyundai Video shoot november 2026", "MR Hyundai
+Video shoot november 2026", "M R Hyundai Video shoot december 2026") and match them. One Google Doc per client and shoot,
+titled "<Client> Video shoot <month> <year>", shared "anyone with the link can edit". Each script: a bold Heading 2 with the
+topic in Hinglish, then 6-8 spoken lines, one per paragraph, about 93-98 words (35-40 s). No "Hook:"/"Script:" labels, no
+timings, no tables, no stage notes. Show the scripts in chat with word count, estimated time and a rating
+(`script_review/START_PROMPT.md`) and wait for the user's yes before writing them into the doc.
+How the lines talk: each line follows from the one before ("Kyunki", "Par", "Toh", "Matlab", "Chaliye, ... dekhte hain");
+the presenter asks the viewer's question and answers it ("Range? ...", "Keemat? ..."); full spoken sentences with a verb,
+never a bare list of models or features; everyday words ("bill", not "invoice"); explain in Hindi, then the English name
+("..., which is called AR head-up display", "Isse kehte hain Boss Mode"); feature reels move the camera with spoken cues
+("Peeche ka darwaaza kholiye", "Ab bahar aaiye") and have one show-don't-tell moment; respectful aap/aaiye/kijiye; facts
+credited ("Mahindra ke hisaab se"); end "<Dealer> aaiye, aur ye video us dost ko bhejiye jo ...!" tied to the topic.
+One idea per reel; drop features that don't serve it. BaaS is a separate battery loan with an EMI, never "rent".
+Log each reviewed script in `script_review/<client>.md`.
+
 ## Video handling
 
 Exports are 1080x1920 H.264 at about 45 Mbps and 95 MB to 1.3 GB, above Instagram's Reels limits. Download with
