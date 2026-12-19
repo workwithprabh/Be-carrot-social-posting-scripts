@@ -225,6 +225,14 @@ never a bare list of models or features; everyday words ("bill", not "invoice");
 credited ("Mahindra ke hisaab se"); end "<Dealer> aaiye, aur ye video us dost ko bhejiye jo ...!" tied to the topic.
 One idea per reel; drop features that don't serve it. BaaS is a separate battery loan with an EMI, never "rent".
 Log each reviewed script in `script_review/<client>.md`.
+Other formats in the team's docs (read 19 Dec 2026): **role play with one model** ("Capital Hyundai Nov Scripts" Reel 1
+and 5): she plays both parts in two shots, labelled "Model as Customer (shocked):" / "Model as Service Advisor:", short
+alternating lines, the customer addressed as "Ma'am", and a "CTA (Advisor, looking into camera):" line. **Scene-style
+role play** (Dee Emm Hyundai Aug/Sept 2026, "Life at Dee Emm Hyundai" Day 1-2): the model as a Dee Emm employee, the
+cameraman or customer as a voice only, scene directions, an end super/tagline. **Ad scripts** ("Capital Hyundai Ad Video
+Shoot October 2026"): offers go on screen as "[On-screen: model-wise offers, 4-5 seconds, not spoken]" with "variant aur
+eligibility ke hisaab se"; features say "selected variants" or name the variant. Dee Emm Hyundai's Sept doc already has a
+"Year-End Offers" reel ("...wait khatam"): don't reuse that hook.
 
 ## Video handling
 
