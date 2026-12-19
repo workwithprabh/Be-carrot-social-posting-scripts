@@ -225,6 +225,9 @@ never a bare list of models or features; everyday words ("bill", not "invoice");
 credited ("Mahindra ke hisaab se"); end "<Dealer> aaiye, aur ye video us dost ko bhejiye jo ...!" tied to the topic.
 One idea per reel; drop features that don't serve it. BaaS is a separate battery loan with an EMI, never "rent".
 Log each reviewed script in `script_review/<client>.md`.
+Topics (19 Dec 2026): suggest them as a numbered list with one line each, in presenter-to-camera form (the default),
+and list the client's earlier doc topics first so none repeats (DEH Nov already had Dec-vs-Jan, exchange, test drive,
+Exter first car, BAYON roads and manual/auto, Daulatabad service, pollution). Dialogue formats only when the user asks.
 Other formats in the team's docs (read 19 Dec 2026): **role play with one model** ("Capital Hyundai Nov Scripts" Reel 1
 and 5): she plays both parts in two shots, labelled "Model as Customer (shocked):" / "Model as Service Advisor:", short
 alternating lines, the customer addressed as "Ma'am", and a "CTA (Advisor, looking into camera):" line. **Scene-style
