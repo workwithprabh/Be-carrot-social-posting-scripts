@@ -34,12 +34,14 @@ h1 em{font-style:normal;color:var(--acc)}
 .foot{position:absolute;left:60px;right:60px;bottom:var(--fb,250px)}
 .pills{display:flex;flex-wrap:wrap;gap:16px}
 .pill{font-weight:900;font-size:var(--pf,40px);padding:14px 26px;border-radius:60px;background:#fff;color:var(--navy);box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.card{position:absolute;left:var(--cx,95px);top:var(--cy,600px);width:var(--cw,820px);height:var(--chh,660px);transform:rotate(var(--cr,3deg));border:14px solid #fff;background:#fff;box-shadow:0 22px 44px rgba(0,0,0,.5);overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
 .note{margin-top:18px;font-weight:800;font-size:32px;text-shadow:0 3px 10px rgba(0,0,0,.6)}
 </style></head><body><div id="root"></div>
 <script>
 function render(c){
  document.body.setAttribute('style',Object.entries(c.vars||{}).map(([k,v])=>`--${k}:${v}`).join(';')+(c.bg?`;--bgimg:${c.bg}`:'')+(c.floor?`;--floor:${c.floor}`:'')+(c.floorlight?`;--floorlight:${c.floorlight}`:''));
- document.getElementById('root').innerHTML=`<div class="bg${c.bg?' custom':''}"></div><div class="rays"></div><div class="floor"></div><div class="ground${c.floor?' custom':''}"></div><img class="hero" src="${c.img}">
+ document.getElementById('root').innerHTML=`<div class="bg${c.bg?' custom':''}"></div><div class="rays"></div>${c.card?`<div class="card"><img src="${c.card}"></div>`:`<div class="floor"></div><div class="ground${c.floor?' custom':''}"></div><img class="hero" src="${c.img}">`}
  <div class="head">${c.kick?`<span class="kick">${c.kick}</span>`:''}<h1>${c.hook}</h1></div>
  ${c.sticker?`<div class="sticker">${c.sticker}</div>`:''}
  <div class="foot"><div class="pills">${(c.pills||[]).map(x=>`<div class="pill">${x}</div>`).join('')}</div>${c.note?`<div class="note">${c.note}</div>`:''}</div>`;

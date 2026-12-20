@@ -586,5 +586,63 @@
    "ly": "0px",
    "lh": "200px"
   }
+ },
+ {
+  "id": "DEH-2612-08",
+  "tpl": "reelcover_ctr.html",
+  "card": "card_deh2612_08.png",
+  "kick": "TEST DRIVE TIPS",
+  "hook": "Sirf ek round?<br><em>Galti mat karo!</em>",
+  "sticker": "<small>CHECKS</small><b>3 + 1</b><i>bonus tip</i>",
+  "pills": [
+   "Seat aur steering set karo",
+   "Speed breaker pe suspension"
+  ],
+  "note": "Test drive at Dee Emm Hyundai",
+  "vars": {
+   "ht": "250px",
+   "h1": "118px",
+   "sx": "690px",
+   "sy": "560px",
+   "sw": "370px",
+   "sb": "84px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "36px",
+   "cx": "95px",
+   "cy": "610px",
+   "cw": "820px",
+   "chh": "660px",
+   "cr": "3deg"
+  }
+ },
+ {
+  "id": "MRH-2612-02",
+  "tpl": "reelcover_ctr.html",
+  "card": "card_mrh2612_02.png",
+  "kick": "PURANI GAADI?",
+  "hook": "Khud bechein<br><em>ya exchange?</em>",
+  "sticker": "<small>EXCHANGE</small><b>1 jagah</b><i>sab paperwork</i>",
+  "pills": [
+   "Khud becho: paise thode zyada",
+   "Exchange: kam bhaag-daud"
+  ],
+  "note": "M R Hyundai · Loni Road, opp. Shalimar Garden",
+  "vars": {
+   "ht": "250px",
+   "h1": "118px",
+   "sx": "690px",
+   "sy": "560px",
+   "sw": "370px",
+   "sb": "76px",
+   "sr": "-10deg",
+   "fb": "250px",
+   "pf": "36px",
+   "cx": "95px",
+   "cy": "610px",
+   "cw": "820px",
+   "chh": "660px",
+   "cr": "-3deg"
+  }
  }
 ]
