@@ -17,7 +17,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from drive_folder import entries, walk  # noqa: E402
 
 ROOTS = [  # (client, code, root folder id)
-    ("Capital Hyundai", "CH", "150lMiEOdNYDFoTrGrQN_t58GWPEXBFX_"),
     ("Dee Emm Hyundai", "DEH", "1gsVkvsqjy89O8K2Tc0rVQCl5p3N80ixP"),
     ("Dee Emm Mahindra", "DEM", "1CumF3EbcvxfNhxwIPwZBC6LXlhDEV-1h"),
     ("Arav Mahindra", "AM", "1njpvbueNFwJILVlVXStz85jmqulNNlSX"),

@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Car & Bike static, tile layout (black and gold like the feed). 1080x1350 CSS, render at deviceScaleFactor 2.
+   Logo cut from the approved CB-ENG-2612-02 post (cb_logo_white.png). Data in cards_cb.json, render_cb.js. */
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:500;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2)}
+@font-face{font-family:Mont;font-weight:700;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Mont;font-weight:900;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:Mont,sans-serif;color:#fff;--gold:#FFC81E;position:relative;
+  background:radial-gradient(520px 420px at 82% 26%,rgba(120,95,20,.55),rgba(14,14,14,0) 70%),
+             radial-gradient(600px 500px at 10% 95%,rgba(90,70,15,.35),rgba(14,14,14,0) 70%),#0e0e0e}
+.logo{position:absolute;left:58px;top:72px;width:238px}
+.search{position:absolute;right:58px;top:82px;display:flex;align-items:center;gap:14px}
+.pill{display:flex;align-items:center;gap:14px;border:3px solid #fff;border-radius:40px;padding:10px 22px;font-weight:700;font-size:26px}
+.kick{position:absolute;left:58px;top:232px;background:var(--gold);color:#111;font-weight:900;font-style:italic;font-size:26px;letter-spacing:2px;padding:8px 18px;transform:skewX(-8deg)}
+h1{position:absolute;left:58px;right:40px;top:292px;font-family:Anton;font-weight:400;font-size:96px;line-height:1.02;letter-spacing:.5px}
+h1 em{font-style:normal;color:var(--gold)}
+.grid{position:absolute;left:58px;right:58px;top:540px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tile{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,200,30,.35);border-radius:18px;padding:24px 22px 22px;min-height:178px}
+.n{width:50px;height:50px;border-radius:50%;background:var(--gold);color:#111;font-weight:900;font-size:26px;display:flex;align-items:center;justify-content:center}
+.t{margin-top:14px;font-weight:800;font-size:31px;line-height:1.1}
+.s{margin-top:8px;font-weight:500;font-size:21px;line-height:1.3;color:#ddd}
+.foot{position:absolute;left:58px;right:58px;bottom:72px;display:flex;justify-content:space-between;align-items:flex-end}
+.name{font-weight:800;font-size:33px;letter-spacing:2px;color:var(--gold)}
+.loc{margin-top:10px;font-weight:700;font-size:21px;letter-spacing:3px;color:#ddd}
+.call{text-align:right}.call small{display:block;font-weight:900;font-size:19px;letter-spacing:3px;color:var(--gold)}
+.call b{font-weight:900;font-size:46px;letter-spacing:1px}
+.fine{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:13px;color:#999;font-weight:500}
+</style></head><body><div id="root"></div>
+<script>
+const PIN=`<svg width="30" height="42" viewBox="0 0 30 42"><path d="M15 0C6.7 0 0 6.7 0 15c0 11 15 27 15 27s15-16 15-27C30 6.7 23.3 0 15 0z" fill="#34A853"/><path d="M15 0C6.7 0 0 6.7 0 15c0 4 2 8.6 4.6 12.8L15 15z" fill="#FBBC04"/><path d="M15 0c8.3 0 15 6.7 15 15 0 3-1.3 6.6-3.2 10.1L15 15z" fill="#4285F4"/><path d="M15 0C9.5 0 4.7 3 2.1 7.4L15 15l11.6-7.9C24 2.9 19.8 0 15 0z" fill="#EA4335"/><circle cx="15" cy="15" r="5.5" fill="#fff"/></svg>`;
+const MAG=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5L22 22"/></svg>`;
+const MIC=`<svg width="18" height="26" viewBox="0 0 18 26" fill="#fff"><rect x="5" y="0" width="8" height="15" rx="4"/><path d="M1 11a8 8 0 0 0 16 0" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="7.8" y="19" width="2.5" height="6"/></svg>`;
+function render(c){
+ document.getElementById('root').innerHTML=`<img class="logo" src="cb_logo_white.png">
+ <div class="search">${PIN}<div class="pill">${MAG}<span>Dee Emm Car &amp; Bike</span>${MIC}</div></div>
+ <div class="kick">${c.kick}</div><h1>${c.head}</h1>
+ <div class="grid">${c.items.map((x,i)=>`<div class="tile"><div class="n">${i+1}</div><div class="t">${x[0]}</div><div class="s">${x[1]}</div></div>`).join('')}</div>
+ <div class="foot"><div><div class="name">DEE EMM CAR &amp; BIKE</div><div class="loc">SECTOR 18, GURGAON</div></div><div class="call"><small>CALL US</small><b>98185 64808</b></div></div>
+ <div class="fine">${c.fine}</div>`;
+ const g=document.querySelector('.grid').getBoundingClientRect(), h=document.querySelector('h1').getBoundingClientRect(), f=document.querySelector('.foot').getBoundingClientRect();
+ return {headBottom:Math.round(h.bottom),gridTop:Math.round(g.top),gridBottom:Math.round(g.bottom),footTop:Math.round(f.top)};
+}
+</script></body></html>

@@ -2,3 +2,4 @@ videos.json
 __pycache__/
 node_modules/
 statics/review_card/out_reel/
+out_cb/
