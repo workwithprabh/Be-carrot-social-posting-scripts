@@ -1,5 +1,5 @@
 {
-  "_note": "Boost rules set by the user. Instagram only, Advantage+ audience, created paused and activated only after the user says yes. Duration 48 hours (user, 27 Nov 2026: \"2 days, 48 hours only, nothing more is required\"; was 65 hours from 13 Nov 2026) at Rs 100/day: Rs 200 per reel. User, 11 Dec 2026: boosts run 3 days (72 hours) at the lowest budget, Rs 100/day: Rs 300 per reel. User, 11 Dec 2026 (later): stick to 72 hours from the boost start; no 5-day boosts.",
+  "_note": "Boost rules set by the user. Instagram only, Advantage+ audience, created paused and activated only after the user says yes. 72 hours from the boost start at Rs 100/day, Rs 300 per reel (user, 11 Dec 2026: stick to 72 hours, no 5-day boosts; was 48 hours from 27 Nov, 65 hours from 13 Nov 2026). Evidence on what brings followers: ops/BOOST_LEARNINGS.md.",
   "daily_budget_inr": 100,
   "hours": 72,
   "per_reel_inr": 300,
@@ -141,10 +141,7 @@
       "country": "IN"
     }
   },
-  "fallback_rule": "Use the fallback account only when the client's own account cannot cover the boost (balance or spend cap). Capital Hyundai and M R Hyundai never use another account. Car & Bike always uses the Dee Emm Hyundai account only (user, 13 Nov 2026).",
+  "fallback_rule": "Use the fallback account only when the client's own account cannot cover the boost (balance or spend cap). M R Hyundai never uses another account. Capital Hyundai is no longer a client (user, 6 Dec 2026): don't boost it. Car & Bike always uses the Dee Emm Hyundai account only (user, 13 Nov 2026).",
   "_locations_note": "Approximate showroom areas; radius in km. Adjust if the client wants a different area.",
-  "area_rule": "User, 13 Nov 2026: all clients boost to all of India (country IN) for more results; the locations lists are kept only for reference.",
-  "engagement": {
-    "_note": "User, 15 Nov 2026: engagement for all boosts from now (likes, comments, shares, saves), all of India, same budget and hours. It is the default in boost_reel.py."
-  }
+  "area_rule": "User, 13 Nov 2026: all clients boost to all of India (country IN) for more results; the locations lists are kept only for reference."
 }

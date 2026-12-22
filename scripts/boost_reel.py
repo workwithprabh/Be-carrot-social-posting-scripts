@@ -11,7 +11,7 @@ Usage:
   python scripts/boost_reel.py activate <campaign_id>              # campaign, ad set and ad; only after the user says yes
   --hours 96 on plan/create AND activate: another duration when the user asks (budget stays daily_budget_inr a day)
   python scripts/boost_reel.py delete <campaign_id>                 # remove a test boost
-  python scripts/boost_reel.py results <campaign_id> ...            # read-only: spend, reach, visits, likes, comments
+  python scripts/boost_reel.py results <campaign_id> ...            # read-only: spend, reach, follows, visits, likes
 
 Budget: a lifetime budget of daily_budget_inr x hours/24 (per_reel_inr) over exactly `hours` hours, so the total can't
 exceed the rule. `activate` restarts the ad set's window at activation time so the boost runs the full `hours`.
@@ -193,8 +193,14 @@ if __name__ == '__main__':
                            fields='spend,reach,impressions,frequency,cpm,actions,instagram_profile_visits,results,cost_per_result').get('data') or [{}]
                 i = ins[0]
                 acts = {a['action_type']: a['value'] for a in i.get('actions', [])}
+                try:   # asked for on its own, so results still print if Meta refuses the field
+                    f = (call('GET', f'{cid}/insights', date_preset='maximum', fields='instagram_profile_follow').get('data') or [{}])[0].get('instagram_profile_follow')
+                except RuntimeError:
+                    f = None   # not available: read the 'Instagram follows' column in Ads Manager
+                f = int(f) if isinstance(f, (int, str)) else None
                 print(json.dumps(dict(campaign=cid, name=c.get('name'), status=c.get('effective_status'),
                                       start=c.get('start_time'), stop=c.get('stop_time'), spend=i.get('spend'),
+                                      follows=f, cost_per_follow=round(float(i.get('spend') or 0) / f, 2) if f else None,
                                       reach=i.get('reach'), impressions=i.get('impressions'),
                                       frequency=i.get('frequency'), cpm=i.get('cpm'), profile_visits=i.get('instagram_profile_visits'),
                                       cost_per_visit=((i.get('cost_per_result') or [{}])[0].get('values') or [{}])[0].get('value'),

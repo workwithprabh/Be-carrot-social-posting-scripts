@@ -1,7 +1,7 @@
 # Boost learnings: getting followers
 
-Collected 22 Dec 2026 from the ad accounts, read-only. **Nothing here is applied yet**: the live rules are still in
-`CLAUDE.md` and `config/boost.json`. "Follows" is Meta's "Instagram follows" metric (follows credited to the ad), not
+Collected 22 Dec 2026 from the ad accounts, read-only. This file is the evidence; the rules themselves are in
+`CLAUDE.md` ("Boosting") and `config/boost.json`, updated from it on 22 Dec 2026. "Follows" is Meta's "Instagram follows" metric (follows credited to the ad), not
 the account's total growth.
 
 ## What was checked
@@ -79,13 +79,10 @@ Reels; automatic bidding; about Rs 70-95 a day for 2-5 days; Advantage+ audience
 - Instagram app against Ads Manager: app boosts fell by the same amount, so the app alone isn't the answer.
 - Short against long captions, and which reel topics bring followers: mixed with the date and the client.
 
-## To incorporate later, only after the user says so
+## Applied to the rules (user, 22 Dec 2026)
 
-- Goal: profile visits as the default on `main` (the user's 2 Dec 2026 rule is on unmerged branches, so sessions
-  started from `main` still boost for engagement).
-- Rs 300 over 72 hours (the user's 11 Dec 2026 rule, also unmerged).
-- Judge boosts on cost per follow, and compare with 2026 results, not with 2025.
-- One test: the same reel on profile visits, Advantage+ on against off, same budget and days.
+Profile visits as the default goal, Rs 300 over 72 hours, boosts judged on cost per follow against 2026 results.
+Not changed: Advantage+ audience stays on until a test (same reel, same budget and days, on against off) says otherwise.
 
 ## Open
 
