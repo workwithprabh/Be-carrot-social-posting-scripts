@@ -27,7 +27,7 @@ Profile-visit boosts on the M R Hyundai account (13 ads without caption data lef
 | 20 Sep 2025 to Jan 2026 | 35 | 8,259 | 237 | 35 | 1.8 | 0.64 |
 | Feb to Dec 2026 | 59 | 16,148 | 128 | 126 | 1.4 | 1.82 |
 
-- Daily numbers: 49-81 follows a day until 6 Sep 2025 on most days, about 15-43 until 15 Sep, about 1-5 from 20 Sep.
+- Daily numbers: 49-81 follows a day until 6 Sep 2025 on most days, about 15-43 until 15 Sep, mostly under 10 from 20 Sep.
 - Goal, button, India-wide audience, age, placements and budget were the same before and after. Visits stayed as
   cheap; people stopped following after visiting (or Meta stopped crediting the follows).
 - So no setting we can copy explains the 2025 numbers. **Cause not known.** A web search found no Meta announcement
