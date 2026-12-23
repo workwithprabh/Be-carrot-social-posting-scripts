@@ -171,8 +171,12 @@
       "Gurgaon"
     ],
     "service": {
-      "_status": "read from the Google Business Profile listings on 8 Nov 2026; the user approved using them (8 Nov 2026)",
+      "_status": "Four service centres (user, 23 Dec 2026, from deeemmmahindra.com). Sector 16, Sector 35 and Daulatabad numbers are from the website; Sector 61 keeps 93193 95913 from the Google Business Profile (user-approved 8 Nov 2026), because the website lists the main number 95995 58379 for it.",
       "centres": [
+        [
+          "Sector 16",
+          "99106 97032"
+        ],
         [
           "Sector 61",
           "93193 95913"
@@ -180,6 +184,10 @@
         [
           "Sector 35",
           "92890 32858"
+        ],
+        [
+          "Daulatabad",
+          "88269 91006"
         ]
       ]
     },

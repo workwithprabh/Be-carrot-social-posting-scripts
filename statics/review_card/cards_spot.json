@@ -134,7 +134,7 @@
   "id": "DEM-SRV-2701-01",
   "theme": "mahindra",
   "kind": "tips",
-  "img": "m_service.jpg",
+  "img": "dem_service_centre.png",
   "logo": "DEM_ice_white.png",
   "logoH": 108,
   "footer": "DEM_SVC",
@@ -159,11 +159,11 @@
     "Shaky idle, weak pickup, low mileage."
    ]
   ],
-  "fine": "Image for representation only.",
+  "fine": "Dee Emm Mahindra service centre. Image for representation only.",
   "vars": {
-   "ct": "482px",
+   "ct": "488px",
    "ch": "470px",
-   "cp": "center 20%",
+   "cp": "center 24%",
    "pt": "918px",
    "h1": "104px"
   }

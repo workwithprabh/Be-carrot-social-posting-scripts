@@ -218,6 +218,13 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
 - No presenters or models in static posts (user, 21 Nov 2026: the Sector 132 showroom post was dropped because the
   reel's presenter was in it). Use the showroom, cars or official brand photos instead. Customers in review photo
   testimonials are fine (the user liked those, 8 Nov 2026).
+- **Service staff wear safety gear (user, 23 Dec 2026).** A technician or service person shown near a car, in any
+  post or cover, must wear gloves (and a helmet or cap where Mahindra's norms call for one). Mahindra's own banner
+  `statics/review_card/m_service.jpg` shows bare hands: don't use it. Without a compliant photo, use one with no people,
+  e.g. the Dee Emm service centre facade `dem_service_centre.png` (from deeemmmahindra.com).
+- **Dee Emm Mahindra has 4 service centres (user, 23 Dec 2026, from deeemmmahindra.com):** Sector 16 99106 97032,
+  Sector 61 93193 95913, Sector 35 Narsinghpur 92890 32858, Daulatabad 88269 91006. Mention all four on DEM service
+  posts (`statics/clients.json`; `DEM_SVC` footer in `spotlight.html`). The website lists 95995 58379 for Sector 61.
 - Festival greetings (user, 21 Nov 2026): not the same design for every client. Wait for the user's references and
   give each client its own design; the shared `greeting.html` draft (Guru Nanak Jayanti) was put on hold.
   Gurpurab posts (`gurpurab.html`, user 24 Nov 2026): nothing in the top-right corner (no tag pill), logo 20% smaller
