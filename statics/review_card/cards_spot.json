@@ -129,5 +129,43 @@
    "pt": "885px",
    "chipt": "990px"
   }
+ },
+ {
+  "id": "DEM-SRV-2701-01",
+  "theme": "mahindra",
+  "kind": "tips",
+  "img": "m_service.jpg",
+  "logo": "DEM_ice_white.png",
+  "logoH": 108,
+  "footer": "DEM_SVC",
+  "kicker": "NEW YEAR SERVICE CHECK",
+  "headline": "Is your Mahindra<br><em>due for service?</em>",
+  "sub": "Start 2027 right. Book a check if you notice any of these:",
+  "tips": [
+   [
+    "Warning light on",
+    "A light that stays on needs a look."
+   ],
+   [
+    "Service is due",
+    "Past your kilometres or months."
+   ],
+   [
+    "Brakes feel different",
+    "Squeal, soft pedal or a pull to one side."
+   ],
+   [
+    "Rough or thirsty",
+    "Shaky idle, weak pickup, low mileage."
+   ]
+  ],
+  "fine": "Image for representation only.",
+  "vars": {
+   "ct": "482px",
+   "ch": "470px",
+   "cp": "center 20%",
+   "pt": "918px",
+   "h1": "104px"
+  }
  }
 ]

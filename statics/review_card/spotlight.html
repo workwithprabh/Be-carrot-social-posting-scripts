@@ -43,6 +43,12 @@ footer{position:absolute;left:0;right:0;bottom:0;height:230px;padding:0 72px 64p
 .loc{white-space:nowrap;text-align:right;font-weight:600;font-size:22px;line-height:1.4;opacity:.9}
 .loc b{font-weight:800;font-size:26px;letter-spacing:3px}
 .pin{color:var(--acc)}
+.tips{position:absolute;left:72px;right:72px;top:var(--pt,860px);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tip{padding:16px 20px;border-radius:18px;background:var(--chip);border:1.5px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.tip b{display:flex;align-items:center;gap:12px;font-weight:800;font-size:27px}
+.tip b i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--acc);font-size:20px}
+.tip span{display:block;margin-top:6px;font-weight:600;font-size:20px;line-height:1.32;opacity:.88}
+.cols.c2 div:last-child{text-align:right}
 
 /* Hyundai brand colours (user, 9 Nov 2026): Hyundai Blue #002C5F + Active Blue #00AAD2, never black and red */
 .hyundai{--acc:#00AAD2;--chip:rgba(255,255,255,.08);--bg:#001735}
@@ -62,6 +68,7 @@ const FOOT={
  MRH:`<div class="row"><div><div class="big">SHOWROOM &amp; SERVICE</div><div class="fsub">Loni Rd, opp. Shalimar Garden, Pasonda, Sahibabad</div></div><div class="loc"><b><span class="pin">&#9679;</span> GHAZIABAD</b><br>Pasonda, Shalimar Garden<br><span class="ph">93128 21182</span></div></div>`,
  DEM:`<div class="row"><div class="big">BOOK YOUR SUV WITH<br>DEE EMM MAHINDRA</div><div class="ph">95995 58379</div></div>`,
  AM:`<div class="row"><div class="big">BOOK YOUR SUV WITH<br>MAHINDRA ARAV TODAY</div><div class="loc"><b><span class="pin">&#9679;</span> GURGAON</b><br>Manesar · Sector 95 · Sector 83<br><span class="ph">88600 86639</span></div></div>`,
+ DEM_SVC:`<div class="rule">BOOK YOUR SERVICE AT DEE EMM MAHINDRA</div><div class="cols c2"><div>Sector 61 service centre<b>93193 95913</b></div><div>Sector 35 service centre, Narsinghpur<b>92890 32858</b></div></div>`,
  AM_PKP:`<div class="row"><div class="big">BOOK YOUR PIK-UP WITH<br>MAHINDRA ARAV TODAY</div><div class="loc"><b><span class="pin">&#9679;</span> GURGAON</b><br>Manesar · Sector 95 · Sector 83<br><span class="ph">88600 86639</span></div></div>`};
 function render(c){
  document.body.className=c.theme;
@@ -70,10 +77,11 @@ function render(c){
  document.getElementById('root').innerHTML=`<div class="car" style="background-image:url(${c.img})"></div><div class="shade"></div>
  <header><img src="${c.logo}" style="height:${c.logoH}px">${searchBar(c)}</header>
  <div class="head"><div class="kicker">${c.kicker}</div><h1>${c.headline}</h1><div class="sub">${c.sub}</div></div>
- <div class="price"><small>${c.priceLabel}</small><b>${c.price}</b></div>
- <div class="chips">${c.chips.map(x=>`<div class="chip">${x}</div>`).join('')}</div>
+ ${c.kind==='tips'?`<div class="tips">${c.tips.map(([t,d],i)=>`<div class="tip"><b><i>${i+1}</i>${t}</b><span>${d}</span></div>`).join('')}</div>`:
+ `<div class="price"><small>${c.priceLabel}</small><b>${c.price}</b></div>
+ <div class="chips">${c.chips.map(x=>`<div class="chip">${x}</div>`).join('')}</div>`}
  <footer>${FOOT[c.footer]}</footer><div class="fine">${c.fine}</div>`;
- const sub=document.querySelector('.head').getBoundingClientRect(), car=document.querySelector('.price').getBoundingClientRect(), ch=document.querySelector('.chips').getBoundingClientRect();
- return {headBottom:Math.round(sub.bottom), priceTop:Math.round(car.top), chipsBottom:Math.round(ch.bottom)};
+ const sub=document.querySelector('.head').getBoundingClientRect(), car=(document.querySelector('.price')||document.querySelector('.tips')).getBoundingClientRect(), ch=(document.querySelector('.chips')||document.querySelector('.tips')).getBoundingClientRect(), ft=document.querySelector('footer .rule,footer .row').getBoundingClientRect();
+ return {headBottom:Math.round(sub.bottom), priceTop:Math.round(car.top), chipsBottom:Math.round(ch.bottom), footTop:Math.round(ft.top)};
 }
 </script></body></html>
