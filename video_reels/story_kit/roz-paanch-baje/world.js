@@ -12,14 +12,14 @@ const RIM = paint(400, 400, c => { c.fillStyle = '#25272c'; c.beginPath(); c.arc
 const GRILLE = paint(1300, 440, c => { c.fillStyle = '#15171b'; c.fillRect(0, 0, 1300, 440); c.fillStyle = '#434954'; for (const y of [50, 140, 230, 320]) c.fillRect(0, y, 1300, 22); for (let i = 0; i < 7; i++) c.fillRect(100 + i * 180, 0, 18, 440); });
 
 /* ---------- people ---------- */
-export const sharma = g => { // retired: grey hair and moustache, glasses, mustard sweater over a white shirt
-  const h = '#9a979e', p = put(g, { skin: '#c08a5c', top: '#f4f1ea', legs: '#5b5f6b', hair: h, moustache: true, glasses: true, shoe: '#4a382c' }), knit = '#d39a2e';
+export const sharma = (g, young) => { // retired: grey hair and moustache, glasses, mustard sweater over a white shirt; young: forty years ago
+  const h = young ? '#2a2224' : '#9a979e', p = put(g, { skin: '#c08a5c', top: '#f4f1ea', legs: '#5b5f6b', hair: h, moustache: true, glasses: true, shoe: '#4a382c' }), knit = '#d39a2e';
   curls(p, h, [[-.11, .21, .02, .075], [.11, .21, .02, .075], [0, .24, -.06, .1]]);
   add(p.g, new THREE.CapsuleGeometry(.224, .33, 8, 24), knit, [0, .995, 0], { scale: [1, 1, .81] }); for (const s of [-1, 1]) limb(p.g, [s * .008, 1.215, .172], [s * .08, 1.345, .1], .017, '#ffffff'); return p;
 };
-export const wife = g => { // teal kurta, cream dupatta, silver-streaked bun, small earrings
-  const h = '#4b444b', shawl = toon('#f1dcae'), p = put(g, { skin: '#cf9a70', top: '#1f7f86', legs: '#efe6d4', hair: h, shoe: '#7a5a48' });
-  curls(p, h, [[-.08, .23, .02, .085], [.08, .23, .02, .085], [0, .25, -.06, .1]]); ball(p.head, .1, h, [0, .05, -.26]); ball(p.head, .06, '#b9b4bb', [.075, .2, .06], { scale: [.5, .7, 1.1], id: HAIR });
+export const wife = (g, young) => { // teal kurta, cream dupatta, silver-streaked bun, small earrings
+  const h = young ? '#231b1d' : '#4b444b', shawl = toon('#f1dcae'), p = put(g, { skin: '#cf9a70', top: '#1f7f86', legs: '#efe6d4', hair: h, shoe: '#7a5a48' });
+  curls(p, h, [[-.08, .23, .02, .085], [.08, .23, .02, .085], [0, .25, -.06, .1]]); ball(p.head, .1, h, [0, .05, -.26]); if (!young) ball(p.head, .06, '#b9b4bb', [.075, .2, .06], { scale: [.5, .7, 1.1], id: HAIR });
   ball(p.head, .014, '#b3261e', [0, .115, .172], { noInk: true }); for (const s of [-1, 1]) ball(p.head, .018, '#ffc527', [s * .185, -.07, .03]);
   p.skirt = add(p.g, new THREE.CylinderGeometry(.18, .28, .5, 24), '#1f7f86', [0, .73, 0], { scale: [1, 1, .85] }); for (const [a, b] of [[[.15, 1.35, .07], [.05, 1.14, .205]], [[.05, 1.14, .205], [-.21, .8, .235]], [[.15, 1.35, .07], [.17, .86, -.21]]]) limb(p.g, a, b, .045, shawl).userData.id = .63; return p;
 };
@@ -29,6 +29,11 @@ export const neha = g => { // the adviser: navy blazer, white shirt, ponytail, b
   for (const s of [-1, 1]) { limb(p.g, [s * .02, 1.22, .168], [s * .08, 1.335, .105], .02, '#ffffff'); limb(p.g, [s * .1, 1.36, .08], [0, 1.08, .19], .009, SKY); ball(p.head, .013, '#e8edf2', [s * .185, -.07, .03]); }
   quad(p.g, .15, .085, paint(300, 170, c => { c.fillStyle = '#fff'; c.fillRect(0, 0, 300, 170); c.fillStyle = SKY; c.fillRect(0, 0, 300, 34); say(c, 'Neha', 150, 125, jak(84), BLUE); }), [0, 1.04, .2]); return p;
 };
+
+export const staff = g => { // Neha's colleague: sky-blue shirt, navy tie
+  const p = put(g, { skin: '#b97f52', top: '#a9d3ea', legs: '#2b3040', hair: '#1d1a1c', shoe: '#1c1a1a' }); curls(p, '#1d1a1c', [[-.09, .25, 0, .09], [.05, .28, 0, .1], [.12, .23, -.03, .08]]); limb(p.g, [0, 1.3, .14], [0, .98, .165], .026, BLUE); return p;
+};
+export const buyer = g => { const p = put(g, { skin: '#cf9d74', top: '#7a8f5a', legs: '#4a4f5c', hair: '#5a3a28', shoe: '#5d4634' }); curls(p, '#5a3a28', [[-.1, .23, .03, .08], [.02, .27, .03, .09], [.12, .22, 0, .07]]); return p; };
 
 /* ---------- the Creta: right-hand drive. Facing +z; driver at x -.38, passenger at x .38. Open windows let us look in; `closed` puts dark glass in ---------- */
 const DARK = '#1d1f24', SILVER = '#c3c8cf', arch = (z, y = .38, r = .47) => [...Array(13)].map((_, i) => { const a = Math.PI * (1 - i / 12); return [z + r * Math.cos(a), y + r * Math.sin(a)]; });
@@ -72,15 +77,19 @@ export const belt = (p, s = 1) => { const b = [limb(p.g, [s * .19, 1.36, .06], [
 export const cup = g => { const c = group(g); cyl(c, .042, .032, .09, '#ffffff', [0, 0, 0]); cyl(c, .037, .037, .004, '#b5763f', [0, .046, 0], { noInk: true }); cyl(c, .0405, .0375, .025, SKY, [0, .005, 0]); return c; }; // chai in a paper cup
 export const key = g => { const k = group(g); add(k, new THREE.CapsuleGeometry(.026, .045, 8, 16), '#1f222a', [0, 0, 0], { scale: [1, 1, .55] }); for (const y of [.018, -.012]) ball(k, .008, '#8f97a3', [0, y, .014], { noInk: true, scale: [1.4, 1, .5] }); add(k, new THREE.TorusGeometry(.02, .004, 8, 24), '#c9ced6', [0, .062, 0]); box(k, [.03, .05, .006], SKY, [.012, .105, 0], { rot: [0, 0, -.3] }); return k; };
 
+export const licence = g => { const m = box(g, [.3, .19, .008], '#eaf4f8', [0, 0, 0]); quad(m, .296, .186, paint(740, 465, c => { c.fillStyle = '#eaf4f8'; c.fillRect(0, 0, 740, 465); c.fillStyle = BLUE; c.fillRect(0, 0, 740, 104); say(c, 'DRIVING LICENCE', 370, 76, jak(66), '#fff'); c.fillStyle = '#fff'; c.fillRect(40, 140, 220, 280); c.fillStyle = '#4b444b'; c.beginPath(); c.arc(150, 250, 74, 0, 7); c.fill(); c.fillStyle = '#cf9a70'; c.beginPath(); c.ellipse(150, 268, 54, 64, 0, 0, 7); c.fill(); c.fillStyle = '#1f7f86'; c.beginPath(); c.ellipse(150, 420, 92, 74, 0, Math.PI, 0); c.fill(); c.fillStyle = '#17181c'; for (const x of [130, 170]) { c.beginPath(); c.arc(x, 262, 8, 0, 7); c.fill(); } say(c, 'Mrs. Sharma', 300, 215, jak(62), '#17181c', 'left'); c.fillStyle = '#aebfca'; for (const [y, w] of [[262, 380], [312, 300], [362, 340]]) c.fillRect(300, y, w, 22); }), [0, 0, .006]); return m; };
+export const day = (g, n, w = .5) => { const m = box(g, [w, w * 1.16, .02], '#ffffff', [0, 0, 0]); quad(m, w * .98, w * 1.14, paint(500, 580, c => { c.fillStyle = '#fff'; c.fillRect(0, 0, 500, 580); c.fillStyle = BLUE; c.fillRect(0, 0, 500, 140); say(c, 'DEC', 250, 102, jak(92), '#fff'); say(c, n, 250, 440, jak(300), '#17181c'); }), [0, 0, .012]); return m; };
+
 /* ---------- the showroom: bronze board and entrance, tall glass, a white desk, plants in white pots ---------- */
 const BRONZE = '#5d4a40', lights = (g, x0, x1, y, z) => { for (let i = 0, n = Math.round((x1 - x0) / .3); i <= n; i++) ball(g, .042, flat(['#ffe9a8', SKY, '#ffffff'][i % 3]), [x0 + i * .3, y - .1 * Math.abs(Math.sin(i * .785)), z], { noInk: true }); };
 const waves = (c, w, h) => { c.fillStyle = BRONZE; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(255,240,225,.1)'; c.lineWidth = 3; for (let i = 0; i < 7; i++) { c.beginPath(); for (let x = 0; x <= w; x += 20) c.lineTo(x, h * (i + .5) / 7 + h * .13 * Math.sin(x / 150 + i * 1.7)); c.stroke(); } };
 const plant = (g, x, z, k = 1) => { const p = group(g); p.position.set(x, 0, z); p.scale.setScalar(k); cyl(p, .17, .13, .4, '#ffffff', [0, .2, 0]); for (let i = 0; i < 11; i++) { const a = i * 2.4, r = .16 + (i % 3) * .09; limb(p, [0, .4, 0], [r * Math.cos(a), .85 + (i % 4) * .12, r * Math.sin(a)], .028, ['#3f8f4f', '#2f7a42', '#57a35d'][i % 3]); } };
 const downlights = (g, y, xs, zs) => { for (const x of xs) for (const z of zs) cyl(g, .07, .07, .02, flat('#fffaf0'), [x, y, z], { noInk: true }); };
+const doors = (g, F) => { g.doors = [-1, 1].map(s => { const d = group(g); d.position.set(s * .98, 0, F); for (const y of [.06, 2.62]) box(d, [.94, .07, .05], '#a9b2b8', [-s * .47, y, 0]); box(d, [.03, 1.1, .06], '#eef1f3', [-s * .86, 1.25, .05]); add(d, new THREE.PlaneGeometry(.94, 2.56), flat('#bfe6ea', { transparent: true, opacity: .32 }), [-s * .47, 1.34, .01], { noInk: true }); return d; }); g.open = k => g.doors.forEach((d, i) => d.rotation.y = (i ? -1 : 1) * 1.4 * k); };
 export function floor() { // inside: the bronze logo wall, the desk, the clock and the Creta he likes. g.clock(hours)
   const g = set(), z = -4.2; box(g, [14, .1, 14], '#e4e2de', [0, -.05, 0]); for (let i = -6; i < 7; i++) { box(g, [.012, .006, 14], '#cfccc6', [i * 1.1, .003, 0], { noInk: true }); box(g, [14, .006, .012], '#cfccc6', [0, .003, i * 1.1], { noInk: true }); }
   box(g, [14, 5, .1], '#f1efeb', [0, 2.5, z]); box(g, [14, .1, 14], '#f7f6f3', [0, 4.8, 0]); for (const s of [-1, 1]) { box(g, [.1, 5, 14], '#f1efeb', [s * 6, 2.5, 0]); for (const u of [-2.4, 0, 2.4]) box(g, [.12, 3.2, 2.1], flat('#bfe0ee'), [s * 5.98, 1.75, u]); } downlights(g, 4.74, [-2.4, -1.2, 0, 1.2, 2.4], [-3.2, -2.2, -1.2, -.2, .8]);
-  box(g, [3.7, 3.5, .16], BRONZE, [0, 1.75, z + .12]); quad(g, 3.66, 3.46, paint(1098, 1038, waves), [0, 1.75, z + .21]); quad(g, 2.9, .42, BRAND, [0, 3.0, z + .22]); quad(g, 2.2, .3, NAME, [0, 2.52, z + .22]); lights(g, -1.8, 1.8, 3.6, z + .24);
+  box(g, [3.7, 3.5, .16], BRONZE, [0, 1.75, z + .12]); quad(g, 3.66, 3.46, paint(1098, 1038, waves), [0, 1.75, z + .21]).material.transparent = false; /* or it can be drawn after the logo and hide it */ quad(g, 2.9, .42, BRAND, [0, 3.0, z + .22]); quad(g, 2.2, .3, NAME, [0, 2.52, z + .22]); lights(g, -1.8, 1.8, 3.6, z + .24);
   box(g, [2.0, 1.0, .6], '#ffffff', [0, .5, z + 1.0]); box(g, [2.06, .06, .66], '#e9e6e0', [0, 1.02, z + 1.0]);
   const k = group(g); k.position.set(0, 4.1, z + .1); cyl(k, .33, .33, .06, BRONZE, [0, 0, 0], { rot: [P2, 0, 0] }); cyl(k, .285, .285, .07, '#ffffff', [0, 0, 0], { rot: [P2, 0, 0] }); for (let i = 0; i < 12; i++) box(k, [.018, i % 3 ? .035 : .06, .01], '#2b2523', [.235 * Math.sin(i * Math.PI / 6), .235 * Math.cos(i * Math.PI / 6), .04], { rot: [0, 0, -i * Math.PI / 6], noInk: true });
   const hand = (l, w, c) => { const h = group(k); box(h, [w, l, .01], c, [0, l / 2 - .02, .05], { noInk: true }); return h; }, hh = hand(.16, .03, '#2b2523'), mm = hand(.23, .02, SKY); g.clock = h => { hh.rotation.z = -h * Math.PI / 6; mm.rotation.z = -(h % 1) * 2 * Math.PI; }; g.clock(5);
@@ -90,11 +99,18 @@ export function front() { // the showroom from the road. g.open(0..1)
   const g = set(), F = -2.9, frame = '#dcdad6', steel = '#a9b2b8'; box(g, [40, .1, 40], '#cbbfb2', [0, -.05, 0]); for (let i = -9; i < 10; i++) { box(g, [.012, .006, 12], '#b5a899', [i * .55, .003, 1], { noInk: true }); box(g, [12, .006, .012], '#b5a899', [0, .003, i * .55], { noInk: true }); }
   add(g, new THREE.PlaneGeometry(40, 30), flat('#fff', { map: paint(16, 512, c => { const q = c.createLinearGradient(0, 0, 0, 512); q.addColorStop(0, '#4f9fe0'); q.addColorStop(.75, '#bfe2f5'); c.fillStyle = q; c.fillRect(0, 0, 16, 512); }) }), [0, 8, -16], { noInk: true });
   box(g, [6.6, .12, 4.6], '#26272b', [0, .0, F - 2]); box(g, [6.6, 3.4, .1], '#efe6d6', [0, 1.7, F - 4]); box(g, [6.6, .1, 4.4], '#f4f1ea', [0, 3.32, F - 2.1]); downlights(g, 3.26, [-2.6, -1.6, -.6, .6, 1.6, 2.6], [F - .8, F - 1.8, F - 2.8]);
-  box(g, [6.8, .34, 4.6], frame, [0, 3.5, F - 2]); box(g, [6.9, .98, .5], BRONZE, [0, 4.15, F + .15]); quad(g, 6.86, .94, paint(2058, 282, waves), [0, 4.15, F + .405]); quad(g, 2.9, .42, BRAND, [-1.12, 4.18, F + .42]); quad(g, 1.75, .24, NAME, [1.5, 4.14, F + .42]);
+  box(g, [6.8, .34, 4.6], frame, [0, 3.5, F - 2]); box(g, [6.9, .98, .5], BRONZE, [0, 4.15, F + .15]); quad(g, 6.86, .94, paint(2058, 282, waves), [0, 4.15, F + .405]).material.transparent = false; quad(g, 2.9, .42, BRAND, [-1.12, 4.18, F + .42]); quad(g, 1.75, .24, NAME, [1.5, 4.14, F + .42]);
   for (const x of [-3.2, 3.2]) box(g, [.3, 3.4, .4], frame, [x, 1.7, F]); for (const x of [-2.12, 2.12]) { add(g, new THREE.PlaneGeometry(1.9, 3.3), flat('#a9dbe2', { transparent: true, opacity: .25 }), [x, 1.66, F + .02], { noInk: true }); for (const u of [-.32, .32]) box(g, [.02, 3.3, .03], steel, [x + u, 1.66, F + .03]); box(g, [1.9, .02, .03], steel, [x, 2.35, F + .03]); }
   for (const s of [-1, 1]) box(g, [.24, 2.7, .55], BRONZE, [s * 1.12, 1.35, F + .12]); box(g, [2.48, .5, .55], BRONZE, [0, 2.95, F + .12]); quad(g, 1.9, .275, BRAND, [0, 2.95, F + .405]); // the bronze entrance
   box(g, [2.3, 2.5, .1], BRONZE, [0, 1.3, F - 3.4]); box(g, [1.5, .85, .5], '#ffffff', [0, .48, F - 2.8]);
-  g.doors = [-1, 1].map(s => { const d = group(g); d.position.set(s * .98, 0, F); for (const y of [.06, 2.62]) box(d, [.94, .07, .05], steel, [-s * .47, y, 0]); box(d, [.03, 1.1, .06], '#eef1f3', [-s * .86, 1.25, .05]); add(d, new THREE.PlaneGeometry(.94, 2.56), flat('#bfe6ea', { transparent: true, opacity: .32 }), [-s * .47, 1.34, .01], { noInk: true }); return d; }); g.open = k => g.doors.forEach((d, i) => d.rotation.y = (i ? -1 : 1) * 1.4 * k);
+  doors(g, F);
   lights(g, -3.2, 3.2, 3.6, F + .45); const l = creta(g, '#f3f5f7', true); l.position.set(-2.3, .06, F - 2.2); l.rotation.y = .55; const r = creta(g, '#6f7681', true); r.position.set(2.4, .06, F - 2.2); r.rotation.y = -.55;
   plant(g, -1.62, F + .75, 1.05); plant(g, 1.62, F + .75, 1.05); pine(g, -2.5, F + .9, 1.1, true); pine(g, 2.5, F + .9, 1.1, true); return g;
+}
+export function entry() { // the same glass door from inside, with the morning behind it. g.open(0..1)
+  const g = set(), F = -1.6; box(g, [14, .1, 9], '#e4e2de', [0, -.05, 2.8]); for (let i = -6; i < 7; i++) box(g, [.012, .006, 9], '#cfccc6', [i * 1.1, .003, 2.8], { noInk: true }); box(g, [40, .1, 14], '#cbbfb2', [0, -.08, -8.6]); box(g, [40, .1, 5], '#8f949c', [0, -.07, -9]);
+  add(g, new THREE.PlaneGeometry(40, 24), flat('#fff', { map: paint(16, 512, c => { const q = c.createLinearGradient(0, 0, 0, 512); q.addColorStop(0, '#6fb4ea'); q.addColorStop(.7, '#fff0cf'); c.fillStyle = q; c.fillRect(0, 0, 16, 512); }) }), [0, 6, -15], { noInk: true }); for (const [x, k] of [[-3.4, 1.3], [-1.5, 1], [1.2, 1.15], [3.3, 1.4]]) { cyl(g, .1, .12, 1.4, '#7a5637', [x, .7, -12]); ball(g, k, '#6fae6a', [x, 1.9, -12]); }
+  for (const x of [-4.1, 4.1]) { add(g, new THREE.PlaneGeometry(5.6, 3.3), flat('#cdeaf0', { transparent: true, opacity: .25 }), [x, 1.66, F], { noInk: true }); for (const u of [-1.4, 0, 1.4]) box(g, [.03, 3.3, .04], '#a9b2b8', [x + u, 1.66, F]); }
+  for (const s of [-1, 1]) box(g, [.24, 2.7, .5], BRONZE, [s * 1.12, 1.35, F + .1]); box(g, [2.48, .5, .5], BRONZE, [0, 2.95, F + .1]); quad(g, 1.9, .275, BRAND, [0, 2.95, F + .36]); box(g, [14, 1.6, .3], '#f1efeb', [0, 4.0, F]); lights(g, -3, 3, 3.62, F + .4); doors(g, F);
+  plant(g, -1.75, F + .75, 1.15); pine(g, 1.95, F + .9, 1.2, true); return g;
 }

@@ -11,13 +11,18 @@ its "stop scrolling" and "nobody talks about" lines.
 
 ## What the user likes and rejects
 
-These verdicts are from story reels for another brand (Dec 2026). None is from a client film yet.
+The first four verdicts are from story reels for another brand (Dec 2026); the rest are from the two Christmas films, "Ek Seat"
+(Dee Emm Mahindra) and "Roz Paanch Baje" (Dee Emm Hyundai), 24 Dec 2026.
 
 - **Rejected, "very bad scripts":** short skits that were ads with one joke. Nobody was in trouble, nothing got worse, and the end
   was easy to guess. Claude had rated them 7.5 to 8.5, so **our own rating proves nothing**.
 - **Asked for:** interesting stories that hook, human psychology, good framing.
 - **Approved:** a calm narrator telling one person's trouble step by step, one repeated excuse, one absurd line, then the lesson.
 - **Approved:** the film seen through the hero's eyes. The side-on toy look and AI-made pictures were turned down.
+- **Asked for (Mahindra, from the client):** "can we make it a bit more dealer centric". The dealer's own person does the kind thing.
+- **Asked for (both):** the dealer's real showroom look with its logo, and for Hyundai a cartoon of the real car (a Creta).
+- **Rejected (Mahindra):** subtitles that were "not centrally aligned", and cuts that felt "a bit abrupt, it feels like scenes are
+  jumping". Use pauses and soft scene changes; "we can extend the length that is not a problem".
 
 Add every new verdict here in the user's own words, with the client. It beats everything below.
 

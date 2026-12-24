@@ -1,6 +1,6 @@
 # Roz Paanch Baje (Dee Emm Hyundai, Christmas 2026)
 
-Script and voice approved by the user on 24 Dec 2026. The user then asked for the look of a real Hyundai showroom and a Creta; that look is waiting for their yes.
+Script, voice and look (a real Hyundai showroom and a cartoon Creta) approved by the user on 24 Dec 2026. The finished film (87.7 s, 16.2 s of it pauses) is waiting for their yes. Not posted.
 
 - **Stakes and question:** a retired man sits in the passenger seat of the same showroom car every day at five. Why, and why is he missing on 24 December?
 - **Twist:** he is practising to be the passenger. His wife has just got her licence.
