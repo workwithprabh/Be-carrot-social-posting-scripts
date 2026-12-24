@@ -28,9 +28,10 @@ function letter(t) { // he reads it, laughs, and looks up. Kabir isn't laughing
   lk.pose({ at: [0, 0, -.95], look: [0, .75], brow: mix(.4, .9, on(t, 5.9, 6.4)), mood: t > v(5.9) ? undefined : 'smile', shut: wink(t), head: [-.16, .04 * wave(t * .9), 0], l: [.13, .98, .27], r: [-.13, .98, .27] });
 }
 const LK = living(), ck = kabir(LK);
-function notForMe(t) { // close on Kabir
-  use({ r: [-.05, mix(-.62, -.2, on(t, 17.3, 17.7) * (1 - on(t, 19.0, 19.5))), .06], l: [.3, -.8, 0], thumb: [.02, .09, .02] }); const says = said(t, 20.8, 23.1), no = on(t, 19.6, 20.2);
+function notForMe(t) { // close on Kabir, Papa's hand on his shoulder
+  const says = said(t, 20.8, 23.1), no = on(t, 19.6, 20.2);
   ck.pose({ at: [0, 0, -.8], look: [.35 * wave(t * 2.2) * no * (1 - on(t, 21, 21.3)), mix(.6, .35, no)], brow: mix(.5, 1, no), talk: says, mood: says > .05 ? undefined : no > .5 ? 'sad' : 'smile', shut: wink(t, 1), head: [-.1, .24 * wave(t * 7) * on(t, 19.7, 20) * (1 - on(t, 20.8, 21.2)), .05 * no], l: [.13, .98, .27], r: [-.13, .98, .27] });
+  const pat = on(t, 16.9, 17.5) * (1 - on(t, 19.5, 20.1)); grab([.5, .3, -.4], mix3([-.5, .5, -.2], ck.near(-.24, 1.3 + .015 * Math.max(0, wave(t * 9)), .1), pat));
 }
 
 /* ---------- Dadi at the door: May, Diwali, now ---------- */
@@ -69,10 +70,10 @@ function call(t) {
   const says = said(t, 42.4, 44); ad.pose({ at: [1.28, 0, 1.0], yaw: -.22, look: [-.2, .05], brow: .5 + .3 * on(t, 42.4), talk: says, mood: says > .05 ? undefined : 'smile', shut: wink(t), head: [0, -.05, -.06], r: [-.25, 1.53, .1], l: [.24, 1.06 + .1 * on(t, 42.4, 42.8), .3] });
   place(ph, ad.near(-.205, 1.6, .07), [0, ad.g.rotation.y + P2, .12]);
 }
-const SPOT = [[-.1, 0], [.02, 0], [.14, .02], [-.1, -.13], [.02, -.13], [.14, -.13]].map(([x, y]) => [x + .012, y - .06, .07]); // Dadi is counted last
+const SPOT = [[-.1, 0], [.02, 0], [.14, .02], [-.1, -.13], [.02, -.13], [.14, -.13]].map(([x, y]) => [x + .05, y - .045, .07]); // Dadi is counted last
 function count(t) {
   const x = t - v(44.35), step = clamp(x / .42, 0, 4.99), n = t > v(46.4) ? 6 : t < v(44.35) ? 0 : Math.floor(step) + 1, i = Math.floor(step), last = on(t, 46.1, 46.4), a = mix3(SPOT[i], SPOT[Math.min(4, i + 1)], ramp(step % 1, .6, 1)); FAMILY.redraw(n);
-  show(t, SIX); hands({ r: [-.2, -.08, .02], l: mix3(mix3([.25, -.4, .07], a, on(t, 44.0, 44.35)), SPOT[5], last), thumb: [.012, .075, .02] });
+  show(t, SIX); hands({ r: [-.2, -.08, .02], l: mix3(mix3([.25, -.4, .07], a, on(t, 44.0, 44.35)), SPOT[5], last), thumb: [.055, .055, .03] });
 }
 
 /* ---------- 25 December ---------- */
