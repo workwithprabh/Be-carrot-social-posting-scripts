@@ -1,7 +1,6 @@
 // "Ek Seat" (Dee Emm Mahindra, Christmas 2026): people, places and cars. Both cars are made-up cartoon cars: no logo, model name or number plate.
 import { THREE, HAIR, toon, flat, add, box, ball, cyl, limb, paint } from '../kit.js';
 import { P2, R, set, group, quad, put } from '../look.js';
-import { home } from '../do-tiffin/world.js';
 const load = async (name, file) => document.fonts.add(await new FontFace(name, `url(node_modules/@fontsource/${file})`).load());
 await Promise.all([load('Anton', 'anton/files/anton-latin-400-normal.woff2'), load('Gochi', 'gochi-hand/files/gochi-hand-latin-400-normal.woff2')]);
 const picture = async f => { const i = new Image(); i.src = 'ek-seat/' + f; await i.decode(); return i; }, [MARK, WORD] = await Promise.all(['mark.png', 'word.png'].map(picture)); // cut from the dealer's own logo
@@ -33,8 +32,7 @@ export const advisor = g => {
 /* ---------- Kabir's letters and his drawing ---------- */
 const sheet = (paper, draw) => paint(800, 1000, (c, w, h, s) => { c.fillStyle = paper; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(70,120,190,.28)'; for (let y = 150; y < h; y += 100) c.fillRect(0, y, w, 4); c.fillStyle = 'rgba(227,24,55,.4)'; c.fillRect(82, 0, 4, h); draw(c, s); });
 const under = (c, x0, x1, y) => { c.strokeStyle = RED; c.lineWidth = 11; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0, y); c.quadraticCurveTo((x0 + x1) / 2, y - 16, x1, y + 5); c.stroke(); };
-const hat = (c, x, y) => { c.fillStyle = RED; c.beginPath(); c.moveTo(x - 62, y); c.quadraticCurveTo(x - 20, y - 130, x + 78, y - 70); c.quadraticCurveTo(x + 34, y - 60, x + 62, y); c.fill(); c.fillStyle = '#fff'; c.strokeStyle = INK; c.lineWidth = 5; for (const a of [[x - 78, y - 14, 156, 34, 17], [x + 62, y - 88, 36, 36, 18]]) { c.beginPath(); c.roundRect(...a); c.fill(); c.stroke(); } };
-export const LETTER = sheet('#fffdf4', c => { hat(c, 655, 170); say(c, 'Dear Santa,', 120, 235, pen(118), INK, 'left'); say(c, 'mujhe ek', 120, 420, pen(128), INK, 'left'); say(c, 'SEAT', 425, 660, pen(290), RED); under(c, 190, 660, 712); say(c, 'chahiye.', 425, 835, pen(128)); say(c, 'Kabir', 700, 950, pen(84), '#2a4fb0', 'right'); });
+export const LETTER = sheet('#fffdf4', c => { say(c, 'Dear', 120, 205, pen(112), INK, 'left'); say(c, 'Dee Emm Mahindra,', 430, 340, pen(84), '#2a4fb0'); say(c, 'mujhe ek', 120, 490, pen(118), INK, 'left'); say(c, 'SEAT', 425, 720, pen(280), RED); under(c, 190, 660, 770); say(c, 'chahiye.', 400, 880, pen(118)); say(c, 'Kabir', 740, 960, pen(84), '#2a4fb0', 'right'); });
 export const OLD = sheet('#ecd9ae', (c, s = 0) => { say(c, 'December 2025', 740, 100, pen(78), '#2a4fb0', 'right'); if (s > 0) { c.strokeStyle = RED; c.lineWidth = 9; c.beginPath(); c.ellipse(500, 76, 292, 68, -.03, -2, -2 + 6.4 * s); c.stroke(); } say(c, 'Dear Santa,', 120, 270, pen(118), INK, 'left'); say(c, 'DADI', 425, 520, pen(250), RED); under(c, 200, 650, 562); say(c, 'ke liye ek', 425, 690, pen(122)); say(c, 'SEAT', 425, 850, pen(170)); say(c, 'Kabir', 700, 955, pen(84), '#2a4fb0', 'right'); });
 export const FAMILY = sheet('#fffdf4', (c, n = 0) => { // six stick people; n of them are counted
   say(c, 'Meri family', 425, 125, pen(112), '#2a4fb0');
@@ -45,8 +43,6 @@ export const FAMILY = sheet('#fffdf4', (c, n = 0) => { // six stick people; n of
 export const paper = (p, tex, w = .37) => { const m = box(p, [w, w * 1.25, .006], '#fffdf4', [0, 0, 0]); quad(m, w * .985, w * 1.235, tex, [0, 0, .004]); return m; };
 
 /* ---------- things ---------- */
-export const phone = (g, tex) => { const m = box(g, [.16, .31, .018], '#16181f', [0, 0, 0]); if (tex) quad(m, .145, .29, tex, [0, 0, .011]); return m; };
-export const DIAL = paint(580, 1160, c => { c.fillStyle = '#17181c'; c.fillRect(0, 0, 580, 1160); c.drawImage(MARK, 165, 180, 250, 134); say(c, 'Dee Emm', 290, 430, jak(82), '#fff'); say(c, 'Mahindra', 290, 520, jak(82), '#fff'); say(c, 'Calling...', 290, 610, jak(46), '#b9bdc6'); c.fillStyle = RED; c.beginPath(); c.arc(290, 940, 92, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.roundRect(235, 926, 110, 30, 15); c.fill(); });
 export const bag = g => { // Dadi's bag. b.open(0..1)
   const b = group(g), c = '#a4577a'; box(b, [.58, .02, .34], c, [0, .02, 0]); for (const [x, z, w, d] of [[0, .17, .6, .02], [0, -.17, .6, .02], [.29, 0, .02, .34], [-.29, 0, .02, .34]]) box(b, [w, .28, d], c, [x, .15, z], { id: .44 }); for (const x of [-.2, .2]) box(b, [.05, .285, .37], '#7a3c58', [x, .157, 0]);
   const inside = group(b); box(inside, [.24, .1, .28], '#4f8f8a', [-.15, .24, 0], { rot: [0, .05, .04] }); box(inside, [.2, .1, .26], '#e8dcc4', [.08, .23, -.01]); cyl(inside, .045, .045, .26, '#c9ced6', [.23, .25, -.03], { rot: [P2 - .1, 0, 0] }); for (const s of [0, 1]) box(inside, [.07, .03, .2], '#7a5a48', [.04 + s * .09, .3, .02], { rot: [0, .12, 0] });
@@ -103,11 +99,7 @@ export function hills() {
 }
 
 /* ---------- the house ---------- */
-const PHOTO = paint(530, 410, c => { c.fillStyle = '#cfe0e6'; c.fillRect(0, 0, 530, 410); for (const [x, y, k, t, h] of [[95, 170, 1, '#4a6fa5', '#56535a'], [262, 175, .95, '#2f8a86', '#2b2022'], [60, 285, .68, '#d98032', '#1f1a1b'], [178, 280, .68, '#3a8f8a', '#1f1a1b'], [320, 285, .68, '#c0608a', '#1f1a1b'], [533, 180, .95, '#8d76b5', '#e4e2e6']]) { c.fillStyle = t; c.beginPath(); c.ellipse(x, y + 170 * k, 88 * k, 108 * k, 0, 0, 7); c.fill(); c.fillStyle = '#c98e62'; c.beginPath(); c.arc(x, y, 55 * k, 0, 7); c.fill(); c.fillStyle = h; c.beginPath(); c.arc(x, y - 10 * k, 58 * k, Math.PI, 0); c.fill(); } }); // Dadi is cut off at the edge
-export const month = (m, d, note) => paint(400, 480, c => { c.fillStyle = '#fffdf6'; c.fillRect(0, 0, 400, 480); c.fillStyle = RED; c.fillRect(0, 0, 400, 112); say(c, m, 200, 82, jak(68), '#fff'); say(c, d, 200, note ? 310 : 350, jak(note ? 210 : 230)); if (note) say(c, note, 200, 420, pen(74), '#2a4fb0'); });
-export function living() { // the kit's home with this family's photo and calendar
-  const g = home(); g.when(9, false); g.table.visible = false; quad(g, .53, .41, PHOTO, [1.25, 1.9, -1.6]); quad(g, .44, .53, month('DEC', '25', 'Family trip'), [.28, 1.85, -1.635]); pine(g, -.55, -1.25, .92, true); return g;
-}
+export const month = (m, d) => paint(400, 480, c => { c.fillStyle = '#fffdf6'; c.fillRect(0, 0, 400, 480); c.fillStyle = RED; c.fillRect(0, 0, 400, 112); say(c, m, 200, 82, jak(68), '#fff'); say(c, d, 200, 350, jak(230)); });
 export function doorway() { // the same door in May, at Diwali and now: g.season(0, 1, 2)
   const g = set(), wall = '#efd9b8'; for (const s of [-1, 1]) box(g, [1.6, 3, .12], wall, [s * 1.28, 1.5, -.9], { id: .5 }); box(g, [.96, .9, .12], wall, [0, 2.55, -.9], { id: .5 }); for (const s of [-1, 1]) box(g, [.09, 2.14, .18], '#8a5a3c', [s * .5, 1.05, -.88]); box(g, [1.12, .1, .2], '#8a5a3c', [0, 2.1, -.88]);
   box(g, [4, .1, 5], '#b5795a', [0, -.05, 0]); box(g, [4, 3, .1], '#c99f7c', [0, 1.5, -2.4]); g.day = box(g, [.5, .7, .03], flat('#cfeaf5'), [.1, 1.75, -2.33]);
@@ -150,4 +142,10 @@ export function showroom() {
   box(g, [1.5, .95, .6], '#fffdf6', [1.95, .55, F - 2.6]); box(g, [1.5, .1, .64], RED, [1.95, 1.06, F - 2.6]); const other = suv(g, '#eef0f3'); other.position.set(-1.3, .1, F - 2.3); other.rotation.y = .9; // a desk and one more car inside
   quad(g, 1.66, .3, paint(1000, 180, c => { c.lineWidth = 14; c.strokeStyle = RED; c.textAlign = 'center'; c.font = jak(112); c.strokeText('Merry Christmas', 500, 125); say(c, 'Merry Christmas', 500, 125, jak(112), '#fff'); }), [0, 2.14, F + .2]);
   pine(g, -2.1, F + .9, 1, true); pine(g, 2.2, F + .9, 1.15, true); return g;
+}
+export function floor() { // inside the showroom: the logo wall, a desk, two cars and the tree
+  const g = set(), z = -3.2; box(g, [12, .1, 9], '#dfe2e6', [0, -.05, 0]); for (let i = -4; i < 5; i++) box(g, [.012, .006, 9], '#c3c8cf', [i * 1.1, .003, 0], { noInk: true }); box(g, [12, 4.4, .1], '#eef0f2', [0, 2.2, z]); box(g, [12, .1, 9], '#fbfbf9', [0, 4.0, 0]);
+  for (const x of [-1.6, 0, 1.6]) box(g, [.9, .04, .16], flat('#fff7da'), [x, 3.94, -1.6], { noInk: true });
+  box(g, [3.3, 1.15, .1], '#26282e', [0, 2.75, z + .08]); quad(g, 3.2, 1.05, paint(1280, 420, c => { c.fillStyle = '#26282e'; c.fillRect(0, 0, 1280, 420); c.drawImage(MARK, 495, 45, 290, 156); c.drawImage(WORD, 140, 260, 1000, 54); c.fillStyle = RED; c.fillRect(140, 352, 1000, 12); }), [0, 2.75, z + .14]); bulbs(g, -1.8, 1.8, 3.48, z + .16);
+  for (const [x, col, yaw] of [[-2.75, '#eef0f3', .75], [3.0, '#3c4350', -.75]]) { const c = suv(g, col); c.position.set(x, 0, -2.0); c.rotation.y = yaw; } pine(g, 1.0, -2.6, 1.05, true); return g;
 }
