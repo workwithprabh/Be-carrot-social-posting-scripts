@@ -108,7 +108,7 @@ const sitDadi = p => { p.skirt.visible = p.hem.visible = false; };
 const M = hills(), m7 = suv(M, '#c4202f', true), mp = [papa(m7, PAPA), mummy(m7), kabir(m7), dadi(m7, { shawl: '#c2415a' }), didi(m7, 0), didi(m7, 1)]; m7.position.set(0, 0, 0); m7.rotation.y = P2; sitDadi(mp[3]);
 function drive(t) {
   M.go((t - v(52.25) + 2) * 6); m7.position.y = .012 * wave(t * 11); const side = (k, o) => ({ yaw: .75, look: [.3, .1], brow: .8, shut: wink(t, k), l: [.15, .9, .3], r: [-.15, .9, .3], ...o });
-  inside(m7, true, [[mp[0], -.36, .42, 0, { shut: wink(t, 1) }], [mp[1], .36, .42, 0, side(2)], [mp[2], .4, -.62, 1, side(0)], [mp[3], .4, -.62 - .62, 0, side(1)], [mp[4], -.4, -.62, 1, { shut: wink(t, 2) }], [mp[5], -.4, -1.3, 1, { shut: wink(t) }]]);
+  inside(m7, true, [[mp[0], -.36, .16, 0, { shut: wink(t, 1) }], [mp[1], .36, .16, 0, side(2)], [mp[2], .4, -.62, 1, side(0)], [mp[3], .4, -.62 - .62, 0, side(1)], [mp[4], -.4, -.62, 1, { shut: wink(t, 2) }], [mp[5], -.4, -1.3, 1, { shut: wink(t) }]]);
 }
 const Z = rear(), tape = paper(Z, OLD, .42); place(tape, [-.02, .93, .02], [-.03, 0, -.04]); for (const s of [-1, 1]) quad(Z, .13, .05, null, [-.02 + s * .19, 1.17, .034], { rot: [0, 0, -s * .7] }).material = flat('#f4dc8a');
 const zd = dadi(Z, { shawl: '#c2415a' }), zk = kabir(Z), zb = didi(Z, 0); sitDadi(zd);

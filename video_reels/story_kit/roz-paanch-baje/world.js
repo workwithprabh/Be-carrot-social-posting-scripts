@@ -34,6 +34,19 @@ export const staff = g => { // Neha's colleague: sky-blue shirt, navy tie
   const p = put(g, { skin: '#b97f52', top: '#a9d3ea', legs: '#2b3040', hair: '#1d1a1c', shoe: '#1c1a1a' }); curls(p, '#1d1a1c', [[-.09, .25, 0, .09], [.05, .28, 0, .1], [.12, .23, -.03, .08]]); limb(p.g, [0, 1.3, .14], [0, .98, .165], .026, BLUE); return p;
 };
 export const buyer = g => { const p = put(g, { skin: '#cf9d74', top: '#7a8f5a', legs: '#4a4f5c', hair: '#5a3a28', shoe: '#5d4634' }); curls(p, '#5a3a28', [[-.1, .23, .03, .08], [.02, .27, .03, .09], [.12, .22, 0, .07]]); return p; };
+export const santa = g => { // red suit, white beard, hat with a pompom
+  const red = '#c4202f', white = '#fdfaf4', p = put(g, { skin: '#d8a27c', top: red, legs: red, hair: white, shoe: '#1c1a1a' }), id = { id: .71 };
+  add(p.g, new THREE.CapsuleGeometry(.27, .24, 8, 28), red, [0, .97, .02], { scale: [1, 1, .9] }); cyl(p.g, .275, .275, .075, '#1c1a1a', [0, .9, .02], { scale: [1, 1, .92] }); box(p.g, [.11, .1, .03], '#ffc527', [0, .9, .27]); limb(p.g, [0, 1.3, .15], [0, .97, .27], .032, white); add(p.g, new THREE.TorusGeometry(.225, .045, 10, 32), white, [0, .74, .01], { rot: [P2, 0, 0] });
+  for (const [x, y, z, r] of [[0, -.21, .09, .105], [-.09, -.17, .075, .085], [.09, -.17, .075, .085], [-.15, -.1, .035, .06], [.15, -.1, .035, .06], [0, -.29, .085, .07]]) ball(p.head, r, white, [x, y, z], id); for (const s of [-1, 1]) ball(p.head, .04, white, [s * .042, -.062, .168], { scale: [1.35, .62, .7], id: .72, rot: [0, 0, s * -.35] });
+  const hat = group(p.head); hat.position.set(0, .15, -.03); hat.rotation.set(-.12, 0, -.1); add(hat, new THREE.TorusGeometry(.172, .042, 10, 36), white, [0, .0, 0], { rot: [P2, 0, 0] }); add(hat, new THREE.ConeGeometry(.172, .27, 28), red, [0, .13, 0]); limb(hat, [0, .24, 0], [.15, .22, .02], .042, red); ball(hat, .05, white, [.19, .18, .03]); return p;
+};
+export const gift = (g, w, h, col, tie, pos, yaw = 0) => { const b = group(g); b.position.set(...pos); b.rotation.y = yaw; box(b, [w, h, w], col, [0, h / 2, 0]); box(b, [w * .2, h + .012, w + .012], tie, [0, h / 2, 0]); box(b, [w + .012, h + .012, w * .2], tie, [0, h / 2, 0]); for (const s of [-1, 1]) add(b, new THREE.TorusGeometry(w * .16, w * .045, 8, 20), tie, [s * w * .15, h + w * .1, 0], { rot: [0, 0, s * .4], scale: [1, .75, 1] }); return b; };
+export const bigTree = (g, x, z, k) => { // four tiers, baubles, a star, and gifts under it
+  const t = group(g); t.position.set(x, 0, z); t.scale.setScalar(k); cyl(t, .07, .09, .3, '#7a5637', [0, .15, 0]); const tier = [[.62, .56, .62], [.52, .92, .6], [.4, 1.27, .56], [.27, 1.6, .5]]; tier.forEach(([r, y, h]) => add(t, new THREE.ConeGeometry(r, h, 28), '#2f7a4c', [0, y, 0]));
+  tier.forEach(([r, y, h], i) => { const n = 9 - i * 2; for (let j = 0; j < n; j++) { const a = j / n * 6.283 + i * .4; ball(t, .043, flat(['#ffc527', '#ff5a4a', '#fff8e6', SKY][(j + i) % 4]), [r * .93 * Math.cos(a), y - h * .42, r * .93 * Math.sin(a)], { noInk: true }); } });
+  const star = new THREE.Shape([...Array(10)].map((_, i) => { const a = i * Math.PI / 5, r = i % 2 ? .065 : .15; return new THREE.Vector2(r * Math.sin(a), r * Math.cos(a)); })); add(t, new THREE.ExtrudeGeometry(star, { depth: .03, bevelEnabled: false }), flat('#ffc527'), [0, 1.94, -.015]);
+  gift(t, .26, .22, '#ffffff', SKY, [.3, 0, .55], .3); gift(t, .2, .28, '#c4202f', '#ffc527', [-.12, 0, .66], -.2); gift(t, .22, .16, BLUE, '#ffffff', [-.45, 0, .5], .5); return t;
+};
 
 /* ---------- the Creta: right-hand drive. Facing +z; driver at x -.38, passenger at x .38. Open windows let us look in; `closed` puts dark glass in ---------- */
 const DARK = '#1d1f24', SILVER = '#c3c8cf', arch = (z, y = .38, r = .47) => [...Array(13)].map((_, i) => { const a = Math.PI * (1 - i / 12); return [z + r * Math.cos(a), y + r * Math.sin(a)]; });
@@ -71,6 +84,22 @@ export function creta(g, color = '#c8202c', closed) {
   box(c, [1.5, .14, .34], '#2b2e37', [0, 1.05, .74]); box(c, [.34, .1, .03], '#101216', [.03, 1.15, .66], { rot: [-.2, 0, 0] }); for (const s of [-1, 1]) limb(c, [s * .5, 1.1, 1.0], [s * .42, 1.075, 1.96], .012, body); for (const x of [-.38, .38]) seat(c, x, -.3).position.y = .16; for (const x of [-.4, .4]) seat(c, x, -1.2).position.y = .16;
   const w = group(c); w.position.set(-.38, 1.13, .46); w.rotation.x = -.42; add(w, new THREE.TorusGeometry(.17, .02, 10, 32), DARK, [0, 0, 0]); for (const a of [0, 2.1, 4.2]) limb(w, [0, 0, 0], [.16 * Math.sin(a), -.16 * Math.cos(a), 0], .014, DARK); ball(w, .045, '#33363f', [0, 0, 0], { scale: [1, 1, .6] }); c.wheel = w; return c;
 }
+export function oldie(g, color = '#efe3c8') { // the family car of forty years ago: boxy, round lamps, chrome, luggage on the roof. Nobody's real model, no badge. Same seats and wheel places as the Creta
+  const c = group(g), body = toon(color), W = .84;
+  for (const s of [-1, 1]) {
+    const d = group(c); d.position.x = s * (W - .08); slab(d, [[-1.95, .42], ...arch(-1.25, .33, .42), ...arch(1.3, .33, .42), [1.95, .42], [1.98, .92], [1.0, 1.06], [-1.9, 1.06], [-2.0, .95]], .16, body);
+    for (const z of [-1.25, 1.3]) { cyl(c, .33, .33, .2, '#17181b', [s * (W - .1), .33, z], { rot: [0, 0, P2] }); cyl(c, .2, .2, .22, SILVER, [s * (W - .1), .33, z], { rot: [0, 0, P2] }); cyl(c, .07, .07, .24, '#8d939c', [s * (W - .1), .33, z], { rot: [0, 0, P2] }); }
+    box(c, [.03, .04, 3.7], SILVER, [s * (W + .008), .86, 0]); for (const z of [-.95, -.22, .86]) box(c, [.01, .5, .012], '#8b7d5e', [s * (W + .002), .74, z], { noInk: true }); for (const z of [-.78, -.04]) box(c, [.03, .035, .17], SILVER, [s * (W + .012), .97, z]);
+    const up = group(c); up.position.set(s * (W - .1), 1.05, 0); up.rotation.z = s * .07; for (const w of [[[.86, 0], [.95, 0], [.42, .86], [.34, .86]], [[-.32, 0], [-.23, 0], [-.23, .86], [-.31, .86]], [[-1.62, 0], [-1.45, 0], [-1.22, .86], [-1.34, .86]]]) slab(up, w, .055, body);
+    ball(c, .06, SILVER, [s * (W + .1), 1.18, .72], { scale: [1.2, 1, .6] }); limb(c, [s * (W - .02), 1.08, .72], [s * (W + .08), 1.16, .72], .012, SILVER);
+  }
+  const mid = 2 * W - .3; slab(c, [[.95, .42], [.98, 1.06], [1.96, .93], [1.98, .42]], mid, body); slab(c, [[-1.95, .42], [-2.0, .95], [-1.9, 1.06], [-1.6, 1.06], [-1.6, .42]], mid, body); box(c, [mid, .12, 3.6], DARK, [0, .4, 0]); slab(c, [[-1.4, 1.89], [-1.34, 1.95], [.36, 1.96], [.44, 1.89]], 1.5, body);
+  const f = 2.0; box(c, [1.0, .2, .06], DARK, [0, .74, f]); for (const y of [.68, .74, .8]) box(c, [1.0, .018, .08], SILVER, [0, y, f]); for (const s of [-1, 1]) { cyl(c, .125, .125, .07, SILVER, [s * .64, .74, f], { rot: [P2, 0, 0] }); cyl(c, .1, .1, .09, flat('#fff6da'), [s * .64, .74, f], { rot: [P2, 0, 0] }); box(c, [.05, .16, .12], SILVER, [s * .42, .46, f + .06]); } box(c, [1.72, .1, .1], SILVER, [0, .46, f + .02]);
+  box(c, [1.4, .14, .34], '#5b4636', [0, 1.02, .74]); for (const s of [-1, 1]) limb(c, [s * .45, 1.08, 1.0], [s * .38, 1.06, 1.1], .01, DARK); for (const x of [-.38, .38]) seat(c, x, -.3).position.y = .12;
+  const w = group(c); w.position.set(-.38, 1.13, .46); w.rotation.x = -.42; add(w, new THREE.TorusGeometry(.18, .015, 10, 32), DARK, [0, 0, 0]); limb(w, [-.17, 0, 0], [.17, 0, 0], .012, SILVER); ball(w, .04, SILVER, [0, 0, 0], { scale: [1, 1, .6] });
+  for (const x of [-.6, .6]) limb(c, [x, 2.04, -1.15], [x, 2.04, .15], .018, SILVER); for (const z of [-1.1, -.5, .1]) { limb(c, [-.6, 2.04, z], [.6, 2.04, z], .014, SILVER); for (const s of [-1, 1]) limb(c, [s * .6, 1.95, z], [s * .6, 2.04, z], .014, SILVER); }
+  box(c, [.72, .24, .5], '#8a4b2f', [-.14, 2.18, -.3]); for (const x of [-.36, .08]) box(c, [.05, .25, .52], '#5e301c', [x, 2.18, -.3]); limb(c, [.42, 2.15, -.55], [.42, 2.15, -.05], .1, '#3f7f86'); return c;
+}
 export const belt = (p, s = 1) => { const b = [limb(p.g, [s * .19, 1.36, .06], [s * .07, 1.17, .2], .022, '#2b2e37'), limb(p.g, [s * .07, 1.17, .2], [-s * .17, .82, .225], .022, '#2b2e37'), limb(p.g, [-s * .22, .84, .16], [s * .22, .84, .16], .022, '#2b2e37')]; b.forEach(m => m.userData.id = .66); return on => b.forEach(m => m.visible = on); }; // over the shoulder next to the window
 
 /* ---------- things ---------- */
@@ -105,7 +134,7 @@ export function front() { // the showroom from the road. g.open(0..1)
   box(g, [2.3, 2.5, .1], BRONZE, [0, 1.3, F - 3.4]); box(g, [1.5, .85, .5], '#ffffff', [0, .48, F - 2.8]);
   doors(g, F);
   lights(g, -3.2, 3.2, 3.6, F + .45); const l = creta(g, '#f3f5f7', true); l.position.set(-2.3, .06, F - 2.2); l.rotation.y = .55; const r = creta(g, '#6f7681', true); r.position.set(2.4, .06, F - 2.2); r.rotation.y = -.55;
-  plant(g, -1.62, F + .75, 1.05); plant(g, 1.62, F + .75, 1.05); pine(g, -2.5, F + .9, 1.1, true); pine(g, 2.5, F + .9, 1.1, true); return g;
+  plant(g, -1.62, F + .75, 1.05); plant(g, 1.62, F + .75, 1.05); bigTree(g, -2.3, F + 1.05, 1.25); pine(g, 2.5, F + .9, 1.1, true); return g;
 }
 export function entry() { // the same glass door from inside, with the morning behind it. g.open(0..1)
   const g = set(), F = -1.6; box(g, [14, .1, 9], '#e4e2de', [0, -.05, 2.8]); for (let i = -6; i < 7; i++) box(g, [.012, .006, 9], '#cfccc6', [i * 1.1, .003, 2.8], { noInk: true }); box(g, [40, .1, 14], '#cbbfb2', [0, -.08, -8.6]); box(g, [40, .1, 5], '#8f949c', [0, -.07, -9]);

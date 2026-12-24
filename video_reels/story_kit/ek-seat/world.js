@@ -79,8 +79,8 @@ export function suv(g, color = '#c4202f', clear) { // 4.3 m, three rows
   trim(c, { w: 1.76, wheels: [-1.36, 1.32], r: .37, doors: [-.37, .72], belt: 1.12, front: 2.09, back: -2.11, lamp: .9 }); box(c, [1.1, .09, .05], '#c9ced6', [0, .46, 2.15]); return c;
 }
 export function hatch(g, color = '#8fa7b8') { // the old family car: 3.4 m, five seats
-  const c = group(g), body = toon(color); slab(c, [[-1.62, .42], [-1.68, .95], [.75, 1.0], [1.58, .88], [1.68, .72], [1.68, .42]], 1.5, body); slab(c, [[-1.7, .3], [-1.7, .44], [1.7, .44], [1.7, .3]], 1.52, DARK); slab(c, [[-1.42, 1.52], [-1.38, 1.56], [.0, 1.58], [.06, 1.54]], 1.3, body);
-  for (const s of [-1, 1]) for (const [a, b] of [[-1.58, -1.4], [-.5, -.48], [.72, .04]]) limb(c, [s * .62, .98, a], [s * .62, 1.54, b], .035, body);
+  const c = group(g), body = toon(color); slab(c, [[-1.62, .42], [-1.68, .95], [.75, 1.0], [1.58, .88], [1.68, .72], [1.68, .42]], 1.5, body); slab(c, [[-1.7, .3], [-1.7, .44], [1.7, .44], [1.7, .3]], 1.52, DARK); slab(c, [[-1.42, 1.7], [-1.38, 1.74], [.0, 1.76], [.06, 1.72]], 1.3, body); // high enough for Papa's hair
+  for (const s of [-1, 1]) for (const [a, b] of [[-1.58, -1.4], [-.5, -.48], [.72, .04]]) limb(c, [s * .62, .98, a], [s * .62, 1.72, b], .035, body);
   trim(c, { w: 1.5, wheels: [-1.05, 1.02], r: .3, doors: [-.5, .5], belt: .98, front: 1.7, back: -1.7, lamp: .74 }); return c;
 }
 export const inside = (c, big, people) => people.forEach(([p, x, z, small, o = {}]) => p.pose({ sit: 1, at: [x, (big ? .16 : -.02) + (small ? .4 : 0), z], mood: 'smile', look: [0, .1], brow: .5, l: [.15, .9, .45], r: [-.15, .9, .45], ...o }).shoes.forEach(s => s.parent.parent.visible = false)); // legs would show under the car

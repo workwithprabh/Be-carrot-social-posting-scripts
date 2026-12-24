@@ -2,11 +2,11 @@
 // t = seconds in the film. v(x) turns seconds in the recorded take into film seconds: the voice starts at .3 s, and gaps.js lists the pauses [second in the take, seconds]. sound.py reads the same list.
 import LIPS from './lips.js';
 import GAPS from './gaps.js';
-import { clamp, ramp, flat } from '../kit.js';
+import { THREE, add, clamp, ramp, flat } from '../kit.js';
 import { film, cam, me, mine, gaze, mix, mix3, wave, V, P2, group } from '../look.js';
-import { hatch, hills } from '../ek-seat/world.js';
+import { hills } from '../ek-seat/world.js';
 import { phone } from '../do-tiffin/world.js';
-import { BLUE, SKY, sharma, wife, neha, staff, buyer, creta, belt, cup, key, licence, day, floor, front, entry } from './world.js';
+import { BLUE, SKY, sharma, wife, neha, staff, buyer, creta, belt, cup, key, licence, day, floor, front, entry, oldie, santa, gift } from './world.js';
 const v = x => GAPS.reduce((s, [at, d]) => s + (x > at ? d : 0), x + .3), take = t => GAPS.reduce((x, [at, d]) => x > at ? Math.max(at, x - d) : x, t - .3), END = v(69.2) + 2;
 const lips = t => { const i = Math.max(0, take(t) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
 const said = (t, a, b) => t > v(a) && t < v(b) ? lips(t) : 0, on = (t, a, b = a + .5) => ramp(t, v(a), v(b)), wink = (t, k = 0) => t > 1 && (t + k * 1.3) % 3.1 < .13; // nobody blinks on the first picture
@@ -17,7 +17,8 @@ const hand = mine({ sleeve: BLUE, cuff: '#ffffff', skin: '#c98f63' }), myCup = c
 const hold = (m, x, y, up = 0) => { me.visible = true; myCup.visible = m === myCup; myKey.visible = m === myKey; hand({ l: [x + .02, y - .06, .03], r: [-.2, -.9, 0], thumb: [.05, .05, .05] }); if (m) m.position.set(x - .02, y + (m === myKey ? .05 : .02) + up, .06); };
 
 /* ---------- people in a car: legs would show under it ---------- */
-const ride = (p, side, o = {}) => { if (p.skirt) p.skirt.visible = false; p.pose({ sit: 1, at: [side * .38, .28, -.02], mood: 'smile', brow: .5, look: [0, .05], ...(side < 0 ? { l: [.15, 1.17, .44], r: [-.15, 1.17, .44] } : { l: [.13, .88, .4], r: [-.13, .88, .4] }), ...o }).shoes.forEach(s => s.parent.parent.visible = false); };
+const LOW = .12, up = h => [h[0], h[1] + LOW, h[2]]; // seated low enough for the hair to stay under the roof; the hands keep their height
+const ride = (p, side, o = {}) => { if (p.skirt) p.skirt.visible = false; const q = { ...(side < 0 ? { l: [.15, 1.17, .44], r: [-.15, 1.17, .44] } : { l: [.13, .88, .4], r: [-.13, .88, .4] }), ...o }; p.pose({ sit: 1, at: [side * .38, .28 - LOW, -.02], mood: 'smile', brow: .5, look: [0, .05], ...q, l: up(q.l), r: up(q.r) }).shoes.forEach(s => s.parent.parent.visible = false); };
 const stand = (p, x, z, yaw, o = {}) => p.pose({ at: [x, 0, z], yaw, mood: 'smile', brow: .5, ...o });
 
 /* ---------- the showroom floor ---------- */
@@ -37,7 +38,7 @@ function gossip(t) { // "Timepass hai." Neha doesn't laugh
 }
 function chai(t) { // she brings him chai, and he takes it
   const T = v(18.35), k = ramp(t, T - .75, T); clear(); const see = on(t, 16.15, 16.7), his = [.22, 1.24, .15]; alone(t, { look: [mix(-.7, .2, see), .05], head: [0, mix(-.38, 1.05, see), .04 * wave(t * 2.2)], brow: mix(.4, .9, see), r: mix3([-.13, .88, .4], his, k) });
-  if (t < T) hold(myCup, mix(.12, -.02, k), mix(-.2, -.12, k) + .008 * wave(t * 5)); else { const out = ramp(t, T, T + .5); if (out < 1) hold(null, mix(-.02, .2, out), mix(-.12, -.5, out)); else me.visible = false; place(c1, s.near(his[0], his[1] + .08, his[2] + .05)); }
+  if (t < T) hold(myCup, mix(.12, -.04, k), mix(-.24, -.2, k) + .008 * wave(t * 5)); else { const out = ramp(t, T, T + .5); if (out < 1) hold(null, mix(-.04, .2, out), mix(-.2, -.5, out)); else me.visible = false; place(c1, s.near(his[0], his[1] + LOW + .08, his[2] + .05)); }
 }
 function slowly(t) { // he speaks to the empty seat
   clear(); const say = said(t, 21.68, 23.45), low = on(t, 22.9, 23.8); alone(t, { mood: say ? 0 : low > .5 ? 'sad' : 'smile', talk: say, brow: 1, look: [-.8, -.05], head: [.05 * low, -.55, .02 * wave(t * 1.6)], r: mix3([-.13, .88, .4], [-.28, 1.02, .4], on(t, 21.2, 21.8)) });
@@ -82,8 +83,8 @@ function proud(t) { // "Kal inka licence aaya hai."
 }
 
 /* ---------- forty years at the wheel ---------- */
-const H = hills(), old = hatch(H, '#e6d7b4'), os1 = sharma(old, true), ow1 = wife(old, true); old.rotation.y = P2;
-function past(t) { H.go((t - v(50.5)) * 7); old.position.y = .014 * wave(t * 12); const q = p => { if (p.skirt) p.skirt.visible = false; p.shoes.forEach(x => x.parent.parent.visible = false); }; q(os1.pose({ sit: 1, at: [-.34, -.02, .12], yaw: .1, head: [0, -.35, 0], look: [-.2, 0], mood: 'smile', brow: .7, l: [.14, 1.05, .43], r: [-.14, 1.05, .43], shut: wink(t) })); q(ow1.pose({ sit: 1, at: [.34, -.02, .12], yaw: -.2, head: [0, -.5, 0], look: [-.3, 0], mood: 'smile', brow: .8, l: [.15, .9, .4], r: [-.15, .9, .4], shut: wink(t, 1) })); }
+const H = hills(), sky2 = add(H, new THREE.PlaneGeometry(60, 30), flat('#a9d8f0'), [-20, 9, 0], { rot: [0, P2, 0], noInk: true }), old = oldie(H), os1 = sharma(old, true), ow1 = wife(old, true); belt(os1, -1); belt(ow1, 1); old.rotation.y = P2;
+function past(t) { H.go((t - v(50.5)) * 7); old.position.y = .014 * wave(t * 12); ride(os1, -1, { look: [-.2, .05], head: [0, -.15, 0], brow: .7, shut: wink(t) }); ride(ow1, 1, { look: [-.4, .05], head: [0, -.35, .04 * wave(t * 1.6)], brow: .8, shut: wink(t, 1) }); }
 const grip = { l: [.17, 1.12, .47], r: [-.17, 1.12, .47] };
 function practice(t) { clear(); alone(t, { ...grip, brow: .9, look: [-.6, .05] }); }
 function both(t) { practice(t); ride(w, -1, { look: [.1, .05], head: [0, .1 * wave(t * .9), 0], brow: .6, shut: wink(t, 1) }); }
@@ -95,11 +96,12 @@ function look2(t) { // the same words, and her look
 }
 
 /* ---------- the drive and the wish ---------- */
-const O = front(), oc = creta(O), os = sharma(oc), osb = belt(os, 1), ow = wife(oc), owb = belt(ow, -1), on2 = neha(O);
-const wavebye = (t, x, z) => stand(on2, x, z, .05, { brow: .8, look: [-.2, 0], shut: wink(t, 2), r: [-.12, .96, .27], l: [.44 + .05 * wave(t * 7), 1.5, .12] });
-function morning() { oc.visible = on2.g.visible = false; O.open(0); }
-function leave(t) { oc.visible = true; const k = clamp((t - v(61.9)) / (v(66.4) - v(61.9))); O.open(1); oc.position.set(.0, .008 * wave(t * 14), mix(-.7, 2.3, k * k * (1.6 - .6 * k))); oc.rotation.y = 0; ride(ow, -1, { look: [0, .05], brow: .7, shut: wink(t, 1) }); ride(os, 1, { look: [-.6, .05], head: [0, -.3, 0], brow: .7, shut: wink(t) }); wavebye(t, 1.75, -.8); }
-function wish(t) { oc.visible = true; O.open(1); oc.position.set(0, .006 * wave(t * 12), 2.3); const a = on(t, 66.9, 67.5); ride(ow, -1, { look: [.5 * (1 - a), .05], head: [0, .3 * (1 - a), .03 * wave(t * 2)], brow: .8, shut: wink(t, 1) }); ride(os, 1, { look: [-.5 * (1 - a), .05], head: [0, -.3 * (1 - a), .03 * wave(t * 2 + 1)], brow: .8, shut: wink(t) }); on2.g.visible = false; }
+const O = front(), sc = santa(O), sack = [gift(O, .3, .26, '#1f7f86', '#ffc527', [0, 0, 0], .3), gift(O, .22, .3, '#ffffff', '#c4202f', [0, 0, 0], -.3)], oc = creta(O), os = sharma(oc), osb = belt(os, 1), ow = wife(oc), owb = belt(ow, -1), on2 = neha(O);
+const wavebye = (t, x, z) => stand(on2, x, z, .05, { brow: .8, look: [-.2, 0], shut: wink(t, 2), r: [-.12, .96, .27], l: [.34 + .05 * wave(t * 7), 1.56, .16] });
+const xmas = (t, x, z, yaw = .3) => { const h = wave(t * 7); stand(sc, x, z, yaw, { brow: .9, look: [.4, 0], head: [0, 0, .06 * wave(t * 2)], shut: wink(t, 4), r: [-.36 - .05 * h, 1.56, .2], l: [.2, 1.0, .3] }); sack.forEach((b, i) => { b.visible = true; b.position.set(x + (i ? .12 : -.3), 0, z + (i ? .42 : .3)); }); };
+function morning() { sc.g.visible = false; sack.forEach(b => b.visible = false); oc.visible = on2.g.visible = false; O.open(0); }
+function leave(t) { oc.visible = true; const k = clamp((t - v(61.9)) / (v(66.4) - v(61.9))); O.open(1); oc.position.set(.0, .008 * wave(t * 14), mix(-.7, 2.3, k * k * (1.6 - .6 * k))); oc.rotation.y = 0; ride(ow, -1, { look: [0, .05], brow: .7, shut: wink(t, 1) }); ride(os, 1, { look: [-.6, .05], head: [0, -.3, 0], brow: .7, shut: wink(t) }); wavebye(t, 1.75, -.8); xmas(t, -1.55, -.7); }
+function wish(t) { oc.visible = true; O.open(1); oc.position.set(0, .006 * wave(t * 12), 1.9); const a = on(t, 66.9, 67.5); ride(ow, -1, { look: [.5 * (1 - a), .05], head: [0, .3 * (1 - a), .03 * wave(t * 2)], brow: .8, shut: wink(t, 1) }); ride(os, 1, { look: [-.5 * (1 - a), .05], head: [0, -.3 * (1 - a), .03 * wave(t * 2 + 1)], brow: .8, shut: wink(t) }); wavebye(t, 1.46, 1.5); xmas(t, -1.46, 1.5, .25); }
 
 /* ---------- shots, words, cards ---------- */
 const DAY = [1.06, 1.04, 1.03, '#fdfcff', 1.75, 1.85], EVE = [1.02, 1.04, 1.01, '#ffe6c4', 1.8, 1.7], SAD = [.8, 1.05, .96, '#e6ecff', 1.5, 1.6], DARK = [.7, 1.08, .62, '#b9c8ff', .9, 1.0], SUNNY = [1.1, 1.03, 1.03, '#fff4dc', 1.9, 1.8], SEPIA = [.5, 1.02, 1.03, '#ffcf8c', 2.1, 1.7], c = (...a) => a;
@@ -124,13 +126,13 @@ const SHOTS = [ // a shot starts a little before its first word, so that the pic
   [v(43.5) + .25, E, relief, c(.08, 1.6, 2.5, .1, 1.36, 0, 41), c(.08, 1.6, 2.3, .1, 1.38, 0, 41), SUNNY, , .35],
   [v(44.0) - .3, F, keys, c(0, 1.6, 5.75, 0, 1.27, 2.2, 46), c(.02, 1.6, 5.45, .02, 1.28, 2.2, 46), DAY, , .4],
   [v(48.85) - .4, F, proud, c(.02, 1.62, 5.5, .02, 1.3, 2.2, 45), c(.06, 1.62, 5.0, .06, 1.34, 2.2, 45), DAY, , .35],
-  [v(51.0) - .6, H, past, c(4.0, 1.75, 4.0, .35, 1.12, .05, 40), c(3.7, 1.75, 3.9, .35, 1.12, .05, 39), SEPIA, , .6],
+  [v(51.0) - .6, H, past, c(6.7, 1.9, 1.75, .5, 1.42, 0, 41), c(6.3, 1.9, 1.65, .5, 1.42, 0, 41), SEPIA, , .6],
   [v(53.8) - .4, F, practice, c(0, 1.98, 3.75, 0, 1.52, -.4, 47), FACE, EVE, , .6],
   [v(55.1), F, both, FACE, c(0, 1.98, 3.4, 0, 1.52, -.4, 47), EVE, DAY, .7],
   [v(56.5) - .45, F, still, c(.4, 1.8, 7.1, .4, 1.5, -.6, 47), c(.4, 1.8, 6.6, .4, 1.5, -.6, 47), DAY, , .45],
   [v(59.0) - .3, F, look2, c(0, 1.98, 3.6, 0, 1.52, -.4, 47), c(0, 1.95, 3.1, 0, 1.55, -.4, 47), DAY, , .4],
   [v(62.05) - .5, O, leave, c(0, 1.9, 9.0, 0, 2.2, -2, 50), c(0, 1.9, 8.9, 0, 2.9, -2, 50), SUNNY, , .5],
-  [v(66.75) - .5, O, wish, c(0, 1.98, 6.4, 0, 1.45, 2, 48), c(0, 1.98, 6.1, 0, 1.4, 2, 48), SUNNY, , .5],
+  [v(66.75) - .5, O, wish, c(0, 2.0, 10.7, 0, .85, 1.5, 47), c(0, 2.0, 10.1, 0, .7, 1.5, 47), SUNNY, , .5],
 ];
 const SUBS = [
   [0, 1.55, 'Roz shaam <b>paanch baje</b>'], [1.62, 3.6, 'Sharma ji<br><b>Dee Emm Hyundai</b><br>aate the.'], [3.72, 4.95, '<b>Gaadi lene</b> nahi.'], [5.2, 6.7, 'Bas... <b>baithne.</b>'], [6.8, 8.4, 'Hamesha <b>wahi gaadi.</b>'], [8.55, 10.35, 'Hamesha<br><b>bagal wali seat.</b>'], [10.55, 12.0, '<b>Seat belt</b> laga ke.'],
@@ -147,7 +149,7 @@ const SUBS = [
 const $ = q => document.querySelector(q);
 document.head.insertAdjacentHTML('beforeend', `<style>#sub{color:#fff;top:1285px;-webkit-text-stroke-width:15px}#sub b{color:#fff;background:${BLUE};box-shadow:0 0 0 4px ${SKY};-webkit-text-stroke:0;padding:0 .2em .05em;border-radius:.2em;white-space:nowrap;margin:0 4px;line-height:1.36}
 #card{background:#fff;color:${BLUE};top:250px;left:40px;width:1000px;padding:44px 40px 36px;border-radius:44px}#card img{width:520px;display:block;margin:0 auto 26px}#card h1{font:800 80px/1.15 Jakarta;margin:0 0 20px;white-space:nowrap;letter-spacing:-.02em}#card h2{background:none;color:${BLUE};border:5px solid ${SKY};border-radius:60px;font:800 84px/1.1 Jakarta;padding:12px 54px 20px}#card p{margin-top:24px;font:700 42px/1.4 Jakarta}#card small{display:block;margin-top:16px;font:700 31px Jakarta;color:#6b7683}
-#wish{position:absolute;inset:0;text-align:center;opacity:0}#wish h1{position:absolute;top:1330px;width:1080px;white-space:nowrap;font:800 116px/1.2 Jakarta;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:22px ${BLUE};paint-order:stroke fill}#wish div{position:absolute;top:1500px;left:260px;width:560px;background:#fff;border-radius:36px;padding:34px 0 28px}#wish img{width:440px}</style>`);
+#wish{position:absolute;inset:0;text-align:center;opacity:0}#wish h1{position:absolute;top:1360px;width:1080px;white-space:nowrap;font:800 116px/1.2 Jakarta;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:22px ${BLUE};paint-order:stroke fill}#wish div{position:absolute;top:1515px;left:260px;width:560px;background:#fff;border-radius:36px;padding:34px 0 28px}#wish img{width:440px}</style>`);
 $('#card').innerHTML = '<img src="roz-paanch-baje/logo.png"><h1>Test drive book kijiye</h1><h2>97736 47900</h2><p>Sector 14 &nbsp;|&nbsp; Sector 18<br>Sector 49 &nbsp;|&nbsp; Daulatabad</p><small>Cartoon drawing. Asli Creta alag dikhti hai.</small>'; document.body.insertAdjacentHTML('beforeend', '<div id="wish"><h1>Merry Christmas!</h1><div><img src="roz-paanch-baje/logo.png"></div></div>'); await Promise.all([...document.images].map(i => i.decode()));
 film({ shots: SHOTS, subs: SUBS, rooms: [F, E, H, O], end: END, card: [v(64.35), v(66.75)], lens: .2 });
 const draw = window.render; window.render = t => { draw(t); $('#card').style.opacity *= 1 - ramp(t, v(66.75) - .5, v(66.75)); const k = ramp(t, v(68.2), v(68.55)); $('#wish').style.opacity = k; $('#wish').style.transform = `translateY(${60 * (1 - k)}px)`; }; // the wish, while the voice says it

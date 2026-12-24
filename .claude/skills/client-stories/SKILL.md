@@ -23,6 +23,8 @@ The first four verdicts are from story reels for another brand (Dec 2026); the r
 - **Asked for (both):** the dealer's real showroom look with its logo, and for Hyundai a cartoon of the real car (a Creta).
 - **Rejected (Mahindra):** subtitles that were "not centrally aligned", and cuts that felt "a bit abrupt, it feels like scenes are
   jumping". Use pauses and soft scene changes; "we can extend the length that is not a problem".
+- **Rejected (Hyundai):** heads or hair coming out of a car's roof. Look at every in-car scene close up, from the front and the side.
+- **Asked for (Hyundai):** Santa and a Christmas tree outside the showroom in the closing wish.
 
 Add every new verdict here in the user's own words, with the client. It beats everything below.
 
