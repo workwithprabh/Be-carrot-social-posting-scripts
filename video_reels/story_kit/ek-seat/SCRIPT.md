@@ -1,7 +1,7 @@
 # Ek Seat (Dee Emm Mahindra, Christmas 2026), dealer version
 
 - **Why:** the client asked for a more dealer-centric film (24 Dec 2026). The first version (Kabir writes to Santa) is in git at the commit "Ek Seat: hand on Kabir's shoulder instead of a raised thumb".
-- **Script:** approved by the user, 24 Dec 2026. **Voice:** approved, 24 Dec 2026. **Film:** fourth cut, approved and posted 24 Dec 2026: https://www.instagram.com/reel/DhVoevHJRyL/ and https://www.facebook.com/reel/2073372686671862/
+- **Script:** approved by the user, 24 Dec 2026. **Voice:** approved, 24 Dec 2026. **Film:** fourth cut, approved and posted 24 Dec 2026: https://www.instagram.com/reel/DhVoevHJRyL/ and https://www.facebook.com/reel/1538806428142455/
 - **New part (user, 24 Dec 2026):** nothing showed Papa understanding before he went for the car. Now he does: three lines (`voice-papa.mp3`, 77 credits, same voice; the user's own idea, "the father understands why he's asking") and three pictures. The user said to go ahead after a rating and a quality check.
 - **Story:** made up, not a real customer. Last year Kabir asked Santa for a seat for Dadi; this year he asks Dee Emm Mahindra.
 - **Voice take:** ElevenLabs "Viraj - Rich, Confident and Expressive" `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`, 410 credits, 57.7 s (`voice.mp3`; `voice-listen.mp3` is the same take, louder).
