@@ -1,6 +1,6 @@
 # Ek Dabba Extra (Mahindra Arav, Christmas 2026)
 
-**Status, 24 Dec 2026:** film v1 approved by the user and posted on Facebook only (https://www.facebook.com/reel/1493406129613833/); Instagram refused the upload. v1 shows Sector 95's old number 88601 03798. v2 has the right one, 98734 35712 (user, 11 Dec 2026), and waits for the user's yes before it goes on Instagram and replaces the Facebook post.
+**Status, 24 Dec 2026:** approved and posted (v2, with Sector 95's right number 98734 35712): https://www.instagram.com/reel/DhVrFEQBj9g/ and https://www.facebook.com/reel/1731885438454084/. v1 had the old number 88601 03798; its Facebook post was deleted the same evening. Instagram refused four uploads and one by link, then took a 720p H.264 baseline file (`-profile:v baseline -level 3.1 -crf 30 -maxrate 600k -bufsize 1200k -g 30 -map_metadata -1 -b:a 96k -ar 48000`, 8 MB).
 
 ## Script
 
