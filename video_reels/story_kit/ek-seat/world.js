@@ -100,11 +100,11 @@ export function hills() {
 
 /* ---------- the house ---------- */
 export const month = (m, d) => paint(400, 480, c => { c.fillStyle = '#fffdf6'; c.fillRect(0, 0, 400, 480); c.fillStyle = RED; c.fillRect(0, 0, 400, 112); say(c, m, 200, 82, jak(68), '#fff'); say(c, d, 200, 350, jak(230)); });
-export function doorway() { // the same door in May, at Diwali and now: g.season(0, 1, 2)
+export function doorway() { // the same door in May, at Diwali, now and the next morning: g.season(0, 1, 2, 3)
   const g = set(), wall = '#efd9b8'; for (const s of [-1, 1]) box(g, [1.6, 3, .12], wall, [s * 1.28, 1.5, -.9], { id: .5 }); box(g, [.96, .9, .12], wall, [0, 2.55, -.9], { id: .5 }); for (const s of [-1, 1]) box(g, [.09, 2.14, .18], '#8a5a3c', [s * .5, 1.05, -.88]); box(g, [1.12, .1, .2], '#8a5a3c', [0, 2.1, -.88]);
   box(g, [4, .1, 5], '#b5795a', [0, -.05, 0]); box(g, [4, 3, .1], '#c99f7c', [0, 1.5, -2.4]); g.day = box(g, [.5, .7, .03], flat('#cfeaf5'), [.1, 1.75, -2.33]);
-  const cal = [['MAY', '20'], ['NOV', '8'], ['DEC', '24']].map(a => quad(g, .3, .36, month(...a), [.74, 1.62, -.83])), lights = group(g), cases = group(g); bulbs(lights, -.6, .6, 2.25, -.76); suitcase(cases, -.62, -.42, '#4a6fa5', .62); suitcase(cases, .66, -.45, '#d98032', .48);
-  g.season = n => { cal.forEach((q, i) => q.visible = i === n); lights.visible = n === 1; cases.visible = true; g.day.material.color.set(['#dff4ff', '#1d2a4a', '#c5d6e4'][n]); }; return g;
+  const cal = [['MAY', '20'], ['NOV', '8'], ['DEC', '20']].map(a => quad(g, .3, .36, month(...a), [.74, 1.62, -.83])), lights = group(g), cases = group(g); bulbs(lights, -.6, .6, 2.25, -.76); suitcase(cases, -.62, -.42, '#4a6fa5', .62); suitcase(cases, .66, -.45, '#d98032', .48);
+  g.season = n => { cal.forEach((q, i) => q.visible = i === n); lights.visible = n === 1; cases.visible = true; g.day.material.color.set(['#dff4ff', '#1d2a4a', '#c5d6e4', '#dff4ff'][n]); }; return g;
 }
 export function bedroom() {
   const g = set(); box(g, [5, 3, .1], '#8fa3bf', [0, 1.5, -1.6]); for (const s of [-1, 1]) box(g, [.1, 3, 5], '#8296b4', [s * 1.9, 1.5, 0]); box(g, [5, .1, 6], '#8a6450', [0, -.05, 0]);
