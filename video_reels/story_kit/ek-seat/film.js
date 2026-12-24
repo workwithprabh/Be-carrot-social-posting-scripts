@@ -24,17 +24,17 @@ const PAPA = { top: '#4a6fa5' };
 
 /* ---------- the showroom: a letter for Dee Emm Mahindra ---------- */
 const S = showroom(), car = suv(S); car.position.set(-.5, 0, -.75); car.rotation.y = .62;
-function letter(t) { car.visible = true; photoCar.visible = false; crowd.forEach(p => p.g.visible = false); show(t, NEW, { down: on(t, 2.55, 3.15), who: boyHands }); } // Kabir's own hands; behind the letter, the showroom
+function letter(t) { car.visible = true; photoCar.visible = false; crowd.forEach(p => p.g.visible = false); show(t, NEW, { down: on(t, 2.05, 2.5), who: boyHands }); } // Kabir's own hands; behind the letter, the showroom
 const F = floor(), fa = advisor(F), fk = kabir(F), fn = paper(F, LETTER, .3);
 function ask(t) { // Papa says five. Kabir looks up at him
   const says = said(t, 8.6, 10.5), five = on(t, 11.3, 11.7); fn.visible = false; use({ l: [.24, -.8, 0], r: [-.24, -.8, 0] });
   fa.pose({ at: [-.18, 0, -1.0], yaw: .08, look: [mix(0, .1, five), mix(.05, 0, five)], brow: .5 + .3 * on(t, 8.6), talk: says, mood: says > .05 ? undefined : 'smile', shut: wink(t), head: [.02, 0, .05 * wave(t * 1.4)], l: [mix(.27, .2, on(t, 8.5, 8.9)), mix(.8, 1.12, on(t, 8.5, 8.9)), .3], r: [-.2, 1.0, .28] });
-  fk.pose({ at: [.42, 0, -.62], yaw: -.15, look: [-.25 * (1 - five), mix(.3, .75, five)], brow: mix(.3, 1, five), mood: five > .4 ? 'sad' : 'smile', shut: wink(t, 1), head: [-.12 - .06 * five, 0, 0], l: [.13, .96, .27], r: [-.13, .96, .27] });
+  fk.pose({ at: [.53, 0, -.62], yaw: -.15, look: [-.25 * (1 - five), mix(.3, .75, five)], brow: mix(.3, 1, five), mood: five > .4 ? 'sad' : 'smile', shut: wink(t, 1), head: [-.12 - .06 * five, 0, 0], l: [.13, .96, .27], r: [-.13, .96, .27] });
 }
 function give(t) { // the letter goes to the adviser, and Papa doesn't notice
   const k = on(t, 13.0, 13.9), read = on(t, 14.2, 14.7); use({ l: [.24, -.8, 0], r: [-.24, -.8, 0] });
   fk.pose({ at: [.4, 0, -.7], yaw: -1.0, look: [0, .7], brow: .7, mood: 'smile', shut: wink(t, 1), head: [-.2, 0, 0], l: [mix(.13, .1, k), mix(.96, 1.16, k), mix(.27, .42, k)], r: [mix(-.13, -.1, k), mix(.96, 1.16, k), mix(.27, .42, k)] });
-  fa.pose({ at: [-.35, 0, -.95], yaw: .62, lean: .16 * k, look: [.1, mix(-.5, -.7, read)], brow: mix(.4, 1, read), mood: 'smile', shut: wink(t), head: [.22, 0, .06 * read], l: mix3([.27, .8, .12], [.13, 1.02, .42], k), r: mix3([-.27, .8, .12], [-.13, 1.02, .42], k) });
+  fa.pose({ at: [-.35, 0, -.95], yaw: .62, lean: .16 * k, look: [.1, mix(-.5, -.7, read)], brow: mix(.4, 1, read), mood: 'smile', shut: wink(t), head: [.22, 0, .06 * read], l: [.27, .8, .12], r: mix3([-.27, .8, .12], [-.13, 1.02, .42], k) });
   const a = fk.near(0, 1.22, .5), b = fa.near(0, 1.12, .46); place(fn, mix3(a, b, on(t, 13.9, 14.3)), [-.35, mix(.2, .35, read), 0]);
 }
 
@@ -55,7 +55,7 @@ function find(t) { // medicine on the table, something under the bed
   if (t > v(22.65)) { const top = mix(.2, .36, open), far = mix(.18, -.32, open) + z; grab([.1 + .2, top - .5 * (1 - reach), Math.max(far, z - .1)], [.1 - .2, top - .5 * (1 - reach), Math.max(far, z - .1)]); } else use({ l: [.24, -.8, 0], r: mix3([-.24, -.8, 0], [-.12, -.3, 0], on(t, 20.8, 21.2) * (1 - on(t, 22.2, 22.6))) });
 }
 function old(t) { // December 2025
-  asleep(t); place(BAG, [.1, 0, .02]); BAG.open(1); OLD.redraw(on(t, 28.1, 28.8)); show(t, LAST, { down: mix(1, 0, on(t, 25.6, 26.3)) + 1.3 * on(t, 30.15, 30.6) });
+  asleep(t); place(BAG, [.1, 0, .02]); BAG.open(1); OLD.redraw(on(t, 28.1, 28.8)); show(t, LAST, { down: mix(1, 0, on(t, 25.5, 26.0)) + 1.3 * on(t, 30.15, 30.6) });
 }
 
 /* ---------- why she hid it: five seats, six people ---------- */
@@ -107,8 +107,8 @@ function wish(t) { OLD.redraw(1); zd.pose({ sit: 1, at: [-.02, .16, -.3], yaw: M
 const OFFICE2 = [1.04, 1.04, 1.02, '#fff3e0', 1.7, 1.8], DAWN = [1.05, 1.04, 1.02, '#ffd29a', 2, 1.6], CLEAR = [1.08, 1.04, 1.02, '#fff0d6', 2.1, 1.8], LAMP = [.95, 1.05, 1.02, '#ffd08a', 1.7, 1.35], c = (...a) => a;
 const SHOTS = [
   [0, S, letter, gaze(v, [[-.3, 0, 1.25, 9.2, 0, 1.95, -1, 50], [2.4, 0, 1.25, 9.0, 0, 1.95, -1, 48], [3.4, 0, 1.3, 9.0, 0, 2.35, -1, 47], [5.3, 0, 1.3, 8.8, 0, 2.45, -1, 45]]), 0, DAY],
-  [v(5.26), F, ask, gaze(v, [[5.2, 0, 1.6, 2.6, 0, 1.6, -1, 58], [8.4, 0, 1.6, 2.1, 0, 1.55, -1, 54], [10.6, 0, 1.58, 2.0, 0, 1.52, -1, 54], [11.4, .15, 1.45, 1.1, .4, 1.0, -.7, 48], [12.6, .2, 1.42, .95, .42, 1.02, -.7, 46]]), 0, OFFICE2],
-  [v(12.38), F, give, c(.05, 1.5, 2.6, .02, .9, -.8, 50), c(.02, 1.5, 2.2, 0, .92, -.8, 49), OFFICE2],
+  [v(5.26), F, ask, gaze(v, [[5.2, 0, 1.6, 2.6, 0, 1.6, -1, 58], [8.4, 0, 1.6, 2.1, 0, 1.55, -1, 54], [10.6, 0, 1.58, 2.0, 0, 1.52, -1, 54], [11.4, .26, 1.45, 1.1, .51, 1.0, -.7, 48], [12.6, .31, 1.42, .95, .53, 1.02, -.7, 46]]), 0, OFFICE2],
+  [v(12.38), F, give, c(.04, 1.5, 3.0, .02, .95, -.8, 54), c(.02, 1.5, 2.75, 0, .95, -.8, 54), OFFICE2],
   [v(15.26), DOOR, door, c(0, 1.55, 2.0, 0, 1.3, -.8, 47), c(0, 1.55, 1.8, 0, 1.28, -.8, 46), DAY],
   [v(20.62), B, find, gaze(v, [[20.5, .5, 1.6, 1.5, .7, .75, -.7, 58], [21.3, .8, 1.5, 1.1, 1.25, .68, -.6, 48], [22.0, .7, 1.45, 1.1, 1.0, .6, -.6, 50], [22.8, .1, 1.15, 1.25, .1, .22, -.3, 56], [24.2, .1, 1.2, 1.05, .1, .2, -.05, 54], [25.5, .1, 1.2, .82, .1, .2, -.03, 50]]), 0, LAMP],
   [v(25.48), B, old, gaze(v, [[25.4, .1, 1.2, .82, .1, .2, -.03, 50], [26.2, .1, 1.24, .95, .05, .55, -.4, 50], [30.0, .1, 1.24, .92, .05, .55, -.4, 47], [30.7, -.25, 1.3, .55, -.72, .72, -.9, 50], [32.3, -.3, 1.28, .4, -.76, .72, -.9, 46]]), 0, LAMP],
@@ -121,7 +121,7 @@ const SHOTS = [
 ];
 const SUBS = [
   [0, 2.38, 'Har bachcha <b>Santa</b> ko<br>chitthi likhta hai.'], [2.42, 5.2, 'Kabir ne<br><b>Dee Emm Mahindra</b><br>ko likhi.'], [5.26, 7.45, 'Papa <b>nayi gaadi</b><br>dekhne aaye the.'], [7.52, 8.65, 'Advisor ne poocha,'], [8.7, 10.5, '"Family mein<br><b>kitne log</b> hain?"'], [10.54, 11.22, 'Papa bole,'], [11.24, 12.3, '<b>"Paanch."</b>'],
-  [12.38, 15.2, 'Kabir ne chupchaap <b>chitthi</b><br>advisor ko de di.'], [15.26, 17.8, 'Ghar pe Dadi ne<br><b>hamesha ki tarah</b> kaha,'], [17.88, 18.95, '"<b>Tum log jao.</b>'], [19, 20.55, 'Mere <b>ghutne</b> mein dard hai."'],
+  [12.38, 15.2, 'Kabir ne chupchaap <b>chitthi</b><br>advisor ko de di.'], [15.26, 17.8, 'Ghar pe Dadi ne<br><b>hamesha ki tarah</b> kaha,'], [17.88, 18.95, '<b>"Tum log jao."</b>'], [19, 20.55, '"Mere <b>ghutne</b> mein dard hai."'],
   [20.62, 22.0, 'Raat ko <b>Papa</b> ko'], [22.02, 24.5, 'Dadi ke palang ke neeche<br>ek <b>bag</b> mila.'], [24.6, 25.4, '<b>Packed.</b>'], [25.48, 27.7, 'Andar Kabir ki<br><b>ek aur chitthi</b> thi.'], [28.12, 29.6, '<b>Pichhle saal</b> ki.'],
   [30.26, 31.9, 'Dadi ne <b>chhupa di</b> thi.'], [32.2, 33.72, 'Taaki Papa ko<br><b>bura na lage</b>'], [33.76, 36.3, 'ki gaadi mein sirf<br><b>paanch seat</b> hain.'],
   [36.36, 39.15, 'Phir poori family<br><b>Dee Emm Mahindra</b><br>pahunchi.'], [39.22, 42.0, 'Advisor ne <b>sabse pehle</b><br>Dadi ko bithaya.'], [42.04, 44.2, 'Aur is baar Papa ne<br><b>sahi gina.</b>'], [44.28, 44.75, '<b>"Chhe."</b>'],

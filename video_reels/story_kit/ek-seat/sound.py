@@ -14,7 +14,7 @@ v = lambda x: x + .3 + (GAP if x > 54.6 else 0)
 show = gate(0, v(15.26)) + gate(v(36.36), v(52)); road = gate(v(52), v(54.61)); ride = gate(v(54.65), END)
 fx += .009 * noise(60, 220) + .007 * noise(280, 1100) * show + .012 * noise(80, 500) * gate(v(32.15), v(36.36)) + .03 * noise(50, 180) * road + .012 * noise(300, 1200) * road + .014 * noise(50, 180) * ride
 # people and things
-for x in (.1, 2.7, 13.0, 14.0, 25.7, 30.2, 41.95): paper(v(x))
+for x in (.1, 2.15, 13.0, 14.0, 25.7, 30.2, 41.95): paper(v(x))
 for x in (*np.arange(36.5, 39.2, .18), *np.arange(49.5, 50.6, .16)): step(v(x), .05)
 for x in (17.0, 18.85): put(hiss(.18, 600, 5000, 18), v(x) - .05, .09)  # the season changes
 n = np.arange(int(SR * 1.0)) / SR; put(band(rng.standard_normal(len(n)), 150, 1200) * np.sin(np.pi * n) ** 2, v(23.1), .16)  # the bag slides out
