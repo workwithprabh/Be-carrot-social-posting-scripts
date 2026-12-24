@@ -1,6 +1,6 @@
 # Ek Dabba Extra (Mahindra Arav, Christmas 2026)
 
-**Status, 24 Dec 2026:** script, voice and look approved by the user. Film v1 (88.3 s) made and checked, sent for the final yes. Not posted.
+**Status, 24 Dec 2026:** film v1 approved by the user and posted on Facebook only (https://www.facebook.com/reel/1493406129613833/); Instagram refused the upload. v1 shows Sector 95's old number 88601 03798. v2 has the right one, 98734 35712 (user, 11 Dec 2026), and waits for the user's yes before it goes on Instagram and replaces the Facebook post.
 
 ## Script
 
@@ -18,7 +18,7 @@
 12. Guddi ne Papa ko cap pehnayi. Boli, "Dekha? Santa toh hamare ghar roz aate hain."
 13. Is Christmas, unhe thank you bolna, jo sabke liye gaadi chalaate hain. Mahindra Arav ki taraf se, Merry Christmas!
 
-**End card:** "SUV ki test drive book kijiye", Manesar 88600 86639, Sector 95 88601 03798, "Cartoon car. Asli gaadi alag dikhti hai." No price or offer.
+**End card:** "SUV ki test drive book kijiye", Manesar 88600 86639, Sector 95 98734 35712, "Cartoon car. Asli gaadi alag dikhti hai." No price or offer.
 
 ## Sources and rules
 

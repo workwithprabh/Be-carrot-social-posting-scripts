@@ -47,7 +47,7 @@ greeting of 4-6 short lines that echoes the reel, then the contact block and fes
 - Contact block:
   ```
   📍 Manesar – 88600 86639
-  📍 Sector 95, Gurgaon – 88601 03798
+  📍 Sector 95, Gurgaon – 98734 35712
   ```
   (some posts use `📍 Gurgaon | Manesar | Sector 95 | Sector 83` and `📞 88600 86639`; website www.aravmahindra.com)
 - Hashtags start `#MahindraArav #Mahindra` (older posts used #AravMahindra). Add model tags (#Thar #XUV700 #Scorpio), #Gurgaon #Manesar #GurgaonCars.
