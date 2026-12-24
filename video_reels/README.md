@@ -144,7 +144,26 @@ true
 `api.us.elevenlabs.io`, `elevenlabs.io`, `elevenlabsusercontent.com` and `storage.googleapis.com` (voice samples).
 GitHub is needed for the plugin install. Playwright and ffmpeg are already in every cloud container.
 
-## 7. Next steps
+## 7. Story films (`story_kit/`)
+
+3D cartoon people for story reels, copied on 24 Dec 2026 from `workwithprabh/New-Projects-Prabh-Jiti`. How to write the
+story: `.claude/skills/client-stories`. How to film it: `.claude/skills/story-film`. `kit.js` draws, `look.js` holds
+people, light and the edit, and each film has its own folder (`do-tiffin/` and `recorded-call/` are examples from another
+brand, not for posting: `world.js` places and props, `film.js` shots and subtitles, `lips.js` mouth movement).
+
+- First time: `cd video_reels/story_kit && npm ci` (don't commit `node_modules`)
+- Stills: `node render.js 'film.html?do-tiffin' <out folder> --at 1 20 60.6` (seconds). Check these before a full render.
+- **Through the hero's eyes:** the hero is only two hands. In `film.js`, `eyes([...])` is where they look over time (made
+  with `gaze()` in `look.js`), `hands({ l, r })` and the prop functions are what they hold. Outside shots only at the start and the end.
+- **End card and accent:** `film.html` has a placeholder card and a gold accent. Each client film sets its own from
+  `film.js`, e.g. `document.querySelector('#card h1').textContent = ...`.
+- Full render (keep it in the background): `node render.js 'film.html?do-tiffin' silent.mp4 131.6 30 4`; redo only some seconds with a start time at the end: `node render.js 'film.html?do-tiffin' part.mp4 2.8 30 1 21.9`
+- Sound: `python3 do-tiffin/sound.py <voice.mp3> mix.wav` (effects and soft notes made in code in `sfx.py`, nothing to license), then
+  `bash pack.sh silent.mp4 mix.wav out.mp4`
+- **Paper-cut** (`paper.html`, `paper/`, `do-tiffin-paper/shed.js`): cut paper lit from behind. Several times slower to render.
+  The paper engine is from [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (MIT).
+
+## 8. Next steps
 
 1. Choose the voice (Mayank / Ankit / Raunak).
 2. First real client reel (15–20 s), e.g. "What a Creta really costs you per day", with figures the client confirms.

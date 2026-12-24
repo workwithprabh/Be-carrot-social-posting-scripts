@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Jakarta;font-weight:800;src:url(./node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2)}
+@font-face{font-family:Jakarta;font-weight:700;src:url(./node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#0f0f0f;color:#fff8e6;font-family:Jakarta}
+#c{position:absolute;inset:0;width:1080px;height:1920px}
+#sub{position:absolute;top:1150px;left:70px;width:860px;text-align:center;font:700 50px/1.25 Jakarta;word-spacing:.14em;-webkit-text-stroke:11px rgba(15,15,15,.92);paint-order:stroke fill}#sub b{font-weight:800;font-size:66px;color:#ffc527}
+#card{display:none;position:absolute;left:90px;top:250px;width:820px;padding:52px 40px 48px;background:#0f0f0f;border-radius:44px;text-align:center}
+#card p{font:700 46px/1.25 Jakarta}#card h1{margin:14px 0 26px;font:800 82px/1.08 Jakarta}#card h2{display:inline-block;padding:16px 40px 20px;border-radius:26px;background:#ffc527;color:#0f0f0f;font:800 66px/1.1 Jakarta}#card h3{margin-top:26px;font:700 42px Jakarta}
+</style>
+<canvas id="c"></canvas>
+<div id="card"><!-- placeholder: each film.js fills p, h1, h2, h3 with its client's own details --><p>Topic</p><h1>Client name</h1><h2>Next step</h2><h3>Phone, T&amp;C apply</h3></div>
+<div id="sub"></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<!-- film.html?do-tiffin plays do-tiffin/film.js; film.html?do-tiffin/other plays do-tiffin/other.js -->
+<script type="module">const q = location.search.slice(1).split("&")[0]; import(`./${q.includes("/") ? q : q + "/film"}.js`)</script>
