@@ -1,6 +1,6 @@
 # Ek Dabba Extra (Mahindra Arav, Christmas 2026)
 
-**Status, 24 Dec 2026:** script approved by the user (SUV version). Voice recorded and stills of the look sent; both wait for the user's yes. The film is not built yet.
+**Status, 24 Dec 2026:** script, voice and look approved by the user. Film v1 (88.3 s) made and checked, sent for the final yes. Not posted.
 
 ## Script
 
@@ -34,3 +34,9 @@ ElevenLabs Viraj, `eleven_v4`, 79.7 s, 562 credits. `voice.mp3` is the take, `vo
 ## Stills
 
 `node render.js "film.html?ek-dabba-extra/stills" <folder> --at 0.5 1.5 2.5`
+
+## Film
+
+`node render.js "film.html?ek-dabba-extra" silent.mp4 88.3 30 4`, `python3 ek-dabba-extra/sound.py ek-dabba-extra/voice.mp3 mix.wav`, `bash pack.sh silent.mp4 mix.wav out.mp4`.
+
+Clue for the second viewing: in the evening only tape and torn corners are left on the dashboard, because the advisor put the drawing in the box that morning.
