@@ -59,11 +59,11 @@ export const slab = (p, pts, w, mat) => { // a side outline [z, y] pulled across
   const b = .05, geo = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([z, h]) => new THREE.Vector2(z, h))), { depth: w - 2 * b, bevelThickness: b, bevelSize: b, bevelSegments: 4 });
   geo.translate(0, 0, -(w - 2 * b) / 2); return add(p, geo, mat, [0, 0, 0], { rot: [0, -P2, 0] });
 };
-export const pane = (p, pts, x) => add(p, new THREE.ShapeGeometry(new THREE.Shape(pts.map(([z, h]) => new THREE.Vector2(z, h)))), toon('#2b3a4a', { side: THREE.DoubleSide }), [x, 0, 0], { rot: [0, -P2, 0] });
-export const DARK = '#23252b';
-export function trim(c, { w, wheels, r, doors, belt, front, back, lamp, seam = '#55202a' }) { // wheels, doors, lights
+const pane = (p, pts, x) => add(p, new THREE.ShapeGeometry(new THREE.Shape(pts.map(([z, h]) => new THREE.Vector2(z, h)))), toon('#2b3a4a', { side: THREE.DoubleSide }), [x, 0, 0], { rot: [0, -P2, 0] });
+const DARK = '#23252b';
+function trim(c, { w, wheels, r, doors, belt, front, back, lamp }) { // wheels, doors, lights
   for (const s of [-1, 1]) {
-    for (const z of doors) { box(c, [.012, .5, .014], seam, [s * (w / 2 + .006), belt - .28, z], { noInk: true }); box(c, [.03, .035, .17], DARK, [s * (w / 2 + .015), belt - .1, z - .14]); }
+    for (const z of doors) { box(c, [.012, .5, .014], '#55202a', [s * (w / 2 + .006), belt - .28, z], { noInk: true }); box(c, [.03, .035, .17], DARK, [s * (w / 2 + .015), belt - .1, z - .14]); }
     for (const z of wheels) { const o = { rot: [0, 0, P2] }, x = w / 2; cyl(c, r * 1.2, r * 1.2, .05, DARK, [s * (x - .01), r * 1.2, z], o); cyl(c, r, r, .2, '#1a1b1f', [s * (x - .05), r, z], o); cyl(c, r * .62, r * .62, .03, '#c9ced6', [s * (x + .06), r, z], o); cyl(c, r * .19, r * .19, .04, '#6b7078', [s * (x + .065), r, z], o); }
     box(c, [.36, .15, .06], flat('#fff6dc'), [s * (w / 2 - .26), lamp, front]); box(c, [.13, .3, .06], '#8e1420', [s * (w / 2 - .13), lamp + .08, back]);
   }

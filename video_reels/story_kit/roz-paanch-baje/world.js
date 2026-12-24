@@ -1,9 +1,15 @@
-// "Roz Paanch Baje" (Dee Emm Hyundai, Christmas 2026): people, the showroom and the car. The car is a made-up cartoon car: no logo, model name or number plate.
+// "Roz Paanch Baje" (Dee Emm Hyundai, Christmas 2026): people, the showroom and the car.
+// The user asked for the real look on 24 Dec 2026: the showroom follows the photos on deeemmhyundai.com, the car is a cartoon Creta drawn from the gallery on hyundai.com/in.
 import { THREE, HAIR, toon, flat, add, box, ball, cyl, limb, paint } from '../kit.js';
 import { P2, set, group, quad, put } from '../look.js';
-import { curls, pine, slab, pane, trim, seat, DARK, jak, say } from '../ek-seat/world.js';
+import { curls, pine, slab, seat, jak, say } from '../ek-seat/world.js';
 const LOGO = new Image(); LOGO.src = 'roz-paanch-baje/logo.png'; await LOGO.decode();
 export const BLUE = '#002C5F', SKY = '#00AAD2';
+const tinted = (() => { const c = document.createElement('canvas'); c.width = 1252; c.height = 236; const x = c.getContext('2d'); return col => { x.globalCompositeOperation = 'copy'; x.drawImage(LOGO, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, 1252, 236); return c; }; })();
+const mark = (c, x, y, k, col) => c.drawImage(tinted(col), 0, 0, 457, 236, x, y, 457 * k, 236 * k); // the H, cut from the dealer's own logo
+const BRAND = paint(1450, 210, c => { mark(c, 0, 0, .89, '#fff'); c.drawImage(tinted('#fff'), 556, 132, 696, 104, 470, 32, 977, 146); }), NAME = paint(1160, 160, c => { c.font = '700 124px Jakarta'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText('Dee Emm Hyundai', 580, 120); });
+const RIM = paint(400, 400, c => { c.fillStyle = '#25272c'; c.beginPath(); c.arc(200, 200, 200, 0, 7); c.fill(); c.translate(200, 200); for (let i = 0; i < 5; i++) { c.rotate(Math.PI * .4); c.fillStyle = '#d5d9df'; c.beginPath(); c.moveTo(-22, 20); c.lineTo(-62, 190); c.lineTo(-12, 197); c.lineTo(26, 60); c.lineTo(70, 178); c.lineTo(98, 164); c.lineTo(24, 10); c.fill(); } c.strokeStyle = '#d5d9df'; c.lineWidth = 12; c.beginPath(); c.arc(0, 0, 193, 0, 7); c.stroke(); c.fillStyle = '#eceff3'; c.beginPath(); c.arc(0, 0, 32, 0, 7); c.fill(); });
+const GRILLE = paint(1300, 440, c => { c.fillStyle = '#15171b'; c.fillRect(0, 0, 1300, 440); c.fillStyle = '#434954'; for (const y of [50, 140, 230, 320]) c.fillRect(0, y, 1300, 22); for (let i = 0; i < 7; i++) c.fillRect(100 + i * 180, 0, 18, 440); });
 
 /* ---------- people ---------- */
 export const sharma = g => { // retired: grey hair and moustache, glasses, mustard sweater over a white shirt
@@ -11,11 +17,11 @@ export const sharma = g => { // retired: grey hair and moustache, glasses, musta
   curls(p, h, [[-.11, .21, .02, .075], [.11, .21, .02, .075], [0, .24, -.06, .1]]);
   add(p.g, new THREE.CapsuleGeometry(.224, .33, 8, 24), knit, [0, .995, 0], { scale: [1, 1, .81] }); for (const s of [-1, 1]) limb(p.g, [s * .008, 1.215, .172], [s * .08, 1.345, .1], .017, '#ffffff'); return p;
 };
-export const wife = g => { // teal kurta, cream shawl, silver-streaked bun, small earrings
-  const h = '#4b444b', p = put(g, { skin: '#cf9a70', top: '#1f7f86', legs: '#efe6d4', hair: h, shoe: '#7a5a48' });
+export const wife = g => { // teal kurta, cream dupatta, silver-streaked bun, small earrings
+  const h = '#4b444b', shawl = toon('#f1dcae'), p = put(g, { skin: '#cf9a70', top: '#1f7f86', legs: '#efe6d4', hair: h, shoe: '#7a5a48' });
   curls(p, h, [[-.08, .23, .02, .085], [.08, .23, .02, .085], [0, .25, -.06, .1]]); ball(p.head, .1, h, [0, .05, -.26]); ball(p.head, .06, '#b9b4bb', [.075, .2, .06], { scale: [.5, .7, 1.1], id: HAIR });
   ball(p.head, .014, '#b3261e', [0, .115, .172], { noInk: true }); for (const s of [-1, 1]) ball(p.head, .018, '#ffc527', [s * .185, -.07, .03]);
-  p.skirt = add(p.g, new THREE.CylinderGeometry(.18, .28, .5, 24), '#1f7f86', [0, .73, 0], { scale: [1, 1, .85] }); limb(p.g, [.15, 1.35, .07], [.05, 1.14, .205], .045, '#f1dcae'); limb(p.g, [.05, 1.14, .205], [-.21, .8, .235], .045, '#f1dcae'); limb(p.g, [.15, 1.35, .07], [.17, .86, -.21], .045, '#f1dcae'); return p;
+  p.skirt = add(p.g, new THREE.CylinderGeometry(.18, .28, .5, 24), '#1f7f86', [0, .73, 0], { scale: [1, 1, .85] }); for (const [a, b] of [[[.15, 1.35, .07], [.05, 1.14, .205]], [[.05, 1.14, .205], [-.21, .8, .235]], [[.15, 1.35, .07], [.17, .86, -.21]]]) limb(p.g, a, b, .045, shawl).userData.id = .63; return p;
 };
 export const neha = g => { // the adviser: navy blazer, white shirt, ponytail, blue lanyard and a name badge
   const h = '#231b1d', p = put(g, { skin: '#c98f63', top: BLUE, legs: '#2b3040', hair: h, shoe: '#1c1a1a' });
@@ -24,40 +30,71 @@ export const neha = g => { // the adviser: navy blazer, white shirt, ponytail, b
   quad(p.g, .15, .085, paint(300, 170, c => { c.fillStyle = '#fff'; c.fillRect(0, 0, 300, 170); c.fillStyle = SKY; c.fillRect(0, 0, 300, 34); say(c, 'Neha', 150, 125, jak(84), BLUE); }), [0, 1.04, .2]); return p;
 };
 
-/* ---------- the car: 3.9 m, right-hand drive, open inside so that we can look in. Facing +z; driver at x -.38, passenger at x .38 ---------- */
-export function hero(g, color = '#1c9fc4') {
-  const c = group(g), body = toon(color), side = [[-1.9, .46], [-1.95, .98], [.8, 1.0], [.8, .46]];
-  for (const s of [-1, 1]) { const d = group(c); d.position.x = s * .81; slab(d, side, .12, body); box(c, [.2, .13, .1], body, [s * .98, 1.1, .6]); limb(c, [s * .62, 1.88, -1.5], [s * .62, 1.9, .02], .02, '#c9ced6'); for (const [a, b] of [[-1.86, -1.68], [-.62, -.58], [.86, .2]]) limb(c, [s * .76, .98, a], [s * .7, 1.79, b], .036, body); }
-  slab(c, [[.76, .46], [.76, 1.0], [.86, 1.01], [1.72, .94], [1.92, .78], [1.92, .46]], 1.72, body); slab(c, [[-1.9, .46], [-1.95, .98], [-1.6, .98], [-1.6, .46]], 1.72, body); slab(c, [[-1.97, .32], [-1.97, .52], [1.97, .52], [1.97, .32]], 1.76, DARK);
-  slab(c, [[-1.72, 1.78], [-1.68, 1.84], [.14, 1.86], [.24, 1.8]], 1.5, body); box(c, [1.5, .12, .34], '#33363f', [0, .98, .66]); // roof, dashboard
-  for (const x of [-.38, .38]) seat(c, x, -.3).position.y = .1; for (const x of [-.4, .4]) seat(c, x, -1.2).position.y = .1;
-  const w = group(c); w.position.set(-.38, 1.06, .44); w.rotation.x = -.42; add(w, new THREE.TorusGeometry(.17, .02, 10, 32), '#1a1b1f', [0, 0, 0]); for (const a of [0, 2.1, 4.2]) limb(w, [0, 0, 0], [.16 * Math.sin(a), -.16 * Math.cos(a), 0], .014, '#1a1b1f'); ball(w, .045, '#33363f', [0, 0, 0], { scale: [1, 1, .6] }); c.wheel = w;
-  trim(c, { w: 1.72, wheels: [-1.24, 1.24], r: .35, doors: [], belt: .99, front: 1.95, back: -1.97, lamp: .8, seam: '#0f5f78' }); box(c, [1.0, .08, .05], '#c9ced6', [0, .42, 2.0]);
-  for (const s of [-1, 1]) { for (const z of [-1.52, -.56, .7]) box(c, [.012, z < -1 ? .16 : .46, .014], '#0f5f78', [s * .866, z < -1 ? .88 : .73, z], { noInk: true }); for (const z of [-1.34, -.38]) box(c, [.03, .035, .17], DARK, [s * .875, .9, z]); } return c;
+/* ---------- the Creta: right-hand drive. Facing +z; driver at x -.38, passenger at x .38. Open windows let us look in; `closed` puts dark glass in ---------- */
+const DARK = '#1d1f24', SILVER = '#c3c8cf', arch = (z, y = .38, r = .47) => [...Array(13)].map((_, i) => { const a = Math.PI * (1 - i / 12); return [z + r * Math.cos(a), y + r * Math.sin(a)]; });
+const plate = (c, w, h) => { const r = 14; c.fillStyle = '#f4f5f7'; c.beginPath(); c.roundRect(0, 0, w, h, r); c.fill(); c.lineWidth = 8; c.strokeStyle = '#23252b'; c.stroke(); say(c, 'CRETA', w / 2, h * .73, jak(h * .62), '#17181c'); };
+const badge = (g, w, pos, rot) => quad(g, w, w * .52, paint(456, 236, c => mark(c, 0, 0, 1, '#eef1f5')), pos, { rot });
+export function creta(g, color = '#c8202c', closed) {
+  const c = group(g), body = toon(color), glass = '#28323f', W = .9;
+  for (const s of [-1, 1]) {
+    const d = group(c); d.position.x = s * (W - .08); slab(d, [[-2.12, .46], ...arch(-1.38), ...arch(1.4), [2.12, .46], [2.14, .98], [1.98, 1.06], [.92, 1.1], [-2.06, 1.1], [-2.18, .95]], .16, body); // the side, with wheel arches
+    for (const z of [-1.38, 1.4]) {
+      add(c, new THREE.TorusGeometry(.485, .05, 8, 28, Math.PI), DARK, [s * (W - .005), .38, z], { rot: [0, P2, 0], scale: [1, 1, .9] }); cyl(c, .38, .38, .24, '#17181b', [s * (W - .1), .38, z], { rot: [0, 0, P2] });
+      add(c, new THREE.CircleGeometry(.29, 40), flat('#fff', { map: RIM }), [s * (W + .024), .38, z], { rot: [0, s * P2, 0], noInk: true });
+    }
+    box(c, [.07, .16, 1.86], DARK, [s * (W - .03), .4, .01]); box(c, [.03, .05, 1.8], SILVER, [s * (W + .01), .4, .01]); // sill
+    for (const z of [-1.0, -.3, .86]) box(c, [.01, z < -.9 ? .2 : .5, .012], '#5e0f16', [s * (W + .002), z < -.9 ? .97 : .8, z], { noInk: true }); for (const z of [-.86, -.12]) box(c, [.03, .035, .19], SILVER, [s * (W + .012), .95, z]);
+    box(c, [.2, .14, .1], body, [s * 1.03, 1.2, .66]); box(c, [.2, .04, .11], DARK, [s * 1.03, 1.12, .66]);
+    const up = group(c); up.position.set(s * (W - .11), 1.08, 0); up.rotation.z = s * .13; // the cabin leans in
+    const side = (pts, col, w = .06) => slab(up, pts, w, col);
+    side([[.88, 0], [.98, 0], [.2, .78], [.1, .78]], body); side([[-.36, 0], [-.24, 0], [-.26, .78], [-.36, .78]], DARK, .05); side([[-1.42, 0], [-1.28, 0], [-1.12, .76], [-1.2, .76]], DARK, .05);
+    side([[-1.24, .77], [-1.56, .72], [-1.98, .12], [-1.96, 0], [-1.68, 0], [-1.44, .5]], SILVER, .08); // the silver pillar
+    limb(up, [.02, .86, -1.5], [.02, .87, .06], .022, SILVER); for (const z of [-1.5, .06]) limb(up, [.02, .8, z + (z < 0 ? -.08 : .1)], [.02, .86, z], .022, SILVER);
+    if (closed) for (const w of [[[-1.32, 0], [-1.18, .76], [-.36, .78], [-.36, 0]], [[-.24, 0], [-.26, .78], [.1, .78], [.88, 0]]]) slab(up, w, .02, glass);
+  }
+  const mid = 2 * W - .3; slab(c, [[.9, .46], [.94, 1.1], [1.98, 1.07], [2.13, .98], [2.13, .46]], mid, body); slab(c, [[-2.1, .46], [-2.18, .95], [-2.08, 1.1], [-1.76, 1.1], [-1.76, .46]], mid, body); box(c, [mid, .12, 3.9], DARK, [0, .42, 0]);
+  slab(c, [[-1.66, 1.84], [-1.6, 1.89], [.06, 1.9], [.16, 1.84]], 1.46, body); box(c, [1.3, .04, .16], body, [0, 1.87, -1.72], { rot: [.12, 0, 0] }); // roof and spoiler
+  if (closed) { slab(c, [[.12, 1.84], [.9, 1.1], [.84, 1.1], [.06, 1.84]], 1.4, glass); slab(c, [[-1.62, 1.84], [-2.02, 1.12], [-1.98, 1.12], [-1.58, 1.84]], 1.36, glass); }
+  // the face: light bar, square lamps, dark grille, silver bumper
+  const f = 2.17; box(c, [1.32, .46, .06], DARK, [0, .75, f]); quad(c, 1.3, .44, GRILLE, [0, .75, f + .034]); box(c, [1.56, .035, .07], flat('#ffffff'), [0, .985, f]); badge(c, .24, [0, .83, f + .05]);
+  for (const s of [-1, 1]) { box(c, [.3, .1, .08], flat('#fdfeff'), [s * .66, .95, f + .005]); for (const k of [0, 1, 2]) box(c, [.012, .1, .09], '#3a3f49', [s * (.6 + k * .07), .95, f + .008], { noInk: true }); box(c, [.25, .3, .08], DARK, [s * .755, .69, f]); box(c, [.17, .2, .09], flat('#fff6da'), [s * .75, .72, f + .008]); }
+  box(c, [1.76, .2, .1], DARK, [0, .46, f - .01]); box(c, [1.0, .12, .05], '#2c2f36', [0, .47, f + .04]); add(c, new THREE.ExtrudeGeometry(new THREE.Shape([[-.82, .56], [-.62, .56], [-.52, .4], [.52, .4], [.62, .56], [.82, .56], [.7, .29], [-.7, .29]].map(a => new THREE.Vector2(...a))), { depth: .1, bevelEnabled: false }), SILVER, [0, 0, f - .02]);
+  const p = box(c, [.52, .13, .02], '#f4f5f7', [0, .62, f + .1]); quad(p, .52, .13, paint(520, 130, x => plate(x, 520, 130)), [0, 0, .012]);
+  // the back: red light bar, plate, silver bumper
+  const b = -2.2; box(c, [1.6, .06, .06], flat('#ff3b30'), [0, .98, b]); for (const s of [-1, 1]) box(c, [.26, .13, .07], '#b3161f', [s * .72, .95, b]); badge(c, .22, [0, .87, b - .02], [0, Math.PI, 0]); const q = box(c, [.52, .13, .02], '#f4f5f7', [0, .73, b - .02]); quad(q, .52, .13, paint(520, 130, x => plate(x, 520, 130)), [0, 0, -.012], { rot: [0, Math.PI, 0] }); box(c, [1.76, .2, .1], DARK, [0, .46, b + .02]); box(c, [1.2, .1, .13], SILVER, [0, .4, b]);
+  // inside
+  box(c, [1.5, .14, .34], '#2b2e37', [0, 1.05, .74]); box(c, [.34, .1, .03], '#101216', [.03, 1.15, .66], { rot: [-.2, 0, 0] }); for (const s of [-1, 1]) limb(c, [s * .5, 1.1, 1.0], [s * .42, 1.075, 1.96], .012, body); for (const x of [-.38, .38]) seat(c, x, -.3).position.y = .16; for (const x of [-.4, .4]) seat(c, x, -1.2).position.y = .16;
+  const w = group(c); w.position.set(-.38, 1.13, .46); w.rotation.x = -.42; add(w, new THREE.TorusGeometry(.17, .02, 10, 32), DARK, [0, 0, 0]); for (const a of [0, 2.1, 4.2]) limb(w, [0, 0, 0], [.16 * Math.sin(a), -.16 * Math.cos(a), 0], .014, DARK); ball(w, .045, '#33363f', [0, 0, 0], { scale: [1, 1, .6] }); c.wheel = w; return c;
 }
-export const belt = (p, s = 1) => { const b = [limb(p.g, [s * .19, 1.36, .06], [s * .07, 1.17, .2], .022, '#2b2e37'), limb(p.g, [s * .07, 1.17, .2], [-s * .17, .82, .225], .022, '#2b2e37'), limb(p.g, [-s * .22, .84, .16], [s * .22, .84, .16], .022, '#2b2e37')]; return on => b.forEach(m => m.visible = on); }; // over the shoulder next to the window
-export const parked = (g, color) => { const c = hero(g, color); for (const s of [-1, 1]) pane(c, [[-1.76, .98], [-1.62, 1.76], [.16, 1.78], [.8, .98]], s * .74); add(c, new THREE.BoxGeometry(1.4, .98, .02), toon('#2b3a4a'), [0, 1.4, .52], { rot: [-.68, 0, 0] }); return c; };
+export const belt = (p, s = 1) => { const b = [limb(p.g, [s * .19, 1.36, .06], [s * .07, 1.17, .2], .022, '#2b2e37'), limb(p.g, [s * .07, 1.17, .2], [-s * .17, .82, .225], .022, '#2b2e37'), limb(p.g, [-s * .22, .84, .16], [s * .22, .84, .16], .022, '#2b2e37')]; b.forEach(m => m.userData.id = .66); return on => b.forEach(m => m.visible = on); }; // over the shoulder next to the window
 
 /* ---------- things ---------- */
 export const cup = g => { const c = group(g); cyl(c, .042, .032, .09, '#ffffff', [0, 0, 0]); cyl(c, .037, .037, .004, '#b5763f', [0, .046, 0], { noInk: true }); cyl(c, .0405, .0375, .025, SKY, [0, .005, 0]); return c; }; // chai in a paper cup
 export const key = g => { const k = group(g); add(k, new THREE.CapsuleGeometry(.026, .045, 8, 16), '#1f222a', [0, 0, 0], { scale: [1, 1, .55] }); for (const y of [.018, -.012]) ball(k, .008, '#8f97a3', [0, y, .014], { noInk: true, scale: [1.4, 1, .5] }); add(k, new THREE.TorusGeometry(.02, .004, 8, 24), '#c9ced6', [0, .062, 0]); box(k, [.03, .05, .006], SKY, [.012, .105, 0], { rot: [0, 0, -.3] }); return k; };
 
-/* ---------- the showroom ---------- */
-const lights = (g, x0, x1, y, z) => { for (let i = 0, n = Math.round((x1 - x0) / .3); i <= n; i++) ball(g, .045, flat(['#fff3c4', SKY, '#ffffff'][i % 3]), [x0 + i * .3, y - .1 * Math.abs(Math.sin(i * .785)), z], { noInk: true }); };
-const logo = (g, w, pos) => quad(g, w, w * 236 / 1252, paint(1252, 236, c => c.drawImage(LOGO, 0, 0)), pos);
-export function floor() { // inside: the logo wall, the clock, the car he likes. g.clock(hours)
-  const g = set(), z = -3.6; box(g, [12, .1, 12], '#dfe5ea', [0, -.05, 0]); for (let i = -5; i < 6; i++) { box(g, [.012, .006, 12], '#c4ccd4', [i * 1.1, .003, 0], { noInk: true }); box(g, [12, .006, .012], '#c4ccd4', [0, .003, i * 1.1], { noInk: true }); }
-  box(g, [12, 5, .1], '#e6ecf1', [0, 2.5, z]); box(g, [12, .5, .14], BLUE, [0, .25, z]); box(g, [12, .05, .15], SKY, [0, .52, z]); box(g, [12, .1, 12], '#fbfbf9', [0, 5.0, 0]); for (const x of [-1.7, 1.7]) box(g, [.12, .04, 5], flat('#ffffff'), [x, 4.94, -1], { noInk: true });
-  box(g, [3.1, .98, .1], '#ffffff', [0, 2.92, z + .1]); logo(g, 2.6, [0, 2.92, z + .16]); lights(g, -1.7, 1.7, 3.56, z + .17);
-  const k = group(g); k.position.set(0, 4.05, z + .1); cyl(k, .36, .36, .06, BLUE, [0, 0, 0], { rot: [P2, 0, 0] }); cyl(k, .31, .31, .07, '#ffffff', [0, 0, 0], { rot: [P2, 0, 0] }); for (let i = 0; i < 12; i++) box(k, [.018, i % 3 ? .035 : .06, .01], BLUE, [.26 * Math.sin(i * Math.PI / 6), .26 * Math.cos(i * Math.PI / 6), .04], { rot: [0, 0, -i * Math.PI / 6], noInk: true });
-  const hand = (l, w, c) => { const h = group(k); box(h, [w, l, .01], c, [0, l / 2 - .02, .05], { noInk: true }); return h; }, hh = hand(.17, .03, BLUE), mm = hand(.25, .02, SKY); g.clock = h => { hh.rotation.z = -h * Math.PI / 6; mm.rotation.z = -(h % 1) * 2 * Math.PI; }; g.clock(5);
-  pine(g, -1.75, -2.9, 1.15, true); const b = parked(g, '#f3f5f7'); b.position.set(3.0, 0, -1.9); b.rotation.y = -.7; const a = parked(g, '#8d97a5'); a.position.set(-3.4, 0, -1.2); a.rotation.y = .7; return g;
+/* ---------- the showroom: bronze board and entrance, tall glass, a white desk, plants in white pots ---------- */
+const BRONZE = '#5d4a40', lights = (g, x0, x1, y, z) => { for (let i = 0, n = Math.round((x1 - x0) / .3); i <= n; i++) ball(g, .042, flat(['#ffe9a8', SKY, '#ffffff'][i % 3]), [x0 + i * .3, y - .1 * Math.abs(Math.sin(i * .785)), z], { noInk: true }); };
+const waves = (c, w, h) => { c.fillStyle = BRONZE; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(255,240,225,.1)'; c.lineWidth = 3; for (let i = 0; i < 7; i++) { c.beginPath(); for (let x = 0; x <= w; x += 20) c.lineTo(x, h * (i + .5) / 7 + h * .13 * Math.sin(x / 150 + i * 1.7)); c.stroke(); } };
+const plant = (g, x, z, k = 1) => { const p = group(g); p.position.set(x, 0, z); p.scale.setScalar(k); cyl(p, .17, .13, .4, '#ffffff', [0, .2, 0]); for (let i = 0; i < 11; i++) { const a = i * 2.4, r = .16 + (i % 3) * .09; limb(p, [0, .4, 0], [r * Math.cos(a), .85 + (i % 4) * .12, r * Math.sin(a)], .028, ['#3f8f4f', '#2f7a42', '#57a35d'][i % 3]); } };
+const downlights = (g, y, xs, zs) => { for (const x of xs) for (const z of zs) cyl(g, .07, .07, .02, flat('#fffaf0'), [x, y, z], { noInk: true }); };
+export function floor() { // inside: the bronze logo wall, the desk, the clock and the Creta he likes. g.clock(hours)
+  const g = set(), z = -4.2; box(g, [14, .1, 14], '#e4e2de', [0, -.05, 0]); for (let i = -6; i < 7; i++) { box(g, [.012, .006, 14], '#cfccc6', [i * 1.1, .003, 0], { noInk: true }); box(g, [14, .006, .012], '#cfccc6', [0, .003, i * 1.1], { noInk: true }); }
+  box(g, [14, 5, .1], '#f1efeb', [0, 2.5, z]); box(g, [14, .1, 14], '#f7f6f3', [0, 4.8, 0]); for (const s of [-1, 1]) { box(g, [.1, 5, 14], '#f1efeb', [s * 6, 2.5, 0]); for (const u of [-2.4, 0, 2.4]) box(g, [.12, 3.2, 2.1], flat('#bfe0ee'), [s * 5.98, 1.75, u]); } downlights(g, 4.74, [-2.4, -1.2, 0, 1.2, 2.4], [-3.2, -2.2, -1.2, -.2, .8]);
+  box(g, [3.7, 3.5, .16], BRONZE, [0, 1.75, z + .12]); quad(g, 3.66, 3.46, paint(1098, 1038, waves), [0, 1.75, z + .21]); quad(g, 2.9, .42, BRAND, [0, 3.0, z + .22]); quad(g, 2.2, .3, NAME, [0, 2.52, z + .22]); lights(g, -1.8, 1.8, 3.6, z + .24);
+  box(g, [2.0, 1.0, .6], '#ffffff', [0, .5, z + 1.0]); box(g, [2.06, .06, .66], '#e9e6e0', [0, 1.02, z + 1.0]);
+  const k = group(g); k.position.set(0, 4.1, z + .1); cyl(k, .33, .33, .06, BRONZE, [0, 0, 0], { rot: [P2, 0, 0] }); cyl(k, .285, .285, .07, '#ffffff', [0, 0, 0], { rot: [P2, 0, 0] }); for (let i = 0; i < 12; i++) box(k, [.018, i % 3 ? .035 : .06, .01], '#2b2523', [.235 * Math.sin(i * Math.PI / 6), .235 * Math.cos(i * Math.PI / 6), .04], { rot: [0, 0, -i * Math.PI / 6], noInk: true });
+  const hand = (l, w, c) => { const h = group(k); box(h, [w, l, .01], c, [0, l / 2 - .02, .05], { noInk: true }); return h; }, hh = hand(.16, .03, '#2b2523'), mm = hand(.23, .02, SKY); g.clock = h => { hh.rotation.z = -h * Math.PI / 6; mm.rotation.z = -(h % 1) * 2 * Math.PI; }; g.clock(5);
+  pine(g, -2.2, -3.0, 1.15, true); plant(g, 1.75, -3.5, 1.1); plant(g, 2.3, -3.3, .9); const b = creta(g, '#f3f5f7', true); b.position.set(3.3, 0, -1.9); b.rotation.y = -.7; const a = creta(g, '#6f7681', true); a.position.set(-3.7, 0, -1.2); a.rotation.y = .7; return g;
 }
-export function front() { // the showroom from the road
-  const g = set(), wall = '#eef1f4', F = -2.9; box(g, [40, .1, 40], '#c9c6c0', [0, -.05, 0]); box(g, [40, 30, .1], flat('#a9d8f0'), [0, 8, -16], { noInk: true }); for (const [x, w, h] of [[-5.3, 2.8, 4.2], [5.4, 3, 5]]) box(g, [w, h, 2], '#d5cbbd', [x, h / 2, F - 2]);
-  box(g, [6.6, .12, 4.4], '#d5dbe1', [0, .06, F - 2]); box(g, [6.6, 3.2, .1], '#f3efe2', [0, 1.6, F - 4]); box(g, [6.9, 1.35, 4.4], wall, [0, 3.65, F - 2]); box(g, [6.95, .07, .5], SKY, [0, 2.98, F + .15]); box(g, [7.0, .12, 4.5], BLUE, [0, 4.36, F - 2]); logo(g, 3.5, [0, 3.66, F + .23]);
-  for (const x of [-3.25, -1.05, 1.05, 3.25]) box(g, [.22, 3, .3], wall, [x, 1.5, F]); for (const x of [-2.15, 2.15]) { add(g, new THREE.PlaneGeometry(1.98, 2.9), flat('#bfe4ee', { transparent: true, opacity: .22 }), [x, 1.5, F + .02], { noInk: true }); box(g, [1.98, .04, .05], '#9aa3ad', [x, 2.4, F]); }
-  g.doors = [-1, 1].map(s => { const d = group(g); d.position.set(s * .94, 0, F); box(d, [.05, 2.4, .05], '#6b7480', [-s * .9, 1.2, 0]); box(d, [.05, 2.4, .05], '#6b7480', [0, 1.2, 0]); for (const y of [.05, 2.38]) box(d, [.92, .06, .05], '#6b7480', [-s * .45, y, 0]); box(d, [.03, .5, .06], '#c9ced6', [-s * .8, 1.15, .05]); add(d, new THREE.PlaneGeometry(.86, 2.3), flat('#cfeaf2', { transparent: true, opacity: .3 }), [-s * .45, 1.2, .01], { noInk: true }); return d; }); g.open = k => g.doors.forEach((d, i) => d.rotation.y = (i ? -1 : 1) * 1.35 * k);
-  for (const x of [-2, 0, 2]) for (const z of [-1, -2.4]) box(g, [1.2, .04, .14], flat('#ffffff'), [x, 2.9, F + z], { noInk: true }); lights(g, -3.3, 3.3, 2.86, F + .4); const c = parked(g, '#f3f5f7'); c.position.set(-2.1, .1, F - 2.4); c.rotation.y = .7;
-  pine(g, -1.55, F + .8, 1, true); pine(g, 1.6, F + .8, 1.1, true); return g;
+export function front() { // the showroom from the road. g.open(0..1)
+  const g = set(), F = -2.9, frame = '#dcdad6', steel = '#a9b2b8'; box(g, [40, .1, 40], '#cbbfb2', [0, -.05, 0]); for (let i = -9; i < 10; i++) { box(g, [.012, .006, 12], '#b5a899', [i * .55, .003, 1], { noInk: true }); box(g, [12, .006, .012], '#b5a899', [0, .003, i * .55], { noInk: true }); }
+  add(g, new THREE.PlaneGeometry(40, 30), flat('#fff', { map: paint(16, 512, c => { const q = c.createLinearGradient(0, 0, 0, 512); q.addColorStop(0, '#4f9fe0'); q.addColorStop(.75, '#bfe2f5'); c.fillStyle = q; c.fillRect(0, 0, 16, 512); }) }), [0, 8, -16], { noInk: true });
+  box(g, [6.6, .12, 4.6], '#26272b', [0, .0, F - 2]); box(g, [6.6, 3.4, .1], '#efe6d6', [0, 1.7, F - 4]); box(g, [6.6, .1, 4.4], '#f4f1ea', [0, 3.32, F - 2.1]); downlights(g, 3.26, [-2.6, -1.6, -.6, .6, 1.6, 2.6], [F - .8, F - 1.8, F - 2.8]);
+  box(g, [6.8, .34, 4.6], frame, [0, 3.5, F - 2]); box(g, [6.9, .98, .5], BRONZE, [0, 4.15, F + .15]); quad(g, 6.86, .94, paint(2058, 282, waves), [0, 4.15, F + .405]); quad(g, 2.9, .42, BRAND, [-1.12, 4.18, F + .42]); quad(g, 1.75, .24, NAME, [1.5, 4.14, F + .42]);
+  for (const x of [-3.2, 3.2]) box(g, [.3, 3.4, .4], frame, [x, 1.7, F]); for (const x of [-2.12, 2.12]) { add(g, new THREE.PlaneGeometry(1.9, 3.3), flat('#a9dbe2', { transparent: true, opacity: .25 }), [x, 1.66, F + .02], { noInk: true }); for (const u of [-.32, .32]) box(g, [.02, 3.3, .03], steel, [x + u, 1.66, F + .03]); box(g, [1.9, .02, .03], steel, [x, 2.35, F + .03]); }
+  for (const s of [-1, 1]) box(g, [.24, 2.7, .55], BRONZE, [s * 1.12, 1.35, F + .12]); box(g, [2.48, .5, .55], BRONZE, [0, 2.95, F + .12]); quad(g, 1.9, .275, BRAND, [0, 2.95, F + .405]); // the bronze entrance
+  box(g, [2.3, 2.5, .1], BRONZE, [0, 1.3, F - 3.4]); box(g, [1.5, .85, .5], '#ffffff', [0, .48, F - 2.8]);
+  g.doors = [-1, 1].map(s => { const d = group(g); d.position.set(s * .98, 0, F); for (const y of [.06, 2.62]) box(d, [.94, .07, .05], steel, [-s * .47, y, 0]); box(d, [.03, 1.1, .06], '#eef1f3', [-s * .86, 1.25, .05]); add(d, new THREE.PlaneGeometry(.94, 2.56), flat('#bfe6ea', { transparent: true, opacity: .32 }), [-s * .47, 1.34, .01], { noInk: true }); return d; }); g.open = k => g.doors.forEach((d, i) => d.rotation.y = (i ? -1 : 1) * 1.4 * k);
+  lights(g, -3.2, 3.2, 3.6, F + .45); const l = creta(g, '#f3f5f7', true); l.position.set(-2.3, .06, F - 2.2); l.rotation.y = .55; const r = creta(g, '#6f7681', true); r.position.set(2.4, .06, F - 2.2); r.rotation.y = -.55;
+  plant(g, -1.62, F + .75, 1.05); plant(g, 1.62, F + .75, 1.05); pine(g, -2.5, F + .9, 1.1, true); pine(g, 2.5, F + .9, 1.1, true); return g;
 }

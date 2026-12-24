@@ -1,6 +1,6 @@
 # Roz Paanch Baje (Dee Emm Hyundai, Christmas 2026)
 
-Script approved by the user on 24 Dec 2026. Voice and pictures: waiting for the user's yes.
+Script and voice approved by the user on 24 Dec 2026. The user then asked for the look of a real Hyundai showroom and a Creta; that look is waiting for their yes.
 
 - **Stakes and question:** a retired man sits in the passenger seat of the same showroom car every day at five. Why, and why is he missing on 24 December?
 - **Twist:** he is practising to be the passenger. His wife has just got her licence.
@@ -22,6 +22,8 @@ Script approved by the user on 24 Dec 2026. Voice and pictures: waiting for the 
 | 56.5-61.3 | Gaadi abhi showroom se nikli bhi nahi thi. Sharma ji bole, "Thoda dheere chalao." |
 | 62.0-69.2 | Is Christmas, chaabi unhe do, jinhone hamesha saath diya. Dee Emm Hyundai ki taraf se, Merry Christmas! |
 
-**End card:** Test drive book kijiye · 97736 47900 · Sector 14 | Sector 18 | Sector 49 | Daulatabad · "Cartoon car. Asli gaadi alag dikhti hai."
+**End card:** Test drive book kijiye · 97736 47900 · Sector 14 | Sector 18 | Sector 49 | Daulatabad · "Cartoon drawing. Asli Creta alag dikhti hai."
+
+**Look:** showroom from the dealer's own photos (deeemmhyundai.com/img/showrooms): bronze board with the white Hyundai logo and name, tall glass, bronze entrance, white desk, plants. Car: a cartoon Creta in Fiery Red (a colour on hyundai.com/in, 24 Dec 2026), with the Hyundai badge and a CRETA display plate, drawn from the hyundai.com/in gallery.
 
 **Facts used:** phone from `statics/clients.json`; the four showrooms from the client's notice of 17 Dec 2026 (Sikanderpur closed), and the user said on 24 Dec that four are live. Not confirmed by the client yet: test drives on 25 December.
