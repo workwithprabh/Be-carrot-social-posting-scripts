@@ -15,10 +15,10 @@ show = gate(0, v(15.26)) + gate(v(36.36), v(52)); road = gate(v(52), v(54.61)); 
 fx += .009 * noise(60, 220) + .007 * noise(280, 1100) * show + .012 * noise(80, 500) * gate(v(32.15), v(36.36)) + .03 * noise(50, 180) * road + .012 * noise(300, 1200) * road + .014 * noise(50, 180) * ride
 # people and things
 for x in (.1, 2.7, 13.0, 14.0, 25.7, 30.2, 41.95): paper(v(x))
-for x in (*np.arange(36.6, 38.6, .18), *np.arange(49.5, 50.6, .16)): step(v(x), .05)
+for x in (*np.arange(36.5, 39.2, .18), *np.arange(49.5, 50.6, .16)): step(v(x), .05)
 for x in (17.0, 18.85): put(hiss(.18, 600, 5000, 18), v(x) - .05, .09)  # the season changes
 n = np.arange(int(SR * 1.0)) / SR; put(band(rng.standard_normal(len(n)), 150, 1200) * np.sin(np.pi * n) ** 2, v(23.1), .16)  # the bag slides out
-clack(v(24.6), .09); thud(v(25.02), .2); thud(v(41.6), .22)  # the bag opens; Dadi sits down
+clack(v(24.6), .09); thud(v(25.02), .2); thud(v(41.05), .22)  # the bag opens; Dadi sits down
 for i in range(5): put(tone(587 * 2 ** (i * 2 / 12), .22, 16, (1, .2)), v(42.3) + .36 * i, .06)  # one to five
 clack(v(44.28), .1); put(tone(1175, .8, 5, (1, .3)), v(44.28), .1)  # six
 for d, k in ((0, 1), (.09, .7)): put(hiss(.05, 1500, 9000, 70), v(51.15) + d, .22 * k)  # the camera

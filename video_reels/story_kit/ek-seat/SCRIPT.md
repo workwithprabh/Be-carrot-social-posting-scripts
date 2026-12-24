@@ -1,7 +1,7 @@
 # Ek Seat (Dee Emm Mahindra, Christmas 2026), dealer version
 
 - **Why:** the client asked for a more dealer-centric film (24 Dec 2026). The first version (Kabir writes to Santa) is in git at the commit "Ek Seat: hand on Kabir's shoulder instead of a raised thumb".
-- **Script:** approved by the user, 24 Dec 2026. **Voice:** recorded, waiting for a yes. **Film:** drawn, not rendered yet. Nothing posted.
+- **Script:** approved by the user, 24 Dec 2026. **Voice:** approved, 24 Dec 2026. **Film:** made, waiting for the user's yes. Nothing posted.
 - **Story:** made up, not a real customer. Last year Kabir asked Santa for a seat for Dadi; this year he asks Dee Emm Mahindra.
 - **Voice take:** ElevenLabs "Viraj - Rich, Confident and Expressive" `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`, 410 credits, 57.7 s (`voice.mp3`; `voice-listen.mp3` is the same take, louder).
 - **Facts:** Scorpio-N and XUV 7XO have 6 or 7 seats (checked for reel DEM-2612-07). Phone 95995 58379 (`captions/STYLE.md`). Six showrooms (`statics/clients.json`). No price, offer or delivery promise.
@@ -21,5 +21,5 @@
 | 25 December. Showroom ke bahar nayi gaadi ki pehli photo. Is baar photo mein Dadi bhi thi. | Kabir brings Dadi into the photo under the Mahindra board |
 | Is Christmas, sabko saath le jaana. Dee Emm Mahindra ki taraf se, Merry Christmas! | The trip and the end card; then the letter taped to Dadi's seat |
 
-**End card:** Scorpio-N | XUV 7XO, 6 aur 7 seater SUVs, Comment SEAT, 95995 58379, Gurgaon mein 6 showrooms
-("Comment SEAT" only if the team can reply the same day; otherwise "Test drive book kijiye".)
+**End card:** Scorpio-N | XUV 7XO, 6 aur 7 seater SUVs, Test drive book kijiye, 95995 58379, Gurgaon mein 6 showrooms
+("Comment SEAT" was dropped because nobody confirmed that the team can reply on Christmas Day.)
