@@ -23,7 +23,7 @@
 ## Sources and rules
 
 - Numbers: `captions/STYLE.md` and the end card of the client's own reels.
-- Building and workshop: drawn after the client's reels AM-2611-06 and AM-2611-07. Logo: the client's file in Drive, turned white (`logo.png`).
+- Building and workshop: drawn after the client's reels "Arav Mahindra Nov Reel 5" and "Nov Reel 6" in Drive. Logo: the client's file in Drive, turned white (`logo.png`).
 - The story is made up. The SUV has no badge, model name or plate. Raju is parked when he uses the phone; seat belts on.
 - User: "Make it around personal vehicle only not around CV" (24 Dec 2026), so no pickup.
 

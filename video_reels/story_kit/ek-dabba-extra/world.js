@@ -1,5 +1,5 @@
 // "Ek Dabba Extra" (Mahindra Arav, Christmas 2026): people, the service centre, the SUV and the boxes.
-// The building and the workshop follow the client's own reels (AM-2611-06, AM-2611-07); the board carries the dealer's own logo. The SUV is a cartoon: no badge, no model name, no plate.
+// The building and the workshop follow the client's own reels ("Arav Mahindra Nov Reel 5" and "Nov Reel 6" in Drive); the board carries the dealer's own logo. The SUV is a cartoon: no badge, no model name, no plate.
 import { THREE, HAIR, toon, flat, add, box, ball, cyl, limb, paint } from '../kit.js';
 import { P2, set, group, quad, put } from '../look.js';
 import { RED, INK, curls, kid, pine, suv, seat, jak, pen, say } from '../ek-seat/world.js';
