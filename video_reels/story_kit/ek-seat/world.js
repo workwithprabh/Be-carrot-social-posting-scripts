@@ -5,11 +5,11 @@ const load = async (name, file) => document.fonts.add(await new FontFace(name, `
 await Promise.all([load('Anton', 'anton/files/anton-latin-400-normal.woff2'), load('Gochi', 'gochi-hand/files/gochi-hand-latin-400-normal.woff2')]);
 const picture = async f => { const i = new Image(); i.src = 'ek-seat/' + f; await i.decode(); return i; }, [MARK, WORD] = await Promise.all(['mark.png', 'word.png'].map(picture)); // cut from the dealer's own logo
 export const RED = '#e31837', INK = '#17181c';
-const jak = n => `800 ${n}px Jakarta`, pen = n => `${n}px Gochi`;
-const say = (c, s, x, y, font, color = INK, align = 'center') => { c.font = font; c.fillStyle = color; c.textAlign = align; c.fillText(s, x, y); };
+export const jak = n => `800 ${n}px Jakarta`, pen = n => `${n}px Gochi`;
+export const say = (c, s, x, y, font, color = INK, align = 'center') => { c.font = font; c.fillStyle = color; c.textAlign = align; c.fillText(s, x, y); };
 
 /* ---------- people ---------- */
-const curls = (p, hair, list) => list.forEach(([x, y, z, r]) => ball(p.head, r, hair, [x, y, z], { id: HAIR }));
+export const curls = (p, hair, list) => list.forEach(([x, y, z, r]) => ball(p.head, r, hair, [x, y, z], { id: HAIR }));
 export const kid = (g, { top, hair = '#1f1a1b', girl, skin = '#c98e62' }) => { // about 1.15 m tall
   const p = put(g, { skin, top, legs: '#4a5168', hair, shoe: '#e8e6e0', eyes: 1.42 }); p.g.scale.setScalar(.7);
   curls(p, hair, [[-.1, .23, .03, .075], [0, .265, .04, .085], [.1, .235, .02, .072], [0, .28, -.07, .1]]);
@@ -50,20 +50,20 @@ export const bag = g => { // Dadi's bag. b.open(0..1)
   b.open = k => { lid.rotation.x = -1.9 * k; inside.visible = k > .03; }; b.open(0); return b;
 };
 export const suitcase = (g, x, z, c, h = .6) => { const s = group(g); s.position.set(x, 0, z); box(s, [.4, h, .22], c, [0, h / 2 + .04, 0]); for (const y of [.3, .7]) box(s, [.41, .02, .23], INK, [0, h * y + .04, 0]); limb(s, [-.07, h + .12, 0], [.07, h + .12, 0], .012, INK); return s; };
-const pine = (g, x, z, k = 1, lit) => { const t = group(g); t.position.set(x, 0, z); t.scale.setScalar(k); cyl(t, .06, .08, .3, '#7a5637', [0, .15, 0]); for (let i = 0; i < 3; i++) add(t, new THREE.ConeGeometry(.52 - i * .13, .62, 24), '#2f7a4c', [0, .55 + i * .36, 0]);
+export const pine = (g, x, z, k = 1, lit) => { const t = group(g); t.position.set(x, 0, z); t.scale.setScalar(k); cyl(t, .06, .08, .3, '#7a5637', [0, .15, 0]); for (let i = 0; i < 3; i++) add(t, new THREE.ConeGeometry(.52 - i * .13, .62, 24), '#2f7a4c', [0, .55 + i * .36, 0]);
   if (lit) { for (let i = 0; i < 14; i++) { const a = i * 2.4, h = .36 + (i % 7) * .15, r = .5 - (h - .3) * .33; ball(t, .042, flat(['#ffc527', '#ff5a4a', '#fff8e6'][i % 3]), [r * Math.cos(a), h, r * Math.sin(a)], { noInk: true }); } ball(t, .08, flat('#ffc527'), [0, 1.62, 0]); } return t; };
 const bulbs = (g, x0, x1, y, z) => { for (let i = 0, n = Math.round((x1 - x0) / .3); i <= n; i++) ball(g, .05, flat(['#ffc527', '#ff5a4a', '#7fe0a0', '#fff8e6'][i % 4]), [x0 + i * .3, y - .1 * Math.abs(Math.sin(i * .785)), z], { noInk: true }); };
 
 /* ---------- cars. Facing +z; people sit inside when `clear` is on ---------- */
-const slab = (p, pts, w, mat) => { // a side outline [z, y] pulled across the width, with soft edges
+export const slab = (p, pts, w, mat) => { // a side outline [z, y] pulled across the width, with soft edges
   const b = .05, geo = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([z, h]) => new THREE.Vector2(z, h))), { depth: w - 2 * b, bevelThickness: b, bevelSize: b, bevelSegments: 4 });
   geo.translate(0, 0, -(w - 2 * b) / 2); return add(p, geo, mat, [0, 0, 0], { rot: [0, -P2, 0] });
 };
-const pane = (p, pts, x) => add(p, new THREE.ShapeGeometry(new THREE.Shape(pts.map(([z, h]) => new THREE.Vector2(z, h)))), toon('#2b3a4a', { side: THREE.DoubleSide }), [x, 0, 0], { rot: [0, -P2, 0] });
-const DARK = '#23252b';
-function trim(c, { w, wheels, r, doors, belt, front, back, lamp }) { // wheels, doors, lights
+export const pane = (p, pts, x) => add(p, new THREE.ShapeGeometry(new THREE.Shape(pts.map(([z, h]) => new THREE.Vector2(z, h)))), toon('#2b3a4a', { side: THREE.DoubleSide }), [x, 0, 0], { rot: [0, -P2, 0] });
+export const DARK = '#23252b';
+export function trim(c, { w, wheels, r, doors, belt, front, back, lamp, seam = '#55202a' }) { // wheels, doors, lights
   for (const s of [-1, 1]) {
-    for (const z of doors) { box(c, [.012, .5, .014], '#55202a', [s * (w / 2 + .006), belt - .28, z], { noInk: true }); box(c, [.03, .035, .17], DARK, [s * (w / 2 + .015), belt - .1, z - .14]); }
+    for (const z of doors) { box(c, [.012, .5, .014], seam, [s * (w / 2 + .006), belt - .28, z], { noInk: true }); box(c, [.03, .035, .17], DARK, [s * (w / 2 + .015), belt - .1, z - .14]); }
     for (const z of wheels) { const o = { rot: [0, 0, P2] }, x = w / 2; cyl(c, r * 1.2, r * 1.2, .05, DARK, [s * (x - .01), r * 1.2, z], o); cyl(c, r, r, .2, '#1a1b1f', [s * (x - .05), r, z], o); cyl(c, r * .62, r * .62, .03, '#c9ced6', [s * (x + .06), r, z], o); cyl(c, r * .19, r * .19, .04, '#6b7078', [s * (x + .065), r, z], o); }
     box(c, [.36, .15, .06], flat('#fff6dc'), [s * (w / 2 - .26), lamp, front]); box(c, [.13, .3, .06], '#8e1420', [s * (w / 2 - .13), lamp + .08, back]);
   }
@@ -116,7 +116,7 @@ export function bedroom() {
 }
 
 /* ---------- inside the new SUV ---------- */
-const seat = (g, x, z, yaw = 0) => { const s = group(g); s.position.set(x, 0, z); s.rotation.y = yaw; const c = '#54596a'; add(s, new THREE.CapsuleGeometry(.12, .62, 8, 20), c, [0, .86, 0], { scale: [2.35, 1, .7] }); box(s, [.52, .16, .5], c, [0, .42, .26]); add(s, new THREE.CapsuleGeometry(.075, .16, 8, 16), c, [0, 1.42, -.01], { rot: [0, 0, P2], scale: [1.2, 1, .8] }); for (const k of [-1, 1]) limb(s, [k * .07, 1.26, 0], [k * .07, 1.38, 0], .012, '#c9ced6'); return s; };
+export const seat = (g, x, z, yaw = 0) => { const s = group(g); s.position.set(x, 0, z); s.rotation.y = yaw; const c = '#54596a'; add(s, new THREE.CapsuleGeometry(.12, .62, 8, 20), c, [0, .86, 0], { scale: [2.35, 1, .7] }); box(s, [.52, .16, .5], c, [0, .42, .26]); add(s, new THREE.CapsuleGeometry(.075, .16, 8, 16), c, [0, 1.42, -.01], { rot: [0, 0, P2], scale: [1.2, 1, .8] }); for (const k of [-1, 1]) limb(s, [k * .07, 1.26, 0], [k * .07, 1.38, 0], .012, '#c9ced6'); return s; };
 export function cabin() { // looking back at Dadi's seat
   const g = set(), trimc = '#3b3f4b'; add(g, new THREE.PlaneGeometry(9, 6), flat('#fff', { map: paint(16, 256, c => { const q = c.createLinearGradient(0, 0, 0, 256); q.addColorStop(0, '#8fb2dc'); q.addColorStop(.75, '#ffd3a1'); q.addColorStop(1, '#ffbf85'); c.fillStyle = q; c.fillRect(0, 0, 16, 256); }) }), [0, 1.6, -2.4], { noInk: true });
   box(g, [2.4, .14, 3], '#d9d4ca', [0, 2.0, -.2]); box(g, [2.4, .95, .1], trimc, [0, .5, -.75]); for (const s of [-1, 1]) { box(g, [.08, .98, 3], trimc, [s * .88, .5, 0]); limb(g, [s * .86, .98, -.75], [s * .8, 1.95, -.55], .05, '#c4202f'); limb(g, [s * .88, .98, .5], [s * .84, 1.95, .45], .05, '#c4202f'); }
