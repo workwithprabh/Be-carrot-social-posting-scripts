@@ -1,13 +1,14 @@
 // "Ek Seat": film for Dee Emm Mahindra, Christmas 2026, the dealer version (client, 24 Dec): Kabir writes to Dee Emm Mahindra. Mostly seen through Papa's eyes; the first picture is through Kabir's.
 // t = seconds in the film. v(x) turns seconds in the recorded take into film seconds: the voice starts at .3 s, and gaps.js lists the pauses [second in the take, seconds] added for scene changes and the end card. sound.py reads the same list.
-import LIPS from './lips.js';
+import LIPS, { PAPA as LIPS2 } from './lips.js';
 import GAPS from './gaps.js';
 import { clamp, ramp, flat, limb, ball } from '../kit.js';
 import { film, cam, me, mine, gaze, mix, mix3, wave, V, P2, group, put, quad, DAY, HOME, NIGHT, MORNING } from '../look.js';
 import { papa, mummy } from '../do-tiffin/world.js';
 import { RED, kid, dadi, advisor, LETTER, OLD, FAMILY, paper, bag, suv, hatch, inside, street, hills, doorway, bedroom, rear, showroom, floor } from './world.js';
-const v = x => GAPS.reduce((s, [at, d]) => s + (x > at ? d : 0), x + .3), take = t => GAPS.reduce((x, [at, d]) => x > at ? Math.max(at, x - d) : x, t - .3), END = v(57.73) + 2.2;
-const lips = t => { const i = Math.max(0, take(t) * 30), a = +(LIPS[Math.floor(i)] || 0), b = +(LIPS[Math.floor(i) + 1] || 0); return mix(a, b, i % 1) / 9; };
+const v = x => GAPS.reduce((s, [at, d]) => s + (x > at ? d : 0), x + .3), take = t => GAPS.reduce((x, [at, d]) => x > at ? Math.max(at, x - d) : x, t - .3), END = v(57.73) + 1.9;
+const T2 = v(36.25) + 1.65; // voice-papa.mp3 (the user's story gap: Papa must be seen to understand) starts here, inside the long pause; sound.py uses the same second
+const open = (s, i) => mix(+(s[Math.floor(i)] || 0), +(s[Math.floor(i) + 1] || 0), i % 1) / 9, lips = t => open(LIPS, Math.max(0, take(t) * 30)), lips2 = t => t > T2 ? open(LIPS2, (t - T2) * 30) : 0;
 const said = (t, a, b) => t > v(a) && t < v(b) ? lips(t) : 0, on = (t, a, b = a + .5) => ramp(t, v(a), v(b)), wink = (t, k = 0) => (t + k * 1.3) % 3.1 < .13;
 const place = (m, pos, rot = [0, 0, 0]) => { m.visible = true; m.position.set(...pos); m.rotation.set(...rot); };
 
@@ -27,12 +28,12 @@ const PAPA = { top: '#4a6fa5' };
 const S = showroom(), car = suv(S); car.position.set(-.5, 0, -.75); car.rotation.y = .62;
 function letter(t) { car.visible = true; photoCar.visible = false; crowd.forEach(p => p.g.visible = false); show(t, NEW, { down: on(t, 2.05, 2.5), who: boyHands }); } // Kabir's own hands; behind the letter, the showroom
 const F = floor(), fa = advisor(F), fk = kabir(F), fn = paper(F, LETTER, .3);
-function ask(t) { // Papa says five. Kabir looks up at him
+function ask(t) { fp.g.visible = false; // Papa says five. Kabir looks up at him
   const says = said(t, 8.6, 10.5), five = on(t, 11.3, 11.7); fn.visible = false; use({ l: [.24, -.8, 0], r: [-.24, -.8, 0] });
   fa.pose({ at: [-.18, 0, -1.0], yaw: .08, look: [mix(0, .1, five), mix(.05, 0, five)], brow: .5 + .3 * on(t, 8.6), talk: says, mood: says > .05 ? undefined : 'smile', shut: wink(t), head: [.02, 0, .05 * wave(t * 1.4)], l: [mix(.27, .2, on(t, 8.5, 8.9)), mix(.8, 1.12, on(t, 8.5, 8.9)), .3], r: [-.2, 1.0, .28] });
   fk.pose({ at: [.53, 0, -.62], yaw: -.15, look: [-.25 * (1 - five), mix(.3, .75, five)], brow: mix(.3, 1, five), mood: five > .4 ? 'sad' : 'smile', shut: wink(t, 1), head: [-.12 - .06 * five, 0, 0], l: [.13, .96, .27], r: [-.13, .96, .27] });
 }
-function give(t) { // the letter goes to the adviser, and Papa doesn't notice
+function give(t) { fp.g.visible = false; // the letter goes to the adviser, and Papa doesn't notice
   const k = on(t, 13.0, 13.9), read = on(t, 14.2, 14.7), knows = ramp(t, v(15.39) + .3, v(15.39) + .7), nod = knows * wave((t - v(15.39)) * 7); use({ l: [.24, -.8, 0], r: [-.24, -.8, 0] });
   fk.pose({ at: [.4, 0, -.7], yaw: -1.0, look: [0, .7], brow: .7, mood: 'smile', shut: wink(t, 1), head: [-.2, 0, 0], l: [mix(.13, .1, k), mix(.96, 1.16, k), mix(.27, .42, k)], r: [mix(-.13, -.1, k), mix(.96, 1.16, k), mix(.27, .42, k)] });
   fa.pose({ at: [-.35, 0, -.95], yaw: .62, lean: .16 * k, look: [.1, mix(mix(-.5, -.7, read), -.35, knows)], brow: mix(.4, 1, read), mood: 'smile', shut: wink(t), head: [.22 - .06 * knows + .07 * nod, 0, .06 * read], l: [.27, .8, .12], r: mix3([-.27, .8, .12], [-.13, 1.02, .42], k) });
@@ -43,15 +44,16 @@ function give(t) { // the letter goes to the adviser, and Papa doesn't notice
 const DOOR = doorway(), od = [undefined, '#c2415a', '#7a5a68'].map(shawl => dadi(DOOR, { shawl }));
 const dk = kabir(DOOR), dl = paper(DOOR, OLD, .3);
 const door = n => t => {
-  const says = said(t, 17.9, 20.6), rub = on(t, 18.95, 19.4), alone = ramp(t, v(20.7) + .1, v(20.7) + .5), d = od[n]; dk.g.visible = dl.visible = false; DOOR.season(n); od.forEach(o => o.g.visible = o === d); use({ l: [.24, -.75, 0], r: [-.24, -.75, 0] });
+  const says = said(t, 17.9, 20.6), rub = on(t, 18.95, 19.4), alone = ramp(t, v(20.7) + .1, v(20.7) + .5), d = od[n]; dk.g.visible = dl.visible = dp.g.visible = false; DOOR.season(n); od.forEach(o => o.g.visible = o === d); use({ l: [.24, -.75, 0], r: [-.24, -.75, 0] });
   d.pose({ at: [0, 0, -.72], look: [.1 * wave(t), mix(.1, -.35, rub)], brow: .6, talk: says, mood: says > .05 ? undefined : alone > .4 ? 'sad' : 'smile', shut: wink(t, n), head: [.05 + .12 * rub, 0, .05], lean: .16 * rub, l: [.27, .8, .14], r: n < 2 ? [-.33 + .05 * wave(t * 9), 1.36, .22] : mix3([-.33, 1.2, .22], [-.13, .66, .26], rub) });
 };
-const BRING = v(36.25) + 2.5; // no words: Papa has given the letter back to Dadi. She is coming too
-function bring(t) {
-  const s = t - BRING, up = ramp(s, 1.0, 1.5), come = ramp(s, .5, 1.5), reach = ramp(s, 2.1, 2.7), d = od[1]; DOOR.season(3); od.forEach(o => o.g.visible = o === d); OLD.redraw(1); use({ l: mix3([.24, -.8, 0], [.13, -.3, 0], reach), r: [-.24, -.8, 0] });
-  dk.pose({ at: [mix(1.4, .5, come), 0, -.35], yaw: mix(-P2, -.75, ramp(s, 1.2, 1.7)), step: .4 * wave(t * 10) * Math.min(1, 4 * come * (1 - come)), look: [-.2, .8], brow: .9, mood: 'smile', shut: wink(t, 1), head: [-.16, 0, 0], l: [.2, .84, .2], r: [-.2, .84, .2] });
-  d.pose({ at: [-.08, 0, mix(-.72, -.55, reach)], look: [mix(0, .2 * (1 - reach), up), mix(-.7, .1, up)], brow: 1, mood: s < 1.7 ? 'sad' : 'smile', cry: s > .5 && s < 2.4 ? (s - .5) * .5 + .01 : 0, shut: wink(t, 2), head: [mix(.22, .02, up), 0, .07 * reach], l: mix3([.13, .96, .3], [.36, .98, .26], reach), r: [-.13, .96, .3] });
-  place(dl, d.near(0, 1.03, .31), [-.12, 0, .05 * reach]);
+const NIGHT1 = T2 - .25, MEM = T2 + 3.6, NIGHT2 = T2 + 5.3, BRING = T2 + 6.95, dp = papa(DOOR, PAPA); dp.g.visible = false;
+function bring(t) { // next morning Papa holds her hand and says the line himself
+  const s = t - BRING, says = s > 1.1 && s < 3.7 ? lips2(t) : 0, reach = ramp(s, .3, .9), up = ramp(s, .9, 1.4), glad = ramp(s, 2.6, 3.0), d = od[1]; DOOR.season(3); od.forEach(o => o.g.visible = o === d); OLD.redraw(1); dl.visible = false;
+  const joined = [.02, .96, -.33];
+  d.pose({ at: [.38, 0, -.62], yaw: -.8, look: [-.1 * up, mix(-.7, .5, up)], brow: 1, mood: glad > .5 ? 'smile' : 'sad', cry: s > 1.7 ? (s - 1.7) * .5 + .01 : 0, shut: wink(t, 2), head: [mix(.2, -.1, up), 0, .06 * glad], l: [.13, .96, .3] }); d.hand('r', mix3([-.13, .9, .3], d.to(joined), reach));
+  dp.pose({ at: [-.47, 0, -.52], yaw: 1.05, lean: .06, look: [.05, -.35], brow: .8, talk: says, mood: says > .05 ? undefined : glad > .5 ? 'smile' : 'sad', shut: wink(t, 1), head: [.12 + .03 * wave(t * 2), 0, .05], r: [-.27, .8, .14] }); dp.hand('l', mix3([.27, .8, .14], dp.to([-.03, .995, -.285]), reach));
+  dk.pose({ at: [-.08, 0, -1.1], yaw: 0, look: [-.35, .75], brow: .9, mood: 'smile', shut: wink(t), head: [-.16, 0, 0], l: [.13, .96, .27], r: [-.13, .96, .27] });
 }
 
 /* ---------- night: the bag, last year's letter ---------- */
@@ -59,12 +61,25 @@ const B = bedroom(), bd = dadi(B, { glasses: false }), BAG = bag(B);
 bd.g.children.forEach(m => m.visible = m === bd.head); // the rest of her is under the blanket
 bd.head.children.filter(m => m.material.color.getHexString() === 'fbfbf4').forEach(m => m.visible = false); for (const s of [-1, 1]) limb(bd.head, [s * .035, .005, .176], [s * .105, .015, .16], .007, '#3a2a22'); // closed eyes
 const asleep = t => { bd.g.visible = true; bd.g.position.set(.78, .86, -.86); bd.g.rotation.set(0, 0, P2); bd.look(0, 0); bd.brow(.1); bd.shut(true); bd.mood('smile'); bd.head.rotation.set(.05, .1, .12 + .012 * wave(t * 1.8)); };
-function find(t) { // medicine on the table, something under the bed
+function find(t) { bp.g.visible = bl.visible = false; // medicine on the table, something under the bed
   asleep(t); const pull = on(t, 23.1, 24.1), open = on(t, 24.62, 25.05), z = mix(-1.0, .02, pull), reach = on(t, 22.7, 23.1); place(BAG, [.1, 0, z]); BAG.open(open);
   if (t > v(22.65)) { const top = mix(.2, .36, open), far = mix(.18, -.32, open) + z; grab([.1 + .2, top - .5 * (1 - reach), Math.max(far, z - .1)], [.1 - .2, top - .5 * (1 - reach), Math.max(far, z - .1)]); } else use({ l: [.24, -.8, 0], r: mix3([-.24, -.8, 0], [-.12, -.3, 0], on(t, 20.8, 21.2) * (1 - on(t, 22.2, 22.6))) });
 }
-function old(t) { // December 2025
+function old(t) { bp.g.visible = bl.visible = false; // December 2025
   asleep(t); place(BAG, [.1, 0, .02]); BAG.open(1); OLD.redraw(on(t, 28.1, 28.8)); show(t, LAST, { down: 1 - ramp(t, v(25.44) + .1, v(25.44) + .75) + 1.3 * on(t, 30.15, 30.6) });
+}
+
+/* ---------- Papa understands: the letter on her bed, "Paanch" in the showroom, and his mother asleep beside him ---------- */
+const bp = papa(B, PAPA), bl = paper(B, OLD, .3), fp = papa(F, PAPA); bp.g.visible = bl.visible = fp.g.visible = false;
+const sorry = late => t => {
+  const s = t - (late ? NIGHT2 : NIGHT1), turn = late ? ramp(s, .1, .6) : 0; asleep(t); BAG.visible = true; place(BAG, [.62, 0, -.1]); BAG.open(1); OLD.redraw(1);
+  bp.pose({ sit: 1, at: [.05, .14, -.42], yaw: mix(-.12, -.7, turn), look: [mix(0, -.4, turn), mix(-.75, -.6, turn)], brow: 1, mood: 'sad', shut: wink(t, 1), head: [mix(.2, .16, turn), mix(0, -.3, turn), .03 * wave(t)], l: [.13, 1.02 - .12 * turn, .36], r: [-.13, 1.02 - .12 * turn, .36] });
+  place(bl, bp.near(0, 1.09 - .12 * turn, .42), [-.3 - .2 * turn, bp.g.rotation.y, 0]);
+};
+function memory(t) { // that afternoon: "Paanch", and Kabir's face
+  const s = t - MEM; fa.g.visible = fn.visible = false; const says = s > .3 && s < .95 ? lips2(t) : 0;
+  fp.pose({ at: [-.2, 0, -1.0], yaw: .1, look: [0, .05], brow: .5, talk: says, mood: says > .05 ? undefined : 'smile', head: [.03 + .06 * wave(s * 5) * (1 - ramp(s, .8, 1.2)), 0, 0], l: [.27, .8, .14], r: [-.2, 1.12, .32] });
+  fk.pose({ at: [.42, 0, -.75], yaw: -.35, look: [-.3, .8], brow: 1, mood: 'sad', shut: wink(t), head: [-.16, 0, 0], l: [.13, .96, .27], r: [-.13, .96, .27] });
 }
 
 /* ---------- why she hid it: five seats, six people ---------- */
@@ -115,7 +130,7 @@ const zd = dadi(Z, { shawl: '#c2415a' }), zk = kabir(Z), zb = didi(Z, 0); sitDad
 function wish(t) { OLD.redraw(1); zd.pose({ sit: 1, at: [-.02, .16, -.3], yaw: Math.PI, look: [0, 0] , head: [0, .1 * wave(t), 0]}); zk.pose({ sit: 1, at: [.62, .5, -.3], yaw: Math.PI, look: [0, 0], head: [0, .3, 0] }); zb.pose({ sit: 1, at: [-.66, .5, -.3], yaw: Math.PI, look: [0, 0], head: [0, -.3, 0] }); }
 
 /* ---------- shots, words, cards ---------- */
-const OFFICE2 = [1.04, 1.04, 1.02, '#fff3e0', 1.7, 1.8], DAWN = [1.05, 1.04, 1.02, '#ffd29a', 2, 1.6], CLEAR = [1.08, 1.04, 1.02, '#fff0d6', 2.1, 1.8], LAMP = [.95, 1.05, 1.02, '#ffd08a', 1.7, 1.35], c = (...a) => a;
+const OFFICE2 = [1.04, 1.04, 1.02, '#fff3e0', 1.7, 1.8], DAWN = [1.05, 1.04, 1.02, '#ffd29a', 2, 1.6], CLEAR = [1.08, 1.04, 1.02, '#fff0d6', 2.1, 1.8], PAST = [.45, 1.04, 1.04, '#fff3e0', 1.7, 1.8], LAMP = [.95, 1.05, 1.02, '#ffd08a', 1.7, 1.35], c = (...a) => a;
 const slow = t => mix3(c(0, 1.55, 2.0, 0, 1.3, -.8, 47), c(0, 1.55, 1.75, 0, 1.28, -.8, 46), ramp(t, v(15.3), v(20.8))), same = x => x;
 const SHOTS = [ // a shot starts a little before its first word, so that the picture is there first
   [0, S, letter, gaze(v, [[-.3, 0, 1.25, 9.2, 0, 1.95, -1, 50], [2.4, 0, 1.25, 9.0, 0, 1.95, -1, 48], [3.4, 0, 1.3, 9.0, 0, 2.35, -1, 47], [5.4, 0, 1.3, 8.8, 0, 2.45, -1, 45]]), 0, DAY],
@@ -127,7 +142,10 @@ const SHOTS = [ // a shot starts a little before its first word, so that the pic
   [v(20.98) - 1.0, B, find, gaze(v, [[20.5, .5, 1.6, 1.5, .7, .75, -.7, 58], [21.3, .8, 1.5, 1.1, 1.25, .68, -.6, 48], [22.0, .7, 1.45, 1.1, 1.0, .6, -.6, 50], [22.8, .1, 1.15, 1.25, .1, .22, -.3, 56], [24.2, .1, 1.2, 1.05, .1, .2, -.05, 54], [25.44, .1, 1.2, .82, .1, .2, -.03, 50]]), 0, LAMP, , .6],
   [v(25.44), B, old, gaze(same, [[v(25.44), .1, 1.2, .82, .1, .2, -.03, 50], [v(25.44) + .75, .1, 1.24, .95, .05, .55, -.4, 50], [v(30.0), .1, 1.24, .92, .05, .55, -.4, 47], [v(30.8), -.25, 1.3, .55, -.72, .72, -.9, 50], [v(32.3), -.3, 1.28, .4, -.76, .72, -.9, 46]]), 0, LAMP],
   [v(32.31) - .6, ST, five, c(0, 2.1, 9.2, 0, 1.35, -.5, 42), c(-.45, 1.9, 7.6, -.55, 1.3, 0, 42), DAWN, , .7],
-  [BRING, DOOR, bring, c(0, 1.5, 2.35, .08, 1.18, -.6, 48), c(0, 1.5, 2.1, .08, 1.2, -.6, 47), MORNING, , .6],
+  [NIGHT1, B, sorry(false), c(-.28, 1.5, 2.5, -.28, .84, -.6, 50), c(-.32, 1.45, 2.15, -.32, .85, -.6, 50), LAMP, , .5],
+  [MEM, F, memory, c(0, 1.5, 1.9, .03, 1.38, -1, 48), c(.02, 1.5, 1.75, .05, 1.36, -1, 47), PAST, , .4],
+  [NIGHT2, B, sorry(true), c(-.36, 1.42, 1.95, -.36, .86, -.6, 50), c(-.38, 1.4, 1.75, -.38, .86, -.6, 50), LAMP, , .4],
+  [BRING, DOOR, bring, c(0, 1.5, 2.45, 0, 1.12, -.6, 47), c(0, 1.5, 2.2, 0, 1.14, -.6, 46), MORNING, , .5],
   [v(36.53) - .5, S, arrive(false), c(0, 1.75, 10.0, 0, 1.1, -1, 46), c(0, 1.7, 9.3, 0, 1.15, -1, 46), DAY, , .5],
   [v(41.0), S, arrive(true), c(-.8, 1.6, 4.9, -.95, 1.15, -.8, 42), c(-.8, 1.6, 4.5, -.95, 1.17, -.8, 42), DAY, , .35],
   [v(41.92) + 1.0, F, count, c(0, 1.6, 2.45, 0, 1.6, -1.6, 52), c(0, 1.6, 2.35, 0, 1.64, -1.6, 51), OFFICE2, , .4],
@@ -142,7 +160,7 @@ const SUBS = [
   [30.26, 31.9, 'Dadi ne <b>chhupa di</b> thi.'], [32.26, 33.72, 'Taaki Papa ko<br><b>bura na lage</b>'], [33.76, 36.2, 'ki gaadi mein sirf<br><b>paanch seat</b> hain.'],
   [36.48, 39.15, 'Phir poori family<br><b>Dee Emm Mahindra</b><br>pahunchi.'], [39.32, 41.9, 'Advisor ne <b>sabse pehle</b><br>Dadi ko bithaya.'], [42.04, 44.2, 'Aur is baar Papa ne<br><b>sahi gina.</b>'], [44.28, 44.75, '<b>"Chhe."</b>'],
   [45.1, 46.45, '<b>25 December.</b>'], [46.48, 49.4, 'Showroom ke bahar nayi<br>gaadi ki <b>pehli photo.</b>'], [49.63, 51.95, 'Is baar photo mein<br><b>Dadi bhi thi.</b>'], [52.2, 54.5, 'Is Christmas, <b>sabko saath</b><br>le jaana.'],
-].map(([a, b, s]) => [a ? v(a) : 0, v(b), s]); // a start must come after the pause before its first word
+].map(([a, b, s]) => [a ? v(a) : 0, v(b), s]).concat([[0, 1.3, '<b>Tab Papa samjhe,</b>'], [1.42, 3.45, 'Kabir <b>ek seat</b> kyon<br>maang raha tha.'], [3.75, 5.2, '<b>"Paanch"</b><br>bolte waqt'], [5.4, 6.8, 'woh Maa ko<br><b>bhool gaye the.</b>'], [7.15, 7.95, 'Subah bole,'], [8.08, 10.6, '"Maa, <b>aapke bina</b><br>nayi gaadi nahi aayegi."']].map(([a, b, s]) => [T2 + a, T2 + b, s])); // a start must come after the pause before its first word
 const logo = '<img src="ek-seat/mark.png" style="width:180px"><br><img src="ek-seat/word.png" style="width:500px;margin:14px 0 6px">', $ = q => document.querySelector(q);
 document.head.insertAdjacentHTML('beforeend', `<style>#sub{color:#fff}#sub b{color:#fff;background:${RED};-webkit-text-stroke:0;padding:0 .16em .04em;border-radius:.14em;white-space:nowrap}
 #card{background:#0b0b0d;top:244px;padding:36px 40px 40px}#card h1{white-space:nowrap;font:400 84px/1.15 Anton;margin:0 0 6px}#card h2{background:${RED};color:#fff;font:400 84px/1.15 Anton;margin-top:24px}#card h3{font:800 58px Jakarta}#card small{display:block;margin-top:20px;font:700 30px Jakarta;color:#b9bdc6}
