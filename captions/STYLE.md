@@ -19,8 +19,8 @@ The longer shape below is still the order to follow; use only the parts that fit
 of short captions only in the future"):** about 50-60 words with the contact block, for every reel caption: hook line, at most 3 one-line facts, the comment call to action (or a share line), contact block, 5 hashtags.
 No set-up paragraph and no separate takeaway line. Examples: AM-2611-04 to AM-2611-07 (Captions tab).
 
-**Comment-for-reply call to action (user, 18 Nov 2026).** Boosts stay on engagement, which brings likes but almost no
-comments or profile visits, so reels that should bring enquiries (offers, EMI, pre-owned/Promise, stock lists, savings
+**Comment-for-reply call to action (user, 18 Nov 2026).** Boosts bring almost no comments
+whatever the goal, so reels that should bring enquiries (offers, EMI, pre-owned/Promise, stock lists, savings
 calculators) get one line asking for a keyword comment with a promised reply, placed just before the contact block,
 in the client's language and true to the reel: e.g. "Comment OFFER and we'll send you the offer on your model.",
 "Comment EMI aur hum aapke budget ka EMI plan DM karenge 👇". The team must reply to those comments (or DM) the same day.

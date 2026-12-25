@@ -1,16 +1,17 @@
 """Boost an Instagram reel as an ad (Instagram only, Advantage+ audience), following config/boost.json.
 
-Goals (--goal, default engagement; user, 15 Nov 2026: engagement for all boosts):
+Goals (--goal, default visits; user, 2 Dec 2026: profile visits from the next reel, to grow followers):
   visits      profile visits: OUTCOME_TRAFFIC, VISIT_INSTAGRAM_PROFILE, all of India (the client's `country`)
   engagement  likes, comments, shares, saves: OUTCOME_ENGAGEMENT, POST_ENGAGEMENT on the post itself, also all of India
-              (user, 15 Nov 2026)
+              (the default from 15 Nov to 2 Dec 2026; only when the user asks now)
 
 Usage:
-  python scripts/boost_reel.py plan   <CLIENT> <ig_media_id> [permalink] [--goal visits]   # what would be created
-  python scripts/boost_reel.py create <CLIENT> <ig_media_id> [permalink] [--goal visits]   # all PAUSED (no spend)
+  python scripts/boost_reel.py plan   <CLIENT> <ig_media_id> [permalink] [--goal engagement]   # what would be created
+  python scripts/boost_reel.py create <CLIENT> <ig_media_id> [permalink] [--goal engagement]   # all PAUSED (no spend)
   python scripts/boost_reel.py activate <campaign_id>              # campaign, ad set and ad; only after the user says yes
+  --hours 96 on plan/create AND activate: another duration when the user asks (budget stays daily_budget_inr a day)
   python scripts/boost_reel.py delete <campaign_id>                 # remove a test boost
-  python scripts/boost_reel.py results <campaign_id> ...            # read-only: spend, reach, visits, likes, comments
+  python scripts/boost_reel.py results <campaign_id> ...            # read-only: spend, reach, follows, visits, likes
 
 Budget: a lifetime budget of daily_budget_inr x hours/24 (per_reel_inr) over exactly `hours` hours, so the total can't
 exceed the rule. `activate` restarts the ad set's window at activation time so the boost runs the full `hours`.
@@ -83,7 +84,7 @@ def ig_and_page(client, media_id, permalink=None):
         return c['ig_user'], c['ig_username'], c.get('page_id'), permalink or f'https://www.instagram.com/{c["ig_username"]}/{media_id}', ''
 
 
-def plan(client, media_id, permalink=None, goal='engagement'):
+def plan(client, media_id, permalink=None, goal='visits'):
     act, r, why = pick_account(client)
     ig, user, page, link, cap = ig_and_page(client, media_id, permalink)
     start = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=10)
@@ -137,10 +138,13 @@ def _rest(p, name, camp):
 
 if __name__ == '__main__':
     args = sys.argv[1:]
-    goal = 'engagement'
+    goal = 'visits'
     if '--goal' in args:
         k = args.index('--goal'); goal = args[k + 1]; del args[k:k + 2]
         assert goal in ('visits', 'engagement'), goal
+    if '--hours' in args:   # user, 17 Dec 2026: a 4-day boost for one reel; config stays the default
+        k = args.index('--hours'); CFG['hours'] = int(args[k + 1]); del args[k:k + 2]
+        CFG['per_reel_inr'] = CFG['daily_budget_inr'] * CFG['hours'] // 24
     sys.argv = [sys.argv[0]] + args
     cmd = sys.argv[1]
     if cmd in ('plan', 'create'):
@@ -189,8 +193,14 @@ if __name__ == '__main__':
                            fields='spend,reach,impressions,frequency,cpm,actions,instagram_profile_visits,results,cost_per_result').get('data') or [{}]
                 i = ins[0]
                 acts = {a['action_type']: a['value'] for a in i.get('actions', [])}
+                try:   # asked for on its own, so results still print if Meta refuses the field
+                    f = (call('GET', f'{cid}/insights', date_preset='maximum', fields='instagram_profile_follow').get('data') or [{}])[0].get('instagram_profile_follow')
+                except RuntimeError:
+                    f = None   # not available: read the 'Instagram follows' column in Ads Manager
+                f = int(f) if isinstance(f, (int, str)) else None
                 print(json.dumps(dict(campaign=cid, name=c.get('name'), status=c.get('effective_status'),
                                       start=c.get('start_time'), stop=c.get('stop_time'), spend=i.get('spend'),
+                                      follows=f, cost_per_follow=round(float(i.get('spend') or 0) / f, 2) if f else None,
                                       reach=i.get('reach'), impressions=i.get('impressions'),
                                       frequency=i.get('frequency'), cpm=i.get('cpm'), profile_visits=i.get('instagram_profile_visits'),
                                       cost_per_visit=((i.get('cost_per_result') or [{}])[0].get('values') or [{}])[0].get('value'),
