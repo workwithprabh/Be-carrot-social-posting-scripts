@@ -2,7 +2,7 @@
 marked Approved in the sheet had already been posted by the team on 23 Oct, and was posted again).
 
 Usage: python scripts/check_reposts.py <CLIENT> <video.mp4> [<video.mp4> ...]
-  CLIENT is CH, DEH, MRH, AM, DEM or CB (ids and tokens as in config/boost.json and CLAUDE.md).
+  CLIENT is CH, DEH, MRH, AM, DEM or CB (ids as in config/boost.json).
 
 Compares frames of each local video with every video reel in the account's last 45 posts. A median frame difference
 below 15 means the same video (a repost: don't post it): on 17 Nov 2026 the same video scored 5-8 against its
@@ -21,7 +21,6 @@ import numpy as np
 
 GRAPH = 'https://graph.facebook.com/v24.0/'
 CFG = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'config', 'boost.json')))['clients']
-TOKENS = {'MRH': 'META_PAGE_TOKEN_MRH', 'DEM': 'META_PAGE_TOKEN_DEM'}
 
 
 def get(path, tok, **p):
@@ -42,7 +41,7 @@ def score(a, b):
 
 def main():
     client, videos = sys.argv[1], sys.argv[2:]
-    tok = os.environ[TOKENS.get(client, 'META_SYSTEM_USER_TOKEN')].strip()
+    tok = os.environ['META_SYSTEM_USER_TOKEN'].strip()
     ig = CFG[client]['ig_user']
     media = get(f'{ig}/media', tok, fields='id,timestamp,permalink,media_type,media_url,caption', limit=45).get('data', [])
     tmp = tempfile.mkdtemp()

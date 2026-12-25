@@ -210,28 +210,24 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
 
 ## Video handling
 
-Exports are 1080x1920 H.264 at about 45 Mbps and 95 MB to 1.3 GB, above Instagram's Reels limits. Download with
-`drive_folder.download`, then re-encode before upload:
+**Instagram takes the full-quality original (25 Dec 2026).** Pass `--drive-id <Drive file id>` to `publish_reel.py`:
+Instagram fetches the 1080p original from Drive itself. Don't shrink videos to 720p any more. Direct uploads from this
+session fail on Meta's side (`ProcessingFailedError`, whatever the size or resolution; some finish anyway by luck),
+which is why reels used to go up at 720p. Tested unpublished on AM, DEH, DEM, MRH and CB with 191-454 MB originals,
+including AM-2611-04 and the CB November reels that had failed. The file must stay shared "Anyone with the link".
+Facebook still needs a local copy in `--video`: download with `drive_folder.download`, then
 `ffmpeg -i in.mp4 -c:v libx264 -preset medium -crf 22 -maxrate 6M -bufsize 12M -pix_fmt yuv420p -c:a aac -b:a 160k -ar 48000 -movflags +faststart out.mp4`
-Keep the result small: uploads from the cloud session fail above a size that varies (a 61 MB file never
-finished on Instagram; 34 and 41 MB files went through in Oct, but on 11 Nov 2026 a 27 MB file failed twice with
-ProcessingFailedError while 17 MB went through). If Instagram fails, re-encode smaller with `-crf 25 -maxrate 3M
--bufsize 6M -b:a 128k` (about 15-20 MB for a 50 s reel) and retry. Car & Bike's Instagram rejected 1080p files of every size; a 720p
-encode (`-vf scale=720:1280 -r 30 -crf 28 -maxrate 1500k -bufsize 3000k -b:a 96k`, about 8 MB) went through for
-CB-2611-03 on 13 Nov 2026. CB-2611-02 still fails even at 720p (same settings), so that one is posted from the app.
-On 13 Nov 2026 1080p also failed for M R Hyundai and Arav Mahindra (15 MB, 8 MB) while Capital and Dee Emm
-Hyundai went through (but on 15 Nov 2026 Capital's 14 MB 1080p failed too and 720p at crf 28, 5 MB, went through): AM worked at 720p; MRH-2610-03 needed `-vf scale=720:1280,fps=30 -profile:v main -level 4.0
--crf 30 -maxrate 1200k -g 60 -ar 44100` (9 MB). If Instagram fails at 1080p, go straight to 720p (17 Nov 2026: all six clients posted at 720p crf 28; Dee Emm Hyundai's failed once and went through at crf 30, -maxrate 1200k, 5 MB). Without `--cover-url`, `publish_reel.py` makes the
-cover link itself from `--cover-file` (an unpublished Page photo, deleted afterwards). Publish with `scripts/publish_reel.py`; for clients on the
-system user token add `--system-user` so Facebook gets the Page token.
+Without `--cover-url`, `publish_reel.py` makes the
+cover link itself from `--cover-file` (an unpublished Page photo, deleted afterwards). Publish with `scripts/publish_reel.py --token-env META_SYSTEM_USER_TOKEN
+--system-user` for every client.
 
 ## Meta access
 
-One system user token for CH, DEH, AM and CB, read from the `META_SYSTEM_USER_TOKEN` environment variable.
-Dee Emm Mahindra and M R Hyundai could not be shared into the agency business portfolio, so each uses a
-non-expiring Page token from the user's personal access: `META_PAGE_TOKEN_DEM` and `META_PAGE_TOKEN_MRH`.
-Those stop working if the user changes their Facebook password or loses access to the Page; if that happens,
-the user regenerates them in Graph API Explorer.
+One system user token ("posting-bot") for every client, read from the `META_SYSTEM_USER_TOKEN` environment variable.
+Dee Emm Mahindra and M R Hyundai are on it too since Dec 2026, with Instagram insights. Their old Page tokens
+(`META_PAGE_TOKEN_DEM`, `META_PAGE_TOKEN_MRH`) are no longer used: they lack `instagram_manage_insights`.
+**Capital Hyundai is missing (25 Dec 2026):** its Page and Instagram are no longer assigned to posting-bot, so nothing
+can be posted or read there until they are assigned again (its ad account still works).
 
 Google Business Profile (reviews for all clients): `GBP_CLIENT_ID`, `GBP_CLIENT_SECRET`, `GBP_REFRESH_TOKEN`, the
 OAuth client in Google Cloud project `erudite-variety-404318` (same client as the Dee Emm Hyundai website's GitHub

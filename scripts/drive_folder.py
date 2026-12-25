@@ -27,7 +27,9 @@ def walk(folder_id, path=""):
             yield fid, path + title, html.unescape(modified)
 
 
+def direct_url(file_id):
+    return f"https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t"
+
+
 def download(file_id, dest):
-    subprocess.run(["curl", "-sSL", "--fail", "-o", dest,
-                    f"https://drive.usercontent.google.com/download?id={file_id}&export=download&confirm=t"],
-                   check=True)
+    subprocess.run(["curl", "-sSL", "--fail", "-o", dest, direct_url(file_id)], check=True)

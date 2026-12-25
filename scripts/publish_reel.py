@@ -1,12 +1,14 @@
 """Publish one edited video as a Reel to Instagram and/or a Facebook Page.
 
 Usage:
-  python scripts/publish_reel.py --video out.mp4 --caption-file caption.txt --token-env META_PAGE_TOKEN_MRH \
+  python scripts/publish_reel.py --video out.mp4 --caption-file caption.txt --token-env META_SYSTEM_USER_TOKEN --system-user \
       --ig-user 17841470355540620 --page-id 423738584167015 \
       --cover-url https://raw.githubusercontent.com/.../thumbnails/MRH-2609-02.jpg --cover-file thumbnails/MRH-2609-02.jpg \
-      [--platforms ig,fb]
+      [--drive-id <Drive file id>] [--platforms ig,fb]
 
-Instagram: resumable Reels upload with the cover from --cover-url (Instagram only accepts a public link);
+Instagram: with --drive-id Instagram fetches the original 1080p file from Drive itself (use this: direct uploads fail
+with ProcessingFailedError on Meta's side); without it, a resumable upload of --video.
+The cover comes from --cover-url (Instagram only accepts a public link);
 without --cover-url, --cover-file is put on the Page as an unpublished photo and its link is used, then deleted.
 Facebook: Page Reels upload, then --cover-file is set as the preferred thumbnail.
 Prints one JSON line with the post links. Never prints the token.
@@ -20,6 +22,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+
+from drive_folder import direct_url
 
 V = 'v24.0'
 GRAPH = f'https://graph.facebook.com/{V}'
@@ -94,11 +98,12 @@ def upload_binary(url, token, path):
 
 
 def publish_instagram(a, token, caption):
+    source = {'video_url': direct_url(a.drive_id)} if a.drive_id else {'upload_type': 'resumable'}
     c = post_form(f'{GRAPH}/{a.ig_user}/media', token, {
-        'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption,
+        'media_type': 'REELS', **source, 'caption': caption,
         'cover_url': a.cover_url, 'share_to_feed': 'true'})
     cid = c['id']
-    up = upload_binary(f'https://rupload.facebook.com/ig-api-upload/{V}/{cid}', token, a.video)
+    up = {} if a.drive_id else upload_binary(f'https://rupload.facebook.com/ig-api-upload/{V}/{cid}', token, a.video)
     # A failed upload leaves the container IN_PROGRESS forever (seen with a 61 MB file; 34-41 MB files upload
     # fine), so after an upload error give it two minutes, not fifteen.
     polls = 12 if 'upload_warning' in up else 90
@@ -110,9 +115,8 @@ def publish_instagram(a, token, caption):
             raise RuntimeError(f'Instagram processing failed: {s.get("status")}')
         time.sleep(10)
     else:
-        mb = os.path.getsize(a.video) / 1e6
         raise RuntimeError(f'Instagram container {cid} never finished ({up.get("upload_warning", "upload ok")}). '
-                           f'File is {mb:.0f} MB: re-encode below 40 MB and retry; nothing was published.')
+                           'Nothing was published. If this was a direct upload, use --drive-id.')
     media = post_form(f'{GRAPH}/{a.ig_user}/media_publish', token, {'creation_id': cid})
     info = call('GET', f'{GRAPH}/{media["id"]}', token, {'fields': 'permalink'})
     return {'ig_media_id': media['id'], 'ig_link': info.get('permalink')}
@@ -161,7 +165,8 @@ def publish_facebook(a, token, caption):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--video', required=True)
+    p.add_argument('--video', help='local file: needed for Facebook, and for Instagram without --drive-id')
+    p.add_argument('--drive-id', help='Drive file id of the original (shared "anyone with the link"), for Instagram')
     p.add_argument('--caption-file', required=True)
     p.add_argument('--token-env', required=True)
     p.add_argument('--ig-user')
@@ -174,6 +179,8 @@ def main():
     p.add_argument('--allow-repost', action='store_true',
                    help='skip the no-repost check; only when the user has said in so many words to post it again')
     a = p.parse_args()
+    if not a.video and ('fb' in a.platforms or not a.drive_id):
+        p.error('--video is needed for Facebook, and for Instagram without --drive-id')
     token = os.environ[a.token_env].strip()
     caption = open(a.caption_file, encoding='utf-8').read().strip()
     result = {}

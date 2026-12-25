@@ -1,8 +1,8 @@
-"""Read-only check of which Facebook Pages and Instagram accounts each Meta token can reach.
+"""Read-only check of which Facebook Pages and Instagram accounts the Meta system user token can reach, and which clients are missing.
 
 Usage: python scripts/check_access.py
 
-Reads META_SYSTEM_USER_TOKEN, META_PAGE_TOKEN_DEM and META_PAGE_TOKEN_MRH from the environment.
+Reads META_SYSTEM_USER_TOKEN from the environment; the clients are those in config/boost.json.
 Makes GET requests only and never prints a token.
 """
 import json
@@ -12,6 +12,7 @@ import urllib.parse
 import urllib.request
 
 GRAPH = "https://graph.facebook.com"
+CLIENTS = json.load(open(os.path.join(os.path.dirname(__file__), "..", "config", "boost.json")))["clients"]
 IG_FIELDS = "instagram_business_account{id,username}"
 
 
@@ -40,26 +41,17 @@ def check_system_user(token):
         print("  No Pages assigned. Check Assign assets for the system user.")
     for page in pages:
         show_page(page)
+    reached = {page.get("instagram_business_account", {}).get("id") for page in pages}
+    for c in CLIENTS.values():
+        if c["ig_user"] not in reached:
+            print(f"  MISSING: {c['name']} (Page {c['page_id']}, Instagram @{c['ig_username']})")
 
 
-def check_page_token(label, token):
-    page = get("me", token, fields=f"id,name,{IG_FIELDS}")
-    print(f"{label} Page token:")
-    show_page(page)
-
-
-checks = [
-    ("META_SYSTEM_USER_TOKEN", check_system_user),
-    ("META_PAGE_TOKEN_DEM", lambda t: check_page_token("Dee Emm Mahindra", t)),
-    ("META_PAGE_TOKEN_MRH", lambda t: check_page_token("M R Hyundai", t)),
-]
-for var, check in checks:
-    token = os.environ.get(var, "").strip()
-    if not token:
-        print(f"{var}: not set in this session")
-        continue
+token = os.environ.get("META_SYSTEM_USER_TOKEN", "").strip()
+if not token:
+    print("META_SYSTEM_USER_TOKEN: not set in this session")
+else:
     try:
-        check(token)
+        check_system_user(token)
     except RuntimeError as e:
-        print(f"{var}: failed. {e}")
-    print()
+        print(f"META_SYSTEM_USER_TOKEN: failed. {e}")

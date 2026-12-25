@@ -2,7 +2,7 @@
 
 Usage: python scripts/recent_captions.py [count=10] > captions.json
 
-Finds the accounts the same way as check_access.py (system user Pages + the DEM and MRH Page tokens),
+Finds the accounts the same way as check_access.py (the system user's Pages),
 then reads /{ig-user}/media. GET requests only; never prints a token.
 """
 import json
@@ -35,13 +35,6 @@ if sys_tok:
         ig = p.get('instagram_business_account')
         if ig:
             accounts.append((p['name'], ig['id'], ig.get('username'), sys_tok))
-for var in ('META_PAGE_TOKEN_DEM', 'META_PAGE_TOKEN_MRH'):
-    tok = os.environ.get(var, '').strip()
-    if tok:
-        p = get('me', tok, fields=f'id,name,{IG_FIELDS}')
-        ig = p.get('instagram_business_account')
-        if ig:
-            accounts.append((p['name'], ig['id'], ig.get('username'), tok))
 
 out = []
 for name, ig_id, user, tok in accounts:
