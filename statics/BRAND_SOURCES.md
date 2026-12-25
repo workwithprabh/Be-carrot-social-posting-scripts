@@ -35,13 +35,8 @@ Prices change; re-read the sites before using a price in a post, and label it "e
 
 ## Rules the user set for statics
 
-- Capital Hyundai Dadri showroom number: 72900 77273, as on Capital Hyundai's reel end card (user, 9 Nov 2026: the end
-  card and Google numbers are both correct; use the end card one everywhere so posts match). It replaces 072900 77380.
-  Service posts keep the Google Business Profile service numbers the user approved on 8 Nov (Dadri service 072900 79106).
 - Phone numbers are settled (user, 9 Nov 2026): keep using the numbers already on our posts and in `clients.json`. Reel end
   cards are the client's own and may list other numbers; don't compare against them or raise it again.
-- Capital Hyundai's showrooms and service centres post on one account (@capitalhyundai): plan showroom and service
-  content together on its calendar (user, 8 Nov 2026).
 - Footer numbers follow the post's topic (user, 8 Nov 2026): a service post (service review, service tip, camp)
   shows the service centre numbers, a showroom/sales post shows the showroom numbers, a general post shows both.
   Service numbers per client are in `statics/clients.json` ("service"); use only ones marked confirmed.
@@ -60,7 +55,7 @@ Prices change; re-read the sites before using a price in a post, and label it "e
 - Mahindra Arav sells personal SUVs and commercial **pickups only** (Bolero Pik-Up, Bolero Camper, Maxx City, Maxx HD,
   Veero), not the small range (Jeeto, Supro, Treo, Zor Grand). No other client sells commercial vehicles, so pickup
   posts go only to Mahindra Arav.
-- Informative EMI posts can be location-specific: e.g. an EMI breakdown for Noida on Capital Hyundai, Ghaziabad on
+- Informative EMI posts can be location-specific: e.g. an EMI breakdown for Ghaziabad on
   M R Hyundai, Gurgaon on the Gurgaon dealers.
 - Car & Bike posts are designed from the list of available cars the user will provide.
 - EMI and on-road numbers come from CarDekho's city price pages (`scripts/emi.py`), labelled indicative.

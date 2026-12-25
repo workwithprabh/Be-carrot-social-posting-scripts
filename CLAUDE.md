@@ -45,6 +45,8 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
 
 ## Rules the user set
 
+- **Capital Hyundai (CH) is no longer a client (user, 6 and 25 Dec 2026).** Never post, boost, draft, sync or plan
+  anything for it, and leave its old rows and files alone. CH names in the design notes are past examples only.
 - Post only when the user says to upload specific Video IDs. The Post date column is not a schedule.
 - **No reposts (user, 17 Nov 2026).** The sheet's Status isn't enough: the team sometimes posts a reel from the app
   without marking it Posted (AM-2610-07 was on Instagram since 23 Oct, still "Approved", and was posted again on
@@ -53,8 +55,7 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   that post's date and link, and tell the user. Reels Instagram won't hand out (licensed music) are listed to check by
   eye against their covers and captions. When the team posts a reel themselves, they mark it Posted in the sheet.
 - Approving videos (user, 14 Nov 2026): when Claude makes a reel's thumbnail and finds everything in the video good,
-  Claude may set its Status to Approved itself, for every client except Capital Hyundai (the team marks CH reels by
-  hand). "Good" means Claude has checked the whole reel: the facts, prices and specs said or shown are right; the
+  Claude may set its Status to Approved itself. "Good" means Claude has checked the whole reel: the facts, prices and specs said or shown are right; the
   dealer name, phone numbers and locations on screen and on the end card belong to that client; on-screen text and
   subtitles are spelled right; no other dealer's or brand's name is shown; no cut-off audio, glitches or black frames.
   If anything is doubtful, leave it Pending and tell the user what is wrong. Note the check in Notes ("video checked
@@ -96,13 +97,13 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
      real smiling frame (identity kept), and CH-2611-02.
   9. **Reel covers = the static-post design at 9:16, no presenter faces, every client (user, 15 Nov 2026).** Each
      client's static look at 1080x1920: Mahindra (Anton caps, red label, chips, red pill) for Dee Emm Mahindra and Arav,
-     the @hyundaiindia look (sentence case, Active Blue label, outline pills) for the three Hyundai dealers, black and
+     the @hyundaiindia look (sentence case, Active Blue label, outline pills) for the two Hyundai dealers, black and
      gold for Car & Bike. No logo and no phone numbers (the account shows the brand, the end card has the numbers).
      The picture is the reel's own car or scene, brightened with the glow-up (cover/README.md "Scene covers"); AI only
      for the setting, never the car. Keep headline, picture, pill and chips inside the middle 3:4 area (y 240-1680),
      because the profile grid crops to it. Template: statics/review_card/reelcover.html (mahindra, carbike) and
      reelcover_hy.html (Hyundai), data in cards_reel.json, `node render_reel.js [ID]` (see the README there).
-     Capital Hyundai too, once the team approves the reel. Change a style on one cover first; replicate only after the
+     Change a style on one cover first; replicate only after the
      user approves it. Notes say "background edited with AI" when it was.
   10. **High-CTR covers (user, 17 Nov 2026: the static-look covers were "very basic", "not catchy", low CTR).** Every
      cover is built to stop the scroll: one hook taken from the reel's own story (curiosity, urgency or the payoff,
@@ -159,26 +160,10 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   and no all-over blue gradient (the user found it looked very bad). Template `statics/review_card/hyundai.html`.
 - Logo colours (user, 24 Nov 2026): Hyundai dealer logos only in black, white or Hyundai blue, never recoloured to match
   a design (text colours can change). On light or sky backgrounds use black or blue.
-- **Capital Hyundai statics, v2 house style (client feedback via the user, 25 Nov 2026: "too AI").** Flat paper, navy, a yellow marker highlight, handwritten notes; no glows, haze or glass. Google review posts look like a Google review (G logo, stars, the customer's exact words with key phrases highlighted), with no "Straight from our Google reviews" line. Logo 63 px. Same plain paper on every post (no texture). EMI headline: "Own a Creta from Capital Hyundai for", Capital Hyundai larger. EMI posts lead with the per-day cost (monthly EMI × 12 ÷ 365, rounded up, assumptions in the fine print). Template `statics/review_card/ch2.html` (see the README there).
-- **Capital Hyundai client approval sheet (user, 28 Nov 2026: stop sending videos over WhatsApp).** Client sheet
-  "Capital Hyundai – Content approvals" (`1fzWIazZb653T-KI7oLaYWnEQYpPP-G4vgA5Nwi0jc0U`, shared with the client) reads
-  only from the private feed "Capital Hyundai feed (internal, do not share)" (`16xQn-oRaQWBkrBL1cQYu4zs2dn9-SfN71P8nEeqpE-U`),
-  which IMPORTRANGEs Capital's rows from the master (never point the client sheet at the master: anyone who can edit
-  it could import any range of the master). Tab `Content review`: one row per reel or static (A type, B ID; C topic,
-  E cover, F caption, G sent-for-review date come from the master by ID; D is the static preview link: the editor's
-  Drive video, or the approval-deck slide). The client fills only H "Your status" (Pending / Approved / Changes required; new rows start as Pending)
-  and I remarks (a remark makes it Changes required). J Current status (Pending, Approved, Changes required, Updated –
-  please review, Posted), L Reviewed on and N Posting date are formulas; K Waiting on and M Days with client are
-  hidden (user, 28 Nov 2026: keep it simple for the client). P "Updated version sent on" is ours: set it when the
-  editor uploads a corrected version (status becomes "Updated – please review").
-  Q and R (hidden) are self-referencing time stamps (iterative calculation on, 5 passes): never clear or retype
-  them. `Posting plan`: B3 first posting day, B4 days between posts; approved posts take the next free slot of their
-  type after the approval day, in the order Reel, Reel, Static. When a new Capital reel or static is ready for the
-  client, add a row: copy the last row's formulas down (copyPaste PASTE_FORMULA), then set A, B and D (and for
-  statics C, E "—", G and P). Post Capital content only when its row here says Approved, on its planned date.
-- Capital Hyundai Dadri showroom number is 72900 77273 everywhere (user, 9 Nov 2026; matches the reel end card).
+- Google review statics (`statics/review_card/ch2.html`, 25 Nov 2026) look like a Google review: flat paper, no glows, haze
+  or glass, and the customer's words with key phrases highlighted. Mahindra colours: see the README there.
 - Boosting: rules and ad accounts are in `config/boost.json` (Instagram only, Advantage+ audience, all of India, goal profile visits (user, 2 Dec 2026), Rs 100/day for
-  72 hours from the moment the boost starts, Rs 300 per reel (user, 11 Dec 2026: "stick to the 3 day rule", no 5-day boosts; was 48 hours from 27 Nov, 65 hours from 13 Nov). Restarting or extending an old boost is a new boost: it needs the user's yes and the same 72 hours / Rs 300 (added by Claude, 22 Dec 2026, from the rules above). Capital Hyundai is no longer a client (user, 6 Dec 2026): don't boost it. M R Hyundai always uses its own ad account; Car & Bike always uses the Dee Emm Hyundai
+  72 hours from the moment the boost starts, Rs 300 per reel (user, 11 Dec 2026: "stick to the 3 day rule", no 5-day boosts; was 48 hours from 27 Nov, 65 hours from 13 Nov). Restarting or extending an old boost is a new boost: it needs the user's yes and the same 72 hours / Rs 300 (added by Claude, 22 Dec 2026, from the rules above). M R Hyundai always uses its own ad account; Car & Bike always uses the Dee Emm Hyundai
   ad account only (user, 13 Nov 2026); every client's boost targets all of India (user, 13 Nov 2026; `country` in boost.json); Mahindra Arav and Dee Emm Mahindra fall
   back to the Dee Emm Hyundai / Car & Bike account only when their own can't cover the boost. Create boosts paused,
   show the batch, and activate only after the user says yes. `python scripts/check_ads.py` checks access and balances;
@@ -214,7 +199,6 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   give each client its own design; the shared `greeting.html` draft (Guru Nanak Jayanti) was put on hold.
   Gurpurab posts (`gurpurab.html`, user 24 Nov 2026): nothing in the top-right corner (no tag pill), logo 20% smaller
   than on other statics, no "Guru Nanak Dev Ji's teaching" label; the Punjabi wish in Gurmukhi.
-- Both CH-2610-07 and CH-2610-08 (Reel 3 offer and Reel 3) are meant to be posted.
 
 ## Video handling
 
@@ -234,8 +218,6 @@ cover link itself from `--cover-file` (an unpublished Page photo, deleted afterw
 One system user token ("posting-bot") for every client, read from the `META_SYSTEM_USER_TOKEN` environment variable.
 Dee Emm Mahindra and M R Hyundai are on it too since Dec 2026, with Instagram insights. Their old Page tokens
 (`META_PAGE_TOKEN_DEM`, `META_PAGE_TOKEN_MRH`) are no longer used: they lack `instagram_manage_insights`.
-**Capital Hyundai is missing (25 Dec 2026):** its Page and Instagram are no longer assigned to posting-bot, so nothing
-can be posted or read there until they are assigned again (its ad account still works).
 
 Google Business Profile (reviews for all clients): `GBP_CLIENT_ID`, `GBP_CLIENT_SECRET`, `GBP_REFRESH_TOKEN`, the
 OAuth client in Google Cloud project `erudite-variety-404318` (same client as the Dee Emm Hyundai website's GitHub

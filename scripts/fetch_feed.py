@@ -5,7 +5,7 @@ tok = os.environ['META_SYSTEM_USER_TOKEN'].strip()
 def get(path, **p):
     r = urllib.request.Request('https://graph.facebook.com/v24.0/' + path + '?' + urllib.parse.urlencode(p), headers={'Authorization': f'OAuth {tok}'})
     return json.load(urllib.request.urlopen(r, timeout=60))
-accts = {'capitalhyundai': '17841404103430378', 'hyundaidm': '17841430529180239', 'mahindraarav': '17841457116100505',
+accts = {'hyundaidm': '17841430529180239', 'mahindraarav': '17841457116100505',
          'hyundaimr_sg': '17841470355540620', 'mahindradm': '17841415265612306', 'dm_carandbike': '17841475932990498'}
 summary = {}
 for user, ig in accts.items():

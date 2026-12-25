@@ -12,7 +12,7 @@ describe the clients, how we shoot and edit, and what has worked:
 - `cover/README.md` (how we pick the thumbnail moment and expressions)
 - `statics/BRAND_SOURCES.md` and `statics/CONTENT_BUCKETS.md` (brands, numbers, content mix)
 
-Clients: Capital Hyundai (English, calm advisory), Dee Emm Hyundai, M R Hyundai, Arav Mahindra, Dee Emm Mahindra
+Clients: Dee Emm Hyundai, M R Hyundai, Arav Mahindra, Dee Emm Mahindra
 (Hinglish, friendly), Car & Bike (pre-owned stock, Hinglish). Our reels are 30-60 s, vertical 1080x1920, one presenter
 talking to camera in the showroom, cut with B-roll of the car and feature, on-screen subtitles, and a dealer end card.
 

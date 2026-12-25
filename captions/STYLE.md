@@ -86,19 +86,6 @@ greeting of 4-6 short lines that echoes the reel, then the contact block and fes
   ```
 - Hashtags start `#MRHyundai #Hyundai`, topic tags, then #Ghaziabad. About 5 tags (15 Nov 2026).
 
-### Capital Hyundai (@capitalhyundai): different style
-- **English only**, calm advisory tone, 1-2 short paragraphs, at most one emoji (🚘✨), no bullet lists.
-- Ends with "Visit Capital Hyundai and …" then all four numbers:
-  ```
-  📞 Sector 63: 99994 89444
-  📞 Dadri: 72900 77273
-  📞 Faridabad: 93559 31054
-  📞 Sector 132: 73031 11937
-  ```
-  These match the reel end card (user, 9 Nov 2026: use 72900 77273 for Dadri everywhere).
-- About 5 hashtags: `#CapitalHyundai #HyundaiIndia` + topic (#CarBuyingTips #HyundaiShowroom #TestDrive).
-- Festival reels: 2 lines of English wishes, hashtags, no contact block (Navratri post).
-
 ### Car & Bike (@dm_carandbike): different style
 - **English** (a Hinglish hook is fine for a reel, e.g. `Creta N Line chahiye?`), plain, **no emojis**, short.
 - Car posts: a hook, then the specs on one line with `|` separators and the price as `Price: ₹15,75,000`.

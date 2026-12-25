@@ -88,3 +88,17 @@ Not changed: Advantage+ audience stays on until a test (same reel, same budget a
 
 - Read Arav's own account.
 - Compare each account's real follower count before and after a boost, to see if Meta is under-counting follows.
+  First check done: see below.
+
+## Real follower count against Meta's "follows" (Arav, 22-25 Dec 2026)
+
+Two old app-made boosts were resumed on 22 Dec, about 9:30-9:50 am IST: EV charging (Arav's own account) and Scorpio-N
+Facelift (Dee Emm Hyundai account). The user set both to Rs 100/day until 5 Jan 2027, an exception to the 72-hour rule.
+- By 25 Dec, 10:10 am IST: followers 14,962 -> 15,070 (+108) for Rs 580, about Rs 5 per net follower. New followers were
+  48 and 41 on the first two days, against about 4-9 a day before.
+- Meta credited the Scorpio-N ad with 8 follows. The EV ad's credit can't be read (connector not enabled on Arav's
+  account), so under-counting is likely but not proven: judge boosts on the account's real count as well.
+- Likely the EV ad did most of it: 208 likes and 79 visits, against 51 likes and 701 visits for Scorpio-N. In Arav's
+  Jul-Dec 2026 boosts, about 0.75 likes per visit or more went with follower gains; about 0.2 or less mostly did not.
+- Reading daily follows from the API (`follows_and_unfollows`): a full 24 h window returns two daily buckets, so adding
+  such windows up double counts. Use a 6 h window starting 06:30 UTC for each day.

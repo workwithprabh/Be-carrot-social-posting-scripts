@@ -34,7 +34,6 @@ Mahindra Arav swaps one of these for a Pickups post each month.
 
 ## Emphasis per client
 
-- **Capital Hyundai**: English, advisory; comparisons; EMI for Noida, Faridabad, Dadri.
 - **M R Hyundai**: service and care (their strongest theme), Ghaziabad EMI, deliveries.
 - **Dee Emm Hyundai**: BAYON and models, service and camps, Gurgaon EMI.
 - **Dee Emm Mahindra**: XUV 3XO ZNG, eSUVs, events.
@@ -66,7 +65,7 @@ Mahindra Arav swaps one of these for a Pickups post each month.
   in D2 looking up the Captions tab by asset ID), Topic, Asset link (HYPERLINK to the Drive file, label = asset ID),
   Status (dropdown: Pending for approval / Approved / Not approved / Posted; blank = still to make). Client uses the
   `Clients` tab names ("Arav Mahindra", "Car and Bike") so the Dashboard counts it. Plain: no fills or
-  notes; only status cells are coloured. Sorted by date then client (CH, DEH, MRH, AM, DEM, CB).
+  notes; only status cells are coloured. Sorted by date then client (DEH, MRH, AM, DEM, CB).
 - **Videos** carry their schedule in the Planned date column (same plain style; see CLAUDE.md for the columns).
   Plan with the rhythm in BRAND_SOURCES.md: each client every second day from its last post, 2 videos then 1 static,
   Approved videos before Pending, festivals on their own date; a client day with no planned video or static is an
@@ -87,7 +86,7 @@ Mahindra Arav swaps one of these for a Pickups post each month.
   from the last 60 days.
 - **Other clients**: `scripts/gbp_reviews.py reviews --since <date>` (GBP OAuth credentials are in the environment; the
   account sees every Capital Hyundai, M R Hyundai, Mahindra Arav and Dee Emm Mahindra listing, none for Car & Bike).
-  Skip its Dee Emm Hyundai rows: those come from the DMU sheet. First backfill (8 Nov 2026): 38 hand-checked reviews
+  Skip its Capital Hyundai rows (no longer a client) and its Dee Emm Hyundai rows (those come from the DMU sheet). First backfill (8 Nov 2026): 38 hand-checked reviews
   from the last 60 days (Capital Hyundai 27, Dee Emm Mahindra 8, Mahindra Arav 2, M R Hyundai 1).
   Same day, under the correct-English rule: 24 more that had been skipped for their English (Capital Hyundai 20,
   Dee Emm Mahindra 4; 12 grammar corrected, 9 rephrased, 3 translated from Hinglish).

@@ -1,6 +1,6 @@
 """Publish one static image post to a Facebook Page and/or its Instagram account.
 Usage:
-  python scripts/publish_static.py --image CH-REV-2611-04.jpg --caption-file caption.txt \
+  python scripts/publish_static.py --image DEH-REV-2611-04.jpg --caption-file caption.txt \
       --token-env META_SYSTEM_USER_TOKEN --system-user --page-id 1796813873933984 --ig-user 17841404103430378 \
       [--platforms ig,fb]
 Facebook gets the 2160x2700 master as a Page photo. Instagram only accepts an image from a public link, so a

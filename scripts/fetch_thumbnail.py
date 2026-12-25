@@ -1,8 +1,8 @@
 """Copy a video's thumbnail from the Drive thumbnail folder into thumbnails/.
 
-Usage: python scripts/fetch_thumbnail.py CH-2610-04 [MORE-IDS...]
+Usage: python scripts/fetch_thumbnail.py DEH-2610-04 [MORE-IDS...]
 
-Looks through every subfolder for an image named after the Video ID (CH-2610-04.jpg, .jpeg, .png or .webp)
+Looks through every subfolder for an image named after the Video ID (DEH-2610-04.jpg, .jpeg, .png or .webp)
 and saves it as thumbnails/<VIDEO-ID>.<ext>. Its public link for Instagram is then
 https://raw.githubusercontent.com/workwithprabh/social-posting/main/thumbnails/<VIDEO-ID>.<ext>
 once committed and pushed.

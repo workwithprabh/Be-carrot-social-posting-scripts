@@ -2,7 +2,7 @@
 marked Approved in the sheet had already been posted by the team on 23 Oct, and was posted again).
 
 Usage: python scripts/check_reposts.py <CLIENT> <video.mp4> [<video.mp4> ...]
-  CLIENT is CH, DEH, MRH, AM, DEM or CB (ids as in config/boost.json).
+  CLIENT is DEH, MRH, AM, DEM or CB (ids as in config/boost.json).
 
 Compares frames of each local video with every video reel in the account's last 45 posts. A median frame difference
 below 15 means the same video (a repost: don't post it): on 17 Nov 2026 the same video scored 5-8 against its
