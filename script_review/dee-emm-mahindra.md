@@ -424,3 +424,25 @@ https://docs.google.com/document/d/122FCj85YpzFF5Fg2tShWi1rzwPNVKQpzgREWDUxVgU4/
 ### More topics suggested, 27 Dec 2026 (not written yet)
 - 26 January flag on car rule (Flag Code to be checked), purani gaadi dealer ko di toh challan kiska (Form 29C), delivery-day
   3 checks, Rs 15 lakh budget (needs new on-road prices), Thar roz office, sardi mein EV range, flat mein EV charging.
+
+### Subah gaadi start karke 10 minute khadi rakhte hain? (replaces the hazard light script)
+- Score: 9.2/10. ~114 words, ~44 s. The user asked to replace the hazard light topic and picked this one, 27 Dec 2026.
+- QC fixes: "purani gaadiyon" -> "carburetor wali purani gaadiyon"; "Winter check-up" (not confirmed) -> "Service";
+  "gaadi chalne se engine jaldi garam hota hai".
+- Facts: Mahindra Thar owner's manual (Feb 2026), section 13.4.1 "Engine Idling - In Cold Weather": "Long periods of idling
+  may be harmful to your engine"; it says to drive off after "a few seconds". About 30 seconds: US Department of Energy
+  (Argonne) handout. After a very long period unused, the manual asks for 2-3 minutes: put that in the caption.
+- On screen: "Sheeshe pe fog ho toh pehle saaf kijiye, phir chalaiye."
+- QC passed and swapped into the doc, 27 Dec 2026. The hazard light script was removed from the doc; its text, if wanted again:
+
+  > Dhundh mein gaadi chalate waqt hazard lights on kar dete hain? Yahi galti hai!  
+  > Kyunki hazard lights dekhkar peeche wale ko lagta hai ki aapki gaadi ruki hui hai.  
+  > Aur jab dono indicator saath mein blink karte hain, toh aap kis taraf mud rahe hain, pata hi nahi chalta.  
+  > Toh kya karein? Low beam on kijiye, fog lamps hain toh wo bhi. Speed kam rakhiye, aur aage wali gaadi se doori badhaiye.  
+  > Aur hazard lights? Sirf tab, jab gaadi raaste mein rukni pade.  
+  > Lights check karwane DEE EMM MAHINDRA aaiye, aur ye video us dost ko bhejiye jo dhundh dekhte hi hazard on kar deta hai!  
+
+### Model + cameraman topics suggested, 27 Dec 2026 (not written yet)
+- Format: "Cameraman:" / "Model:" lines as in the Dee Emm Hyundai December 2026 doc. Ideas: Thar chahiye pahadon ke liye, last
+  price batao, purani gaadi bilkul nayi jaisi hai, EV start hui ya nahi, chaabi dijiye main chala (delivery checks), test
+  drive itni jaldi, Papa ko kaise manayein, showroom khulne se pehle kya hota hai.
