@@ -200,6 +200,35 @@ This repo backs the posting of edited client reels to Instagram and Facebook. Re
   Gurpurab posts (`gurpurab.html`, user 24 Nov 2026): nothing in the top-right corner (no tag pill), logo 20% smaller
   than on other statics, no "Guru Nanak Dev Ji's teaching" label; the Punjabi wish in Gurmukhi.
 
+## Video shoot scripts
+
+**Format (user, 18 Dec 2026: read the earlier docs first, every time).** Before writing scripts, read the last Claude-made
+shoot docs in Drive ("Dee Emm Mahindra Video shoot november 2026", "Dee Emm Hyundai Video shoot november 2026", "MR Hyundai
+Video shoot november 2026", "M R Hyundai Video shoot december 2026") and match them. One Google Doc per client and shoot,
+titled "<Client> Video shoot <month> <year>", shared "anyone with the link can edit". Each script: a bold Heading 2 with the
+topic in Hinglish, then 6-8 spoken lines, one per paragraph, about 93-98 words (35-40 s). No "Hook:"/"Script:" labels, no
+timings, no tables, no stage notes. Show the scripts in chat with word count, estimated time and a rating
+(`script_review/START_PROMPT.md`) and wait for the user's yes before writing them into the doc.
+How the lines talk: each line follows from the one before ("Kyunki", "Par", "Toh", "Matlab", "Chaliye, ... dekhte hain");
+the presenter asks the viewer's question and answers it ("Range? ...", "Keemat? ..."); full spoken sentences with a verb,
+never a bare list of models or features; everyday words ("bill", not "invoice"); explain in Hindi, then the English name
+("..., which is called AR head-up display", "Isse kehte hain Boss Mode"); feature reels move the camera with spoken cues
+("Peeche ka darwaaza kholiye", "Ab bahar aaiye") and have one show-don't-tell moment; respectful aap/aaiye/kijiye; facts
+credited ("Mahindra ke hisaab se"); end "<Dealer> aaiye, aur ye video us dost ko bhejiye jo ...!" tied to the topic.
+One idea per reel; drop features that don't serve it. BaaS is a separate battery loan with an EMI, never "rent".
+Log each reviewed script in `script_review/<client>.md`.
+Topics (19 Dec 2026): suggest them as a numbered list with one line each, in presenter-to-camera form (the default),
+and list the client's earlier doc topics first so none repeats (DEH Nov already had Dec-vs-Jan, exchange, test drive,
+Exter first car, BAYON roads and manual/auto, Daulatabad service, pollution). Dialogue formats only when the user asks.
+Other formats in the team's docs (read 19 Dec 2026): **role play with one model** ("Capital Hyundai Nov Scripts" Reel 1
+and 5): she plays both parts in two shots, labelled "Model as Customer (shocked):" / "Model as Service Advisor:", short
+alternating lines, the customer addressed as "Ma'am", and a "CTA (Advisor, looking into camera):" line. **Scene-style
+role play** (Dee Emm Hyundai Aug/Sept 2026, "Life at Dee Emm Hyundai" Day 1-2): the model as a Dee Emm employee, the
+cameraman or customer as a voice only, scene directions, an end super/tagline. **Ad scripts** ("Capital Hyundai Ad Video
+Shoot October 2026"): offers go on screen as "[On-screen: model-wise offers, 4-5 seconds, not spoken]" with "variant aur
+eligibility ke hisaab se"; features say "selected variants" or name the variant. Dee Emm Hyundai's Sept doc already has a
+"Year-End Offers" reel ("...wait khatam"): don't reuse that hook.
+
 ## Video handling
 
 **Instagram takes the full-quality original (25 Dec 2026).** Pass `--drive-id <Drive file id>` to `publish_reel.py`:
