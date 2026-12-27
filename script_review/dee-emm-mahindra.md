@@ -382,3 +382,32 @@ https://docs.google.com/document/d/122FCj85YpzFF5Fg2tShWi1rzwPNVKQpzgREWDUxVgU4/
 - On screen: "Estimate. Mileage, petrol price aur bijli rate ke hisaab se badlega." Recheck the petrol price on posting day;
   Dee Emm to confirm the EV's real-world range.
 - Approved by the user and added to the doc, 27 Dec 2026.
+
+### Dhundh mein hazard light? Yahi galti hai!
+- Score: 9/10. 106 words, ~41 s.
+- QC fixes: fog lamps made conditional (many cars have none); hazards for any forced stop, not only a breakdown.
+- Facts: Motor Vehicles (Driving) Regulations 2017 say to drive slower in fog (read on Vikaspedia). No Indian fine found for
+  hazards while moving, so the script says "galti", never "illegal".
+- Approved by the user and added to the doc, 27 Dec 2026.
+
+### Purani Mahindra EV mein naye features
+- Score: 8.5/10. 110 words, ~42 s.
+- QC fixes: Custom Drive Mode explained; "sabko sab kuch nahi milega" replaces "ek saath nahi milega", because the features
+  depend on model and variant.
+- Facts: Mahindra release 15 Aug 2026 (phased OTA from January 2027 for BE 6, XEV 9e, XEV 9S) and Mahindra's Custom Drive Mode
+  page. To verify with Dee Emm: are the updates free? Don't say "free" until confirmed.
+- Approved by the user and added to the doc, 27 Dec 2026.
+
+### Beacon ka wait karein ya XEV 9S lein? (ON HOLD until the 11 January 2027 unveil, not in the doc)
+- Score: 8.5/10. 113 words, ~43 s. QC fix: the first draft sent people in a hurry to the XEV 9S, but its wait was 4-8 months
+  (CarDekho list, 20 Nov 2026, via shivagroup.co).
+- Facts: XEV 9S from Rs 22.35 lakh ex-showroom from 1 Jan 2027 (70 kWh); 450+ km real-world for 70 kWh (Mahindra FAQ).
+- After the unveil: recheck line 3 (price and delivery date not announced) and the advice. Draft:
+
+  > 7-seater electric SUV chahiye? Toh Mahindra Beacon ka wait karein, ya XEV 9S lein?  
+  > Beacon Mahindra ki nayi flagship EV hai, jo 11 January ko pehli baar dikhayi gayi.  
+  > Par uski keemat aur delivery ki date abhi nahi aayi.  
+  > Aur XEV 9S? ₹22.35 lakh ex-showroom se shuru, aur Mahindra ke hisaab se asli sadak pe range 450 km se zyada.  
+  > Par dhyaan rahe, iski delivery mein bhi kuch mahine lag sakte hain.  
+  > Toh gaadi isi saal chahiye? XEV 9S abhi book kijiye. Jaldi nahi hai? Toh Beacon ki keemat aane dijiye.  
+  > XEV 9S dekhne DEE EMM MAHINDRA aaiye, aur ye video us dost ko bhejiye jo har nayi gaadi ka wait karta hai!  
