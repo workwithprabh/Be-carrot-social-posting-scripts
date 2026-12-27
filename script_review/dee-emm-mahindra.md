@@ -360,3 +360,15 @@ https://docs.google.com/document/d/122FCj85YpzFF5Fg2tShWi1rzwPNVKQpzgREWDUxVgU4/
   the ownership transfer; none says outright that private sales are covered. Dee Emm's exchange team to confirm. One
   report says cars on loan can't go to a dealer (left out of the script).
 - Approved by the user and added to the doc, 27 Dec 2026.
+
+### Mahindra EV pe do EMI: fayda kya?
+- Score: 9/10 (8.8 before the hook change). 104 words, ~40 s. Follow-up to the BaaS myth reel (DEM-2612-01), prompted
+  by a viewer comment on the Oct BaaS reel ("just a marketing strategy ... two separate emi instead of one").
+- Main fixes: user wanted a clearer hook, so the viewer-comment opener became a direct question, and "BaaS" is named
+  only after the idea; first draft cut from 121 words. No prices in the script, so it doesn't go stale.
+- Facts (official BaaS FAQ, read 27 Dec 2026): dual loan; vehicle loan usually up to 5 years, battery up to 8; the
+  customer owns both; terms set by the financier. "Total byaaj zyada" is general loan maths at similar rates.
+- To verify with Dee Emm: finance partners offer 8 years on the battery; they accept "Normal loan dekhiye".
+- Prices from 1 Jan 2027 (Mahindra release, 7 Dec 2026): BE 6 SPORTEQ ONE Rs 19.85 lakh, with BaaS Rs 11.85 lakh (the
+  posted DEM-2612-01 says Rs 11.45 lakh).
+- Approved by the user and added to the doc, 27 Dec 2026.
