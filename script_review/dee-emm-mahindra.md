@@ -372,3 +372,13 @@ https://docs.google.com/document/d/122FCj85YpzFF5Fg2tShWi1rzwPNVKQpzgREWDUxVgU4/
 - Prices from 1 Jan 2027 (Mahindra release, 7 Dec 2026): BE 6 SPORTEQ ONE Rs 19.85 lakh, with BaaS Rs 11.85 lakh (the
   posted DEM-2612-01 says Rs 11.45 lakh).
 - Approved by the user and added to the doc, 27 Dec 2026.
+
+### Roz 50 km: petrol ka bill vs EV ka bill
+- Score: 8.8/10. ~104 words, ~41 s. Same car both ways (XUV 3XO petrol vs XUV 3XO EV); first line rewritten by the user.
+- Our estimates for 1,500 km a month, not Mahindra figures. Petrol: 12 km/l assumed, 125 L x Rs 102.97 (Gurgaon, CarDekho,
+  Dec 2026) = Rs 12,871. EV: 39.4 kWh, 250 km per charge assumed, 12% charging loss = 265 units x ~Rs 8.2 (DHBVN top home
+  slab Rs 7.50 plus surcharge, duty and 2% tax, TheDiscomBill) = Rs 2,179.
+- Kept cautious: Autocar tested the petrol AT at 9.89 km/l city; EV owners report 220-300 km (MeraEV).
+- On screen: "Estimate. Mileage, petrol price aur bijli rate ke hisaab se badlega." Recheck the petrol price on posting day;
+  Dee Emm to confirm the EV's real-world range.
+- Approved by the user and added to the doc, 27 Dec 2026.
