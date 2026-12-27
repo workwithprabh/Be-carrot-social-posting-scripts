@@ -411,3 +411,16 @@ https://docs.google.com/document/d/122FCj85YpzFF5Fg2tShWi1rzwPNVKQpzgREWDUxVgU4/
   > Par dhyaan rahe, iski delivery mein bhi kuch mahine lag sakte hain.  
   > Toh gaadi isi saal chahiye? XEV 9S abhi book kijiye. Jaldi nahi hai? Toh Beacon ki keemat aane dijiye.  
   > XEV 9S dekhne DEE EMM MAHINDRA aaiye, aur ye video us dost ko bhejiye jo har nayi gaadi ka wait karta hai!  
+
+### Zero dep insurance: lena chahiye ya nahi?
+- Score: 9.2/10 (9 before QC). 107 words, ~41 s.
+- QC fixes: said that zero dep costs extra; the advice skipped cars between new and 5 years old, now "5 saal se kam".
+- Facts: 50% cut on plastic, rubber and nylon parts at any age (car policy wording on irdai.gov.in, 60_GEN893); zero dep pays
+  the cut back on replaced parts, with a claim limit (Acko wording on irdai.gov.in). 5-year limit is common, some go to 7.
+- On screen: "Har claim pe compulsory deductible lagta hai. Terms insurer aur policy ke hisaab se alag ho sakte hain."
+- To verify with Dee Emm: claim limit and car age limit on the policies they sell; change the 5-year line if theirs differs.
+- Approved by the user and added to the doc, 27 Dec 2026.
+
+### More topics suggested, 27 Dec 2026 (not written yet)
+- 26 January flag on car rule (Flag Code to be checked), purani gaadi dealer ko di toh challan kiska (Form 29C), delivery-day
+  3 checks, Rs 15 lakh budget (needs new on-road prices), Thar roz office, sardi mein EV range, flat mein EV charging.
