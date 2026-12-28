@@ -435,78 +435,462 @@
   }
  },
  {
-  "id": "DEM-FST-2612-03",
-  "tpl": "collage.html",
-  "logo": "logo.png",
+  "id": "DEM-FST-2612-03-1",
+  "tpl": "carnival.html",
+  "seed": 31,
   "search": "Dee Emm Mahindra",
   "kicker": "OUR CHRISTMAS CARNIVAL. ONE CARICATURE ARTIST.",
   "headline": "Came for the SUV.<br>Left with a <em>bigger head.</em>",
   "photos": [
    {
-    "src": "couple.jpg",
-    "x": 36,
-    "y": 420,
-    "w": 580,
-    "h": 312,
+    "src": "a1.jpg",
+    "x": 70,
+    "y": 512,
+    "w": 430,
+    "h": 322,
     "r": -2,
-    "note": "That first look at your own cartoon!",
-    "pos": "50% 28%"
+    "peg": 1,
+    "pos": "50% 60%"
    },
    {
-    "src": "couple_art.jpg",
-    "x": 634,
-    "y": 424,
-    "w": 412,
-    "h": 312,
-    "r": 2.5,
-    "note": "Couple goals, cartoon edition"
-   },
-   {
-    "src": "man.jpg",
-    "x": 28,
-    "y": 816,
-    "w": 336,
-    "h": 348,
-    "r": 2,
-    "note": "Beard: 10/10. Specs: 11/10.",
-    "fs": 31
-   },
-   {
-    "src": "woman.jpg",
-    "x": 374,
-    "y": 822,
+    "src": "a2.jpg",
+    "x": 600,
+    "y": 516,
     "w": 330,
-    "h": 348,
-    "r": -1.5,
-    "note": "Same smile. Free flowers!"
+    "h": 326,
+    "r": 2.5,
+    "peg": 1,
+    "pos": "top"
    },
    {
-    "src": "curly.jpg",
-    "x": 716,
-    "y": 816,
-    "w": 336,
-    "h": 348,
+    "src": "a3.jpg",
+    "x": 60,
+    "y": 880,
+    "w": 290,
+    "h": 304,
     "r": 2,
-    "note": "Yes, every single curl."
+    "pos": "50% 4%",
+    "peg": 1
+   },
+   {
+    "src": "a4.jpg",
+    "x": 400,
+    "y": 886,
+    "w": 290,
+    "h": 298,
+    "r": -2.5,
+    "pos": "50% 40%",
+    "peg": 1
    }
+  ],
+  "nums": [
+   [
+    1,
+    30,
+    476,
+    0.8
+   ],
+   [
+    2,
+    884,
+    490,
+    0.8
+   ],
+   [
+    3,
+    16,
+    842,
+    0.8
+   ],
+   [
+    4,
+    640,
+    856,
+    0.8
+   ]
+  ],
+  "strings": [
+   510,
+   878
+  ],
+  "notes": [
+   {
+    "t": "Swipe to meet<br>the originals",
+    "x": 734,
+    "y": 948,
+    "s": 54,
+    "r": -4,
+    "c": "#FFD23F"
+   },
+   {
+    "t": "<svg width=\"190\" height=\"70\" viewBox=\"0 0 190 70\"><path d=\"M8 30Q80 62 172 34M144 14L176 33L150 60\" stroke=\"#FFD23F\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+    "x": 790,
+    "y": 1076,
+    "s": 10
+   }
+  ]
+ },
+ {
+  "id": "DEM-FST-2612-03-2",
+  "tpl": "carnival.html",
+  "bg": "green",
+  "seed": 194,
+  "headline": "Couple goals,<br><em>cartoon edition.</em>",
+  "photos": [
+   {
+    "src": "p1.jpg",
+    "x": 48,
+    "y": 468,
+    "w": 800,
+    "h": 500,
+    "r": -1.5,
+    "candy": 1
+   },
+   {
+    "src": "a1.jpg",
+    "x": 600,
+    "y": 836,
+    "w": 430,
+    "h": 340,
+    "r": 4
+   }
+  ],
+  "nums": [
+   [
+    1,
+    926,
+    108,
+    1.15
+   ]
   ],
   "hats": [
+   [
+    936,
+    770,
+    0.8,
+    20
+   ]
+  ],
+  "notes": [
    {
-    "x": 10,
-    "y": 388,
-    "w": 112,
-    "r": -24
-   },
-   {
-    "x": 972,
-    "y": 788,
-    "w": 98,
-    "r": 18
+    "t": "That first look at<br>your own cartoon!",
+    "x": 110,
+    "y": 1046,
+    "s": 62,
+    "r": -3,
+    "bw": 450
    }
   ],
-  "footer": [
-   "DEE EMM MAHINDRA, GURGAON",
-   "95995 58379"
+  "vars": {
+   "ht": "226px",
+   "h1": "92px"
+  }
+ },
+ {
+  "id": "DEM-FST-2612-03-3",
+  "tpl": "carnival.html",
+  "bg": "",
+  "seed": 291,
+  "headline": "Beard: 10/10.<br><em>Specs: 11/10.</em>",
+  "photos": [
+   {
+    "src": "p2.jpg",
+    "x": 48,
+    "y": 468,
+    "w": 620,
+    "h": 660,
+    "r": -1.5,
+    "candy": 1,
+    "pos": "center"
+   },
+   {
+    "src": "a2.jpg",
+    "x": 690,
+    "y": 680,
+    "w": 330,
+    "h": 490,
+    "r": 3
+   }
+  ],
+  "nums": [
+   [
+    2,
+    926,
+    108,
+    1.15
+   ]
+  ],
+  "hats": [
+   [
+    934,
+    604,
+    0.8,
+    20
+   ]
+  ],
+  "notes": [
+   {
+    "t": "Even Santa<br>wants this<br>beard!",
+    "x": 726,
+    "y": 478,
+    "s": 62,
+    "r": -4
+   }
+  ],
+  "vars": {
+   "ht": "226px",
+   "h1": "92px"
+  }
+ },
+ {
+  "id": "DEM-FST-2612-03-4",
+  "tpl": "carnival.html",
+  "bg": "green",
+  "seed": 388,
+  "headline": "Same smile.<br><em>Free flowers.</em>",
+  "photos": [
+   {
+    "src": "p3.jpg",
+    "x": 48,
+    "y": 468,
+    "w": 640,
+    "h": 660,
+    "r": -1.5,
+    "candy": 1,
+    "pos": "60% 50%"
+   },
+   {
+    "src": "a3.jpg",
+    "x": 690,
+    "y": 684,
+    "w": 335,
+    "h": 450,
+    "r": 3
+   }
+  ],
+  "nums": [
+   [
+    3,
+    926,
+    108,
+    1.15
+   ]
+  ],
+  "hats": [
+   [
+    938,
+    612,
+    0.8,
+    20
+   ]
+  ],
+  "notes": [
+   {
+    "t": "Spring came<br>early this<br>Christmas!",
+    "x": 732,
+    "y": 478,
+    "s": 62,
+    "r": -4
+   }
+  ],
+  "vars": {
+   "ht": "226px",
+   "h1": "92px"
+  }
+ },
+ {
+  "id": "DEM-FST-2612-03-5",
+  "tpl": "carnival.html",
+  "bg": "",
+  "seed": 485,
+  "headline": "Yes, every<br><em>single curl.</em>",
+  "photos": [
+   {
+    "src": "p4.jpg",
+    "x": 48,
+    "y": 468,
+    "w": 700,
+    "h": 640,
+    "r": -1.5,
+    "candy": 1,
+    "pos": "20% 50%"
+   },
+   {
+    "src": "a4.jpg",
+    "x": 724,
+    "y": 720,
+    "w": 306,
+    "h": 404,
+    "r": 3
+   }
+  ],
+  "nums": [
+   [
+    4,
+    926,
+    108,
+    1.15
+   ]
+  ],
+  "hats": [
+   [
+    930,
+    650,
+    0.8,
+    20
+   ]
+  ],
+  "notes": [
+   {
+    "t": "The brown<br>marker did<br>overtime!",
+    "x": 778,
+    "y": 486,
+    "s": 62,
+    "r": -4
+   }
+  ],
+  "vars": {
+   "ht": "226px",
+   "h1": "92px"
+  }
+ },
+ {
+  "id": "DEM-FST-2612-03-6",
+  "tpl": "carnival.html",
+  "bg": "green",
+  "seed": 582,
+  "headline": "Santa brought gifts.<br><em>We brought markers.</em>",
+  "photos": [
+   {
+    "src": "p5.jpg",
+    "x": 48,
+    "y": 468,
+    "w": 690,
+    "h": 620,
+    "r": -1.5,
+    "candy": 1,
+    "pos": "60% 40%"
+   },
+   {
+    "src": "p6.jpg",
+    "x": 640,
+    "y": 760,
+    "w": 390,
+    "h": 390,
+    "r": 4
+   }
+  ],
+  "nums": [],
+  "hats": [
+   [
+    934,
+    692,
+    0.8,
+    22
+   ]
+  ],
+  "notes": [
+   {
+    "t": "Our caricature<br>artist at work",
+    "x": 768,
+    "y": 560,
+    "s": 54,
+    "r": -4
+   }
+  ],
+  "vars": {
+   "ht": "226px",
+   "h1": "92px"
+  }
+ },
+ {
+  "id": "DEM-FST-2612-03-7",
+  "tpl": "carnival.html",
+  "seed": 71,
+  "search": "Dee Emm Mahindra",
+  "kicker": "MERRY CHRISTMAS AND A HAPPY NEW YEAR!",
+  "headline": "Whose caricature<br><em>wins Christmas?</em>",
+  "photos": [
+   {
+    "src": "a1.jpg",
+    "x": 70,
+    "y": 512,
+    "w": 430,
+    "h": 322,
+    "r": -2,
+    "peg": 1,
+    "pos": "50% 60%"
+   },
+   {
+    "src": "a2.jpg",
+    "x": 600,
+    "y": 516,
+    "w": 330,
+    "h": 326,
+    "r": 2.5,
+    "peg": 1,
+    "pos": "top"
+   },
+   {
+    "src": "a3.jpg",
+    "x": 60,
+    "y": 880,
+    "w": 290,
+    "h": 304,
+    "r": 2,
+    "pos": "50% 4%",
+    "peg": 1
+   },
+   {
+    "src": "a4.jpg",
+    "x": 400,
+    "y": 886,
+    "w": 290,
+    "h": 298,
+    "r": -2.5,
+    "pos": "50% 40%",
+    "peg": 1
+   }
+  ],
+  "nums": [
+   [
+    1,
+    30,
+    476,
+    0.8
+   ],
+   [
+    2,
+    884,
+    490,
+    0.8
+   ],
+   [
+    3,
+    16,
+    842,
+    0.8
+   ],
+   [
+    4,
+    640,
+    856,
+    0.8
+   ]
+  ],
+  "strings": [
+   510,
+   878
+  ],
+  "notes": [
+   {
+    "t": "Comment<br>1, 2, 3 or 4!",
+    "x": 728,
+    "y": 958,
+    "s": 68,
+    "r": -4,
+    "c": "#FFD23F"
+   }
   ]
  }
 ]

@@ -152,8 +152,10 @@ Mahindra colours (user, 26 Nov 2026: "change it to Mahindra colours, no Hyundai 
 
 Photo card (user, 26 Nov 2026, DEM-REV-2611-01: "show a mechanic servicing a Mahindra car" bottom left, so the review feels relevant): an optional `photo` on a review card, `{"src","x","y","w","h","r","pos"}`, draws a white-bordered photo tilted by `r` degrees (default -3) with a soft shadow, in the free space under the review card and beside the handwritten note (DEM: x 84, y 938, 470x234). Use the brand's own service imagery, no face-on person (no models in statics): `m_service.jpg` is Mahindra's "All-in with all the care" banner from auto.mahindra.com (m4u-service-landing, `Care_Maintenance_2_1366 X 470.png`), cropped to x 628-1352, y 95-455 so none of its text shows, upscaled 2x (Lanczos + light unsharp mask): a technician in profile at the wheel of a red XUV 3XO on a lift.
 
-## Event photo collage: `collage.html` (27 Dec 2026)
-Five tilted photo cards with handwritten notes on Mahindra red, card DEM-FST-2612-03 in `cards_ch2.json`
-(`node render_ch2.js DEM-FST-2612-03`; also needs `@fontsource/anton`, `@fontsource/montserrat`, `@fontsource/caveat`).
-`photos` sets each card's place, size and note; `hats` the Santa hats on card corners. Customer photos stay in the
-build folder, not the repo; `logo.png` is `DEM_ice_white.png`.
+## Christmas Carnival carousel: `carnival.html` (28 Dec 2026)
+Seven slides, cards DEM-FST-2612-03-1 to -7 in `cards_ch2.json` (`node render_ch2.js DEM-FST-2612-03-1`, or no ID for all;
+also needs `@fontsource/anton`, `@fontsource/montserrat`, `@fontsource/caveat`). The user asked for a carousel with more
+Christmas feel in place of a single collage: the cover shows only the caricatures, each swipe reveals the person, the
+last slide asks for a vote by number. Red and pine green slides, garland, baubles, candy-cane frames, Santa hats and a
+snow line, all drawn in code; the garland and snow repeat every 1080px so they run on between slides. Customer photos
+stay in the build folder, not the repo; `logo.png` is `DEM_ice_white.png`.
