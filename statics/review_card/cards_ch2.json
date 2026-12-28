@@ -433,5 +433,80 @@
    "r": -3,
    "pos": "center"
   }
+ },
+ {
+  "id": "DEM-FST-2612-03",
+  "tpl": "collage.html",
+  "logo": "logo.png",
+  "search": "Dee Emm Mahindra",
+  "kicker": "OUR CHRISTMAS CARNIVAL. ONE CARICATURE ARTIST.",
+  "headline": "Came for the SUV.<br>Left with a <em>bigger head.</em>",
+  "photos": [
+   {
+    "src": "couple.jpg",
+    "x": 36,
+    "y": 420,
+    "w": 580,
+    "h": 312,
+    "r": -2,
+    "note": "That first look at your own cartoon!",
+    "pos": "50% 28%"
+   },
+   {
+    "src": "couple_art.jpg",
+    "x": 634,
+    "y": 424,
+    "w": 412,
+    "h": 312,
+    "r": 2.5,
+    "note": "Couple goals, cartoon edition"
+   },
+   {
+    "src": "man.jpg",
+    "x": 28,
+    "y": 816,
+    "w": 336,
+    "h": 348,
+    "r": 2,
+    "note": "Beard: 10/10. Specs: 11/10.",
+    "fs": 31
+   },
+   {
+    "src": "woman.jpg",
+    "x": 374,
+    "y": 822,
+    "w": 330,
+    "h": 348,
+    "r": -1.5,
+    "note": "Same smile. Free flowers!"
+   },
+   {
+    "src": "curly.jpg",
+    "x": 716,
+    "y": 816,
+    "w": 336,
+    "h": 348,
+    "r": 2,
+    "note": "Yes, every single curl."
+   }
+  ],
+  "hats": [
+   {
+    "x": 10,
+    "y": 388,
+    "w": 112,
+    "r": -24
+   },
+   {
+    "x": 972,
+    "y": 788,
+    "w": 98,
+    "r": 18
+   }
+  ],
+  "footer": [
+   "DEE EMM MAHINDRA, GURGAON",
+   "95995 58379"
+  ]
  }
 ]

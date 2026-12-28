@@ -151,3 +151,9 @@ Other clients (user, 26 Nov 2026: the review template is approved, use it for De
 Mahindra colours (user, 26 Nov 2026: "change it to Mahindra colours, no Hyundai or other colours"): for Mahindra clients the review card takes `vars` paper #F4F4F3 (light grey-white, no cream), navy #16171B (charcoal ink), mk #E31837 with mkfg #FFFFFF and mkt .1em / mkb -.04em (a full-height Mahindra-red block with white text on the headline word), mkw rgba(227,24,55,.22) (light red tint behind the review's key phrases), star, hand and rule #E31837 (red stars, handwritten note and arrow, footer rule), black avatar. The Google G keeps its own colours (it is Google's logo). Defaults are unchanged, so the Capital posts render as before.
 
 Photo card (user, 26 Nov 2026, DEM-REV-2611-01: "show a mechanic servicing a Mahindra car" bottom left, so the review feels relevant): an optional `photo` on a review card, `{"src","x","y","w","h","r","pos"}`, draws a white-bordered photo tilted by `r` degrees (default -3) with a soft shadow, in the free space under the review card and beside the handwritten note (DEM: x 84, y 938, 470x234). Use the brand's own service imagery, no face-on person (no models in statics): `m_service.jpg` is Mahindra's "All-in with all the care" banner from auto.mahindra.com (m4u-service-landing, `Care_Maintenance_2_1366 X 470.png`), cropped to x 628-1352, y 95-455 so none of its text shows, upscaled 2x (Lanczos + light unsharp mask): a technician in profile at the wheel of a red XUV 3XO on a lift.
+
+## Event photo collage: `collage.html` (27 Dec 2026)
+Five tilted photo cards with handwritten notes on Mahindra red, card DEM-FST-2612-03 in `cards_ch2.json`
+(`node render_ch2.js DEM-FST-2612-03`; also needs `@fontsource/anton`, `@fontsource/montserrat`, `@fontsource/caveat`).
+`photos` sets each card's place, size and note; `hats` the Santa hats on card corners. Customer photos stay in the
+build folder, not the repo; `logo.png` is `DEM_ice_white.png`.
