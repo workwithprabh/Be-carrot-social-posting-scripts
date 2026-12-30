@@ -16,8 +16,8 @@ export const kid = (g, { top, hair = '#1f1a1b', girl, skin = '#c98e62' }) => { /
   if (girl) for (const s of [-1, 1]) { ball(p.head, .075, hair, [s * .21, .06, -.06], { scale: [.8, 1.5, .8], id: HAIR }); ball(p.head, .028, girl, [s * .19, .14, -.05]); }
   else limb(p.g, [-.13, 1.27, .13], [.13, 1.27, .13], .03, '#f3ead6'); return p;
 };
-export const dadi = (g, { shawl, glasses = true } = {}) => { // lavender saree, white hair in a bun
-  const hair = '#e4e2e6', saree = '#b7a4d6', edge = '#6f5796', p = put(g, { skin: '#cf9f78', top: '#8d76b5', legs: saree, hair, glasses, shoe: '#7a5a48' });
+export const dadi = (g, { shawl, glasses = true, saree = '#b7a4d6', edge = '#6f5796', top = '#8d76b5' } = {}) => { // lavender saree, white hair in a bun
+  const hair = '#e4e2e6', p = put(g, { skin: '#cf9f78', top, legs: saree, hair, glasses, shoe: '#7a5a48' });
   curls(p, hair, [[-.08, .23, .02, .085], [.08, .23, .02, .085], [0, .25, -.06, .1]]); ball(p.head, .1, hair, [0, .1, -.27]); ball(p.head, .014, '#b3261e', [0, .115, .172], { noInk: true });
   p.skirt = add(p.g, new THREE.CylinderGeometry(.19, .3, .72, 24), saree, [0, .46, 0], { scale: [1, 1, .85] }); p.hem = cyl(p.g, .302, .305, .05, edge, [0, .12, 0], { scale: [1, 1, .85] });
   if (!shawl) { limb(p.g, [.17, 1.33, .07], [-.17, .86, .19], .06, saree); limb(p.g, [.19, 1.33, -.04], [.17, .8, -.2], .06, saree); limb(p.g, [.12, 1.33, .13], [-.2, .92, .2], .013, edge); }
@@ -130,7 +130,7 @@ export function rear() { // from the boot: the back of Dadi's seat, and the hill
 
 /* ---------- the showroom, drawn after the photos on deeemmmahindra.com ---------- */
 const SIGN = paint(2048, 330, c => { c.fillStyle = '#26282e'; c.fillRect(0, 0, 2048, 330); c.strokeStyle = RED; c.lineWidth = 14; c.beginPath(); c.moveTo(0, 312); c.lineTo(600, 312); c.lineTo(680, 270); c.lineTo(2048, 270); c.stroke(); c.drawImage(MARK, 315, 62, 335, 180); c.drawImage(WORD, 712, 122, 1000, 54); });
-export function showroom() {
+export function showroom(wish = 'Merry Christmas') {
   const g = set(), wall = '#e9ebee', F = -2.9;
   box(g, [40, .1, 40], '#c9bfb2', [0, -.05, 0]); box(g, [40, 30, .1], flat('#9fd0ee'), [0, 8, -16], { noInk: true });
   for (const [x, w, h] of [[-5.2, 2.8, 4.4], [5.3, 3, 5.2]]) box(g, [w, h, 2], '#d9c3a5', [x, h / 2, F - 2]);
@@ -140,7 +140,7 @@ export function showroom() {
   for (const x of [-2.03, 0, 2.03]) { add(g, new THREE.PlaneGeometry(1.74, 2.7), flat('#bfe4ee', { transparent: true, opacity: .22 }), [x, 1.42, F + .02], { noInk: true }); box(g, [1.74, .05, .05], '#8b9099', [x, 2.35, F]); }
   for (const x of [-2, 0, 2]) for (const z of [-1, -2.4]) box(g, [1.2, .04, .14], flat('#fff7da'), [x, 2.86, F + z], { noInk: true }); bulbs(g, -3.3, 3.3, 2.68, F + .4);
   box(g, [1.5, .95, .6], '#fffdf6', [1.95, .55, F - 2.6]); box(g, [1.5, .1, .64], RED, [1.95, 1.06, F - 2.6]); const other = suv(g, '#eef0f3'); other.position.set(-1.3, .1, F - 2.3); other.rotation.y = .9; // a desk and one more car inside
-  quad(g, 1.66, .3, paint(1000, 180, c => { c.lineWidth = 14; c.strokeStyle = RED; c.textAlign = 'center'; c.font = jak(112); c.strokeText('Merry Christmas', 500, 125); say(c, 'Merry Christmas', 500, 125, jak(112), '#fff'); }), [0, 2.14, F + .2]);
+  quad(g, 1.66, .3, paint(1000, 180, c => { c.lineWidth = 14; c.strokeStyle = RED; c.textAlign = 'center'; c.font = jak(112); c.strokeText(wish, 500, 125); say(c, wish, 500, 125, jak(112), '#fff'); }), [0, 2.14, F + .2]);
   pine(g, -2.1, F + .9, 1, true); pine(g, 2.2, F + .9, 1.15, true); return g;
 }
 export function floor() { // inside the showroom: the logo wall, a desk, two cars and the tree
