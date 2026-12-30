@@ -30,6 +30,9 @@ The first four verdicts are from story reels for another brand (Dec 2026); the r
 - **New Year ideas (user, 30 Dec 2026):** every story must reach 9 out of 10 in our own check before it is shown. Doubtful about M R Hyundai's
   "husband hides a warning light from his wife". Car & Bike's story in Hinglish, not English.
 
+- **Voice (user, 30 Dec 2026):** the Viraj voice of the Christmas films is "okay", but "everybody is using this same voice" on Instagram. Use a
+  different voice for each client, women's voices too, and send short samples of the story's own lines before recording the full voice.
+
 Add every new verdict here in the user's own words, with the client. It beats everything below.
 
 ## Why people stay, and why they send
