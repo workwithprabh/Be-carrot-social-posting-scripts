@@ -25,6 +25,9 @@ The first four verdicts are from story reels for another brand (Dec 2026); the r
   jumping". Use pauses and soft scene changes; "we can extend the length that is not a problem".
 - **Rejected (Hyundai):** heads or hair coming out of a car's roof. Look at every in-car scene close up, from the front and the side.
 - **Asked for (Hyundai):** Santa and a Christmas tree outside the showroom in the closing wish.
+- **Rejected (all, 30 Dec 2026):** the same cartoon for every client ("for every client, we are creating the same sort of cartoons"). M R Hyundai now has
+  cut paper (`story_kit/cut.js`), Mahindra Arav pen and watercolour (`story_kit/ink.js`); both run on `story_kit/flat.js`. Dee Emm Hyundai, Dee Emm
+  Mahindra and Car & Bike keep the 3D cartoon (`kit.js`, `look.js`). Also: a voice of its own per film, no two dealers of one brand alike.
 - **Rejected (Mahindra):** a jump from "he finds the letter" to "he goes for the car". The hero must be seen and heard understanding his mistake before he acts on it ("there is no narration where he realized").
 
 - **New Year ideas (user, 30 Dec 2026):** every story must reach 9 out of 10 in our own check before it is shown. Doubtful about M R Hyundai's
