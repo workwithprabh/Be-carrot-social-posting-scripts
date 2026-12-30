@@ -1,10 +1,10 @@
 # Kuch reh gaya (M R Hyundai, New Year 2027)
 
-**Status, 30 Dec 2026:** story approved by the user. Script waits for a yes. No voice, pictures or film yet. The people are made up, not real customers.
+**Status, 30 Dec 2026:** script approved by the user. Voice recorded (`voice.mp3`), waiting for a yes. No pictures or film yet. The people are made up, not real customers.
 
 **Object:** Papa's glasses. First picture: on his head while he looks for them. Last picture: he turns back to the new car.
 
-**Voice:** ElevenLabs Viraj `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`. 136 words, about 59 s before pauses (Viraj spoke about 2.3 words a second in "Roz Paanch Baje").
+**Voice:** ElevenLabs Viraj `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`. 136 words, about 59 s before pauses (Viraj spoke about 2.3 words a second in "Roz Paanch Baje"). Credits: 397.
 
 1. Papa purani gaadi mein chashma dhoondh rahe the. Chashma unke sar pe tha.
 2. 31 December. Purani gaadi exchange honi thi. M R Hyundai ek ghante mein band hone wala tha.

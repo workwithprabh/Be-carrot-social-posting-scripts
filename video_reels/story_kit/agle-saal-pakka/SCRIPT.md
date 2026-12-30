@@ -1,10 +1,10 @@
 # Agle saal pakka (Dee Emm Mahindra, New Year 2027)
 
-**Status, 30 Dec 2026:** story approved by the user. Script waits for a yes. No voice, pictures or film yet. The people are made up, not real customers.
+**Status, 30 Dec 2026:** script approved by the user. Voice recorded (`voice.mp3`), waiting for a yes. No pictures or film yet. The people are made up, not real customers.
 
 **Object:** The meter at 900 km. First picture and last picture (then 1,250).
 
-**Voice:** ElevenLabs Viraj `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`. 137 words, about 60 s before pauses (Viraj spoke about 2.3 words a second in "Roz Paanch Baje").
+**Voice:** ElevenLabs Viraj `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`. 137 words, about 60 s before pauses (Viraj spoke about 2.3 words a second in "Roz Paanch Baje"). Credits: 407.
 
 1. Nayi SUV. Teen mahine. Aur chali sirf nau sau kilometre.
 2. Dee Emm Mahindra ke advisor ne poocha, "Koi dikkat hai?" Papa bole, "Nahi. Time nahi mila."
