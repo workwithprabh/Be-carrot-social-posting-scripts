@@ -1,0 +1,22 @@
+# Barah baje se pehle kholna (Dee Emm Hyundai, New Year 2027)
+
+**Status, 30 Dec 2026:** story approved by the user. Script waits for a yes. No voice, pictures or film yet. The people are made up, not real customers.
+
+**Object:** The passenger seat and the car key. First picture: Neha hands over the key. Last picture: the key in her own hand.
+
+**Voice:** ElevenLabs Viraj `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`. 136 words, about 59 s before pauses (Viraj spoke about 2.3 words a second in "Roz Paanch Baje").
+
+1. Neha roz logon ko gaadi ki chaabi deti thi. Par khud kabhi driver seat pe nahi baithi.
+2. 31 December. Dee Emm Hyundai. Sharma ji aur unki wife ne Neha ko ek lifafa diya. "Barah baje se pehle kholna."
+3. Neha ghabra gayi. Shikayat hogi.
+4. Raat ko sab party ke liye nikle. "Neha, tum chalao." Neha boli, "Main auto le lungi." Hamesha ki tarah.
+5. Gyarah pachaas. Usne lifafa khola.
+6. Andar driving lessons ka form tha. Naam ki jagah likha tha, Neha.
+7. "Humne dekha hai. Har test drive mein, tum bagal wali seat pe baithti ho."
+8. Kuch din baad. Driver seat pe Neha. Bagal mein Mrs Sharma. Peeche Sharma ji.
+9. Gaadi hili bhi nahi thi. Dono ek saath bole, "Thoda dheere chalao."
+10. Is naye saal, driver seat pe khud baithna. Dee Emm Hyundai ki taraf se, Happy New Year!
+
+**End card:** Test drive book kijiye | 97736 47900 | Sector 14 | Sector 18 | Sector 49 | Daulatabad. "Cartoon car. Asli gaadi alag dikhti hai." Then "HAPPY NEW YEAR!" with the client's logo.
+
+**Sources:** numbers and places from `captions/STYLE.md` and `statics/clients.json`. No price, offer or model claim.

@@ -1,0 +1,24 @@
+# Agle saal pakka (Dee Emm Mahindra, New Year 2027)
+
+**Status, 30 Dec 2026:** story approved by the user. Script waits for a yes. No voice, pictures or film yet. The people are made up, not real customers.
+
+**Object:** The meter at 900 km. First picture and last picture (then 1,250).
+
+**Voice:** ElevenLabs Viraj `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`. 137 words, about 60 s before pauses (Viraj spoke about 2.3 words a second in "Roz Paanch Baje").
+
+1. Nayi SUV. Teen mahine. Aur chali sirf nau sau kilometre.
+2. Dee Emm Mahindra ke advisor ne poocha, "Koi dikkat hai?" Papa bole, "Nahi. Time nahi mila."
+3. Ghar pe Vihaan ke paas ek jar tha. Har trip ki ek chitthi.
+4. Sab pe Papa ka ek hi jawab. "Agle saal pakka."
+5. 31 December. Raat ke gyarah pachaas. Vihaan ne ek aur chitthi daali. Jar gir gaya.
+6. Papa uthane lage. Ek chitthi peeli thi. Aur likhawat, Vihaan ki nahi thi.
+7. "Papa, pahaad kab jayenge?" Neeche likha tha, "Agle saal pakka."
+8. Woh chitthi Papa ki thi. Jab woh aath saal ke the.
+9. Aur woh pahaad, kabhi nahi gaye.
+10. Ek January. Subah. Gaadi start hui.
+11. Shaam ko advisor ko photo aayi. Pahaad. Aur meter. Barah sau pachaas.
+12. Is saal, "agle saal" mat bolna. Dee Emm Mahindra ki taraf se, Happy New Year!
+
+**End card:** Test drive book kijiye | 95995 58379 | Gurgaon mein 6 showrooms. "Cartoon car. Asli gaadi alag dikhti hai." Then "HAPPY NEW YEAR!" with the client's logo.
+
+**Sources:** numbers and places from `captions/STYLE.md` and `statics/clients.json`. No price, offer or model claim.
