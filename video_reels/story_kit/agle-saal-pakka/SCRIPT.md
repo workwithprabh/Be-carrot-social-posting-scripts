@@ -4,7 +4,7 @@
 
 **Object:** The meter at 900 km. First picture and last picture (then 1,250).
 
-**Voice:** ElevenLabs Viraj `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`. 137 words, about 60 s before pauses (Viraj spoke about 2.3 words a second in "Roz Paanch Baje"). Credits: 407.
+**Voice:** ElevenLabs Gaurav `7hc3G9nKD8vQUX1a9QC1`, `eleven_v4`, 60.3 s, 407 credits (30 Dec 2026). The user asked for voices other than Viraj and picked Aarohi and Gaurav; the two dealers of one brand never share a voice. Every line was checked with speech-to-text.
 
 1. Nayi SUV. Teen mahine. Aur chali sirf nau sau kilometre.
 2. Dee Emm Mahindra ke advisor ne poocha, "Koi dikkat hai?" Papa bole, "Nahi. Time nahi mila."

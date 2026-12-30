@@ -4,7 +4,7 @@
 
 **Object:** A red cycle bell on Riya's key ring. First picture: beside the covered car. Last picture: Papa rings it.
 
-**Voice:** ElevenLabs Viraj `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`. 135 words, about 59 s before pauses (Viraj spoke about 2.3 words a second in "Roz Paanch Baje"). Credits: 411 for the take, 299 for new versions of lines 4, 7 and 8.
+**Voice:** ElevenLabs Aarohi `rqIg3iVrlZOAkxCMdelQ`, `eleven_v4`, 58.6 s, 416 credits (30 Dec 2026). The user asked for voices other than Viraj and picked Aarohi and Gaurav; the two dealers of one brand never share a voice. Every line was checked with speech-to-text.
 
 1. Riya ne apni pehli gaadi khareedi. Aur ghar laate hi, cover se dhak di.
 2. 31 December. Raat ko Papa aa rahe the. Riya ne bola tha, "Nayi gaadi li hai."
@@ -18,7 +18,7 @@
 10. Barah baje Papa bole, "Chal. Is baar tu mujhe ghuma."
 11. Khushi kabhi second-hand nahi hoti. Dee Emm Car and Bike ki taraf se, Happy New Year!
 
-"Nayi" before "hai" or "thi" was heard as "nahi", so lines 4, 7 and 8 come from a second recording, written with "नयी"; line 4 gained the word "gaadi".
+"Nayi" was heard as "nahi" with the first voice, so the voice text says "नयी" and line 4 gained the word "gaadi".
 
 **End card:** Apni pehli gaadi dekhne aaiye | 98185 64808 | Sector 18, Gurgaon. "Cartoon car. Asli gaadi alag dikhti hai." Then "HAPPY NEW YEAR!" with the client's logo.
 

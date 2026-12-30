@@ -4,7 +4,7 @@
 
 **Object:** The passenger seat and the car key. First picture: Neha hands over the key. Last picture: the key in her own hand.
 
-**Voice:** ElevenLabs Viraj `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`. 136 words, about 59 s before pauses (Viraj spoke about 2.3 words a second in "Roz Paanch Baje"). Credits: 420.
+**Voice:** ElevenLabs Aarohi `rqIg3iVrlZOAkxCMdelQ`, `eleven_v4`, 59.7 s, 420 credits (30 Dec 2026). The user asked for voices other than Viraj and picked Aarohi and Gaurav; the two dealers of one brand never share a voice. Every line was checked with speech-to-text.
 
 1. Neha roz logon ko gaadi ki chaabi deti thi. Par khud kabhi driver seat pe nahi baithi.
 2. 31 December. Dee Emm Hyundai. Sharma ji aur unki wife ne Neha ko ek lifafa diya. "Barah baje se pehle kholna."

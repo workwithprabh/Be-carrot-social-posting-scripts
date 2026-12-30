@@ -4,7 +4,7 @@
 
 **Object:** The old horn. First picture: beside the new one on Aman's bench. Last sound: two beeps at the gate.
 
-**Voice:** ElevenLabs Viraj `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`. 137 words, about 60 s before pauses (Viraj spoke about 2.3 words a second in "Roz Paanch Baje"). Credits: 417.
+**Voice:** ElevenLabs Aarohi `rqIg3iVrlZOAkxCMdelQ`, `eleven_v4`, 64.2 s, 417 credits (30 Dec 2026). The user asked for voices other than Viraj and picked Aarohi and Gaurav; the two dealers of one brand never share a voice. Every line was checked with speech-to-text.
 
 1. Horn kharab tha. Naya saamne rakha tha. Par customer bola, "Nahi. Yahi horn chahiye."
 2. 31 December. Mahindra Arav mein Aman ki aakhri gaadi. Kamal ko barah baje tak gaon pahunchna tha.

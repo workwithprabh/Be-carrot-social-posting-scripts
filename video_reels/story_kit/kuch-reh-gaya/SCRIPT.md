@@ -4,7 +4,7 @@
 
 **Object:** Papa's glasses. First picture: on his head while he looks for them. Last picture: he turns back to the new car.
 
-**Voice:** ElevenLabs Viraj `3AMU7jXQuQa3oRvRqUmb`, `eleven_v4`. 136 words, about 59 s before pauses (Viraj spoke about 2.3 words a second in "Roz Paanch Baje"). Credits: 397.
+**Voice:** ElevenLabs Gaurav `7hc3G9nKD8vQUX1a9QC1`, `eleven_v4`, 55.0 s, 397 credits (30 Dec 2026). The user asked for voices other than Viraj and picked Aarohi and Gaurav; the two dealers of one brand never share a voice. Every line was checked with speech-to-text.
 
 1. Papa purani gaadi mein chashma dhoondh rahe the. Chashma unke sar pe tha.
 2. 31 December. Purani gaadi exchange honi thi. M R Hyundai ek ghante mein band hone wala tha.

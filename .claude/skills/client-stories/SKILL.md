@@ -95,7 +95,7 @@ Capital Hyundai is no longer a client (user, 6 Dec 2026): no stories for it unle
 | **M R Hyundai** (Ghaziabad) | Hinglish, playful, a wink at the end | Hyundai, as above, but its own places and people, so the two dealers never look alike | Service and car care first |
 | **Arav Mahindra** (Gurgaon, Manesar) | Hinglish, friendly; "sir" fits | Mahindra: Anton caps, red `#E31837`, dark `#0B0B0D` | SUVs, service, and pickups for business (only this client sells pickups) |
 | **Dee Emm Mahindra** (Gurgaon) | Hinglish; the name is written DEE EMM MAHINDRA | Mahindra, as above, but its own places and people | XUV 3XO ZNG, electric SUVs, family trips |
-| **Car & Bike** (Sector 18, Gurgaon) | Plain English, a Hinglish hook is fine; no emojis | Black and yellow/gold | Buying or selling a used car, trust, papers |
+| **Car & Bike** (Sector 18, Gurgaon) | Hinglish for films (user, 30 Dec 2026), plain English captions; no emojis | Black and yellow/gold | Buying or selling a used car, trust, papers |
 
 - Take phone numbers, locations and the logo from `captions/STYLE.md` and `statics/clients.json` every time, never from memory or from this file.
   A service story shows the service contacts, a sales story the showroom's. Dee Emm Mahindra uses its EV logo only for EV stories.
