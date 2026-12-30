@@ -27,6 +27,9 @@ The first four verdicts are from story reels for another brand (Dec 2026); the r
 - **Asked for (Hyundai):** Santa and a Christmas tree outside the showroom in the closing wish.
 - **Rejected (Mahindra):** a jump from "he finds the letter" to "he goes for the car". The hero must be seen and heard understanding his mistake before he acts on it ("there is no narration where he realized").
 
+- **New Year ideas (user, 30 Dec 2026):** every story must reach 9 out of 10 in our own check before it is shown. Doubtful about M R Hyundai's
+  "husband hides a warning light from his wife". Car & Bike's story in Hinglish, not English.
+
 Add every new verdict here in the user's own words, with the client. It beats everything below.
 
 ## Why people stay, and why they send
