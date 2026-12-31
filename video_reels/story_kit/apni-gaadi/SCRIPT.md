@@ -22,3 +22,5 @@
 **End:** only HAPPY NEW YEAR! above the showroom's own board (user, 31 Dec 2026: "just write happy new year in the end and remove the test drive thing"). Phone, showrooms and "Kahani kaalpanik hai" go in the caption.
 
 **Sources:** phone and six showrooms from `captions/STYLE.md` and `statics/clients.json`. No price, offer or model name. **To confirm with the client:** the showroom gives deliveries on 1 January.
+
+**New sound, 31 Dec 2026** (user: "Add sound to both films"): music and effects from ElevenLabs in `audio/`, the narrator's quiet lines brought closer to the loud ones. The pictures are untouched. Not posted; waiting for the final yes.

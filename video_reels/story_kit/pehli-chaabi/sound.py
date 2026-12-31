@@ -30,8 +30,6 @@ snd('doors', .4, v(26.15), .4)  # the doors swing open
 for f0 in (30.2, 31.3, 32.7, 34.0): snd('car-pass', 2.2, v(f0) + 3.4, .13, fade=.4)
 snd('cheer', 0, v(40.4), .22, fade=.6)
 snd('music', 0, 0, .46, to=music, fade=.5)
-N = len(music); speech = np.zeros(N); o = int(.3 * SR); m = min(len(voice), N - o); speech[o:o + m] = np.abs(voice[:m]) > .02
-w = SR // 2; c = np.cumsum(np.pad(speech, (w, w))); speech = np.minimum(1, 6 * (c[2 * w:] - c[:-2 * w]) / (2 * w))  # 1 while someone speaks, with half a second of slope
-music *= (1 - .4 * gate(-1, v(3.4), .6)) * (1 - .62 * speech) * (1 - .75 * gate(v(25.0), v(26.4), .35))  # softer under the voice, almost gone while the doors are shut
+music *= (1 - .4 * gate(-1, v(3.4), .6)) * (1 - .62 * speech(voice)) * (1 - .75 * gate(v(25.0), v(26.4), .35))  # softer under the voice, almost gone while the doors are shut
 finish(fx + music, voice, sys.argv[2])
 print('%.1f s, voice %.1f dB, notes %.1f, effects %.1f' % (END, r(voice, 0, v(40)), r(music, v(12), v(23)), r(fx, 0, v(40))))

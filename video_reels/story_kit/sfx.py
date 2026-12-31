@@ -17,6 +17,17 @@ def gate(a, b, fade=.25):
 def clip(path, hit, t, vol, a=0, b=None, to=None, fade=.04):  # a recorded sound, peak 1: seconds a to b of the file, with its moment `hit` at film time t
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'f4')[int(a * SR):int(b * SR) if b else None].astype(float)
     n, k = len(x), int(fade * SR); x *= np.minimum(1, np.minimum(np.arange(n) / 90, (n - np.arange(n)) / k)) / np.abs(x).max(); put(x, t - hit + a, vol, to)
+def bed(path, t, db, a=0, b=None, fade=.5):  # recorded music on the music track at a set loudness: seconds a to b of the file, from film time t
+    x = np.zeros(N); clip(path, 0, t - a, 1, a, b, to=x, fade=fade); q = x[x != 0]; music[:] += x * 10 ** (db / 20) / np.sqrt(np.mean(q ** 2))
+def speech(voice):  # 1 while someone speaks, 0 in the pauses, with half a second of slope: to turn the music down under the voice
+    s = np.zeros(N); o = int(.3 * SR); m = min(len(voice), N - o); s[o:o + m] = np.abs(voice[:m]) > .02
+    w = SR // 2; c = np.cumsum(np.pad(s, (w, w))); return np.minimum(1, 6 * (c[2 * w:] - c[:-2 * w]) / (2 * w))
+def even(voice, k=.6):  # brings every phrase k of the way to the same loudness; a phrase ends at a .25 s pause
+    n = SR // 20; e = np.sqrt(np.mean(voice[:len(voice) // n * n].reshape(-1, n) ** 2, 1)); on = np.convolve(e > .005, np.ones(5), 'same') > 0
+    edge = np.flatnonzero(np.diff(np.pad(on.astype(int), 1))); spans = [(a, b, 20 * np.log10(np.sqrt(np.mean(e[a:b][e[a:b] > .005] ** 2)))) for a, b in zip(edge[::2], edge[1::2]) if (e[a:b] > .005).any()]
+    mid = np.median([d for *_, d in spans]); g = np.zeros(len(e))
+    for a, b, d in spans: g[a:b] = np.clip(k * (mid - d), -4, 7)
+    return voice * 10 ** (np.interp(np.arange(len(voice)) / n, np.arange(len(e)) + .5, g) / 20)
 def tone(f, d, decay, harm=(1,)):
     t = np.arange(int(SR * d)) / SR; return sum(h * np.sin(2 * np.pi * f * (i + 1) * t) for i, h in enumerate(harm)) * np.exp(-t * decay) * np.minimum(1, t / .004)
 def hiss(d, lo, hi, decay):

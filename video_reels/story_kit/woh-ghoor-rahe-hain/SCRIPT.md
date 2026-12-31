@@ -25,3 +25,5 @@ Cartoon car. Asli gaadi alag dikhti hai. Then HAPPY NEW YEAR! with the logo.
 **Facts:** 24x7 roadside help for breakdowns, complimentary in the basic warranty period, parts not included: hyundai.com/in roadside assistance page, read 31 Dec 2026.
 Car does not start: "Check the battery connections to be sure they are clean and tight" (Creta owner's manual, Hyundai India, Sep 2020 - Jan 2024). Contacts: captions/STYLE.md, service reels.
 **Draw it right:** car stopped, engine, music and headlights off while he tightens the clamp with a small spanner, only Vikas touches the battery, seat belts on.
+
+**New sound, 31 Dec 2026** (user: "Add sound to both films"): music and effects from ElevenLabs in `audio/`, the narrator's quiet lines brought closer to the loud ones. The pictures are untouched. Not posted; waiting for the final yes.
