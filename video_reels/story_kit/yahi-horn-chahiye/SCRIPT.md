@@ -1,5 +1,7 @@
 # Yahi horn chahiye (Mahindra Arav, New Year 2027)
 
+**On hold, 31 Dec 2026:** the user chose a thank-you film for New Year instead (`pehli-chaabi`). Voice and pictures are kept.
+
 **Status, 30 Dec 2026:** script approved by the user. The user asked for a look different from the other clients: now pen and watercolour (`ink.js`). New voice (`voice.mp3`) and new still pictures (`stills.js`) sent, waiting for a yes. No film yet. The people are made up, not real customers.
 
 **Object:** The old horn. First picture: beside the new one on Aman's bench. Last sound: two beeps at the gate.

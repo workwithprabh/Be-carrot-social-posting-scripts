@@ -43,6 +43,9 @@ The first four verdicts are from story reels for another brand (Dec 2026); the r
 - **Rejected (Hyundai jam film, 31 Dec 2026):** subtitles "not middle line" and the service advisor "overlapping the car". Subtitles: one text size, centred in one box on
   one fixed line, never over a face (`woh-ghoor-rahe-hain/film.js`). People walk beside a car, never through its corner: check every scene for body parts inside a car, neighbours' cars too.
 
+- **Asked for (Dee Emm Mahindra, 31 Dec 2026):** no selling card on a greeting film: "just write happy new year in the end and remove the test drive thing".
+- **Asked for (Mahindra Arav, 31 Dec 2026):** instead of the horn story, "something different": the dealer thanks Gurgaon for its trust, from one showroom to three.
+
 Add every new verdict here in the user's own words, with the client. It beats everything below.
 
 ## Why people stay, and why they send
