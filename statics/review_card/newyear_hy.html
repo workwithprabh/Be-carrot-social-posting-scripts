@@ -1,38 +1,42 @@
 <!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:Mont;font-weight:500;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2)}
 @font-face{font-family:Mont;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
 @font-face{font-family:Mont;font-weight:700;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2)}
 @font-face{font-family:Mont;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
-*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;position:relative;overflow:hidden;background:#050a18;color:#fff;font-family:Mont}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Mont}
 .l{position:absolute;left:0;top:0;width:1080px;height:1350px}
-.pill{position:absolute;right:48px;top:50px;display:flex;align-items:center;gap:12px}.pill span{border:2px solid #fff;border-radius:30px;height:46px;padding:0 24px 0 18px;display:flex;align-items:center;gap:11px;font:600 21px/1 Mont}
-.shade{position:absolute;left:0;right:0;bottom:0}
-.logo{position:absolute;left:48px;top:44px;height:59px}
-.h{position:absolute;left:0;right:0;top:146px;text-align:center}.h b{display:block;font:700 92px/1.05 Mont;letter-spacing:-2.5px}.h i{display:block;margin-top:14px;font:500 32px/1.3 Mont;font-style:normal;color:#dff4fb}
-.car{position:absolute}
-.ft{position:absolute;left:48px;right:48px;bottom:40px;display:grid;grid-template-columns:1fr auto;row-gap:13px;align-items:end}
-.ft b{font:800 30px/1 Mont}.ft b+b{font-size:38px}.ft i{font:600 20px/1 Mont;font-style:normal;letter-spacing:.6px;color:#d5dfea}
+.pill{position:absolute;right:48px;top:46px;display:flex;align-items:center;gap:12px}.pill span{border:2px solid currentColor;border-radius:30px;height:46px;padding:0 24px 0 18px;display:flex;align-items:center;gap:11px;font:600 21px/1 Mont}
+.logo{position:absolute;left:48px;top:42px;height:56px}body{background:#bfe0f5;color:#002c5f}
+.h{position:absolute;left:0;right:0;top:132px;text-align:center}.h b{display:block;font:700 72px/1.05 Mont;letter-spacing:-1.5px}.h i{display:block;font:600 32px/1.2 Mont;font-style:normal;margin-top:10px;color:#0b4a86}
+.foot{position:absolute;left:0;right:0;bottom:0;height:124px;background:#002c5f;color:#fff}.foot b{position:absolute;left:48px;top:31px;font:800 28px/1 Mont;letter-spacing:.3px}.foot i{position:absolute;left:48px;top:73px;font:600 19px/1 Mont;font-style:normal;letter-spacing:.6px;color:#cfe6f5}.foot span{position:absolute;right:48px;top:40px;font:800 42px/1 Mont}
 </style>
-<img class="l" src="h_bg.jpg"><canvas class="l" id="sky"></canvas><canvas class="l" id="pool" style="mix-blend-mode:screen"></canvas>
-<div id="cars"></div>
-<div class="shade" style="height:250px;background:linear-gradient(transparent,rgba(3,8,20,.8) 55%,rgba(3,8,20,.96))"></div>
-<canvas class="l" id="glow" style="mix-blend-mode:screen"></canvas>
-<img class="logo" src="DEH_white_hr.png"><div class="pill"><svg width="24" height="30" viewBox="0 0 24 30"><path d="M12 0a12 12 0 0 1 12 12c0 7-7 10-12 18C7 22 0 19 0 12A12 12 0 0 1 12 0z" fill="#34A853"/><path d="M12 0a12 12 0 0 1 10 5.4L12 12z" fill="#4285F4"/><path d="M12 0v12L2 5.4A12 12 0 0 1 12 0z" fill="#EA4335"/><path d="M2 5.4 12 12 3 20A12 12 0 0 1 2 5.4z" fill="#FBBC04"/><circle cx="12" cy="12" r="4.4" fill="#fff"/></svg><span><svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="7" cy="7" r="5"/><path d="M11 11l5 5"/></svg>Dee Emm Hyundai</span></div>
-<div class="h"><b>Happy New Year</b><i>Here’s to every new kilometre, together.</i></div>
-<div class="ft"><b>DEE EMM HYUNDAI GURGAON</b><b>97736 47900</b><i>SECTOR 14 &nbsp;|&nbsp; SECTOR 18 &nbsp;|&nbsp; SECTOR 49 &nbsp;|&nbsp; DAULATABAD</i></div>
-<script src="newyear_fx.js"></script><script>
-// cars: s = css px per photo px, cx = centre, fy = y where the tyres stand; lamps in photo px
-const CARS=[{n:'bayon',s:.80,cx:203,fy:1108,tyre:398,lamps:[[402,214],[718,214]]},{n:'venue',s:.80,cx:877,fy:1108,tyre:405,lamps:[[424,276],[696,276]]},{n:'creta',s:.93,cx:540,fy:1146,tyre:398,lamps:[[384,190],[736,190]]}];
-let g=ctx2('glow'),p=ctx2('pool');
-for(const c of CARS){const l=c.cx-560*c.s,t=c.fy-c.tyre*c.s;const i=new Image();i.src='h_'+c.n+'.png';i.className='car';i.style.cssText=`left:${l}px;top:${t}px;width:${1120*c.s}px;filter:brightness(${c.n=='creta'?.9:.95}) contrast(1.05)`;document.getElementById('cars').append(i);
- for(const [a,b] of c.lamps){lamp(g,l+a*c.s,t+b*c.s,c.n=='creta'?70:58,'214,236,255')}
- p.save();p.translate(c.cx,c.fy+30);p.scale(1,.2);glow(p,0,0,480*c.s,'170,205,245',.26);p.restore()}
-let x=ctx2('sky');stars(x,170,560,9);
-// drone show: the number as evenly spaced lights
-const o=document.createElement('canvas');o.width=1080;o.height=420;const q=o.getContext('2d');q.font='800 372px Mont';q.textAlign='center';q.textBaseline='middle';q.letterSpacing='6px';
-document.fonts.load('800 372px Mont').then(()=>{q.fillText('2027',543,215);const d=q.getImageData(0,0,1080,420).data,r=rng(4),S=11.5;glow(x,540,545,470,'0,140,200',.34);
- for(let a=0,row=0;a<420;a+=S*.866,row++)for(let b=(row%2)*S/2;b<1080;b+=S){if(d[(Math.round(a)*1080+Math.round(b))*4+3]<128)continue;const X=b+(r()-.5)*1.6,Y=a+330+(r()-.5)*1.6,k=.85+.15*r();glow(x,X,Y,10,'60,200,250',.8*k);x.fillStyle=`rgba(235,252,255,${k})`;x.beginPath();x.arc(X,Y,2.7,0,7);x.fill()}
- for(let i=0;i<46;i++){const X=r()*1080,Y=680+r()*60*(1-Math.abs(X-540)/900);glow(x,X,Y,6,'120,215,250',.5);x.fillStyle='rgba(235,252,255,.8)';x.beginPath();x.arc(X,Y,1.2,0,7);x.fill()}
- burst(x,88,296,76,'255,214,150',3,60);burst(x,994,298,80,'255,214,150',6,62);burst(x,205,706,40,'255,214,150',11,40);burst(x,742,700,36,'255,214,150',17,38);
- document.body.dataset.ready=1});
+<div class="l" style="background:radial-gradient(620px 420px at 82% 27%,#fff7dc,#ffe0a6 26%,rgba(255,214,160,.35) 60%,transparent),linear-gradient(#a9d6f5,#d9edf7 24%,#ffe9cf 40%)"></div>
+<svg class="l" id="s" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg"></svg>
+<img class="logo" src="DEH_blue_hr.png"><div class="pill"><svg width="24" height="30" viewBox="0 0 24 30"><path d="M12 0a12 12 0 0 1 12 12c0 7-7 10-12 18C7 22 0 19 0 12A12 12 0 0 1 12 0z" fill="#34A853"/><path d="M12 0a12 12 0 0 1 10 5.4L12 12z" fill="#4285F4"/><path d="M12 0v12L2 5.4A12 12 0 0 1 12 0z" fill="#EA4335"/><path d="M2 5.4 12 12 3 20A12 12 0 0 1 2 5.4z" fill="#FBBC04"/><circle cx="12" cy="12" r="4.4" fill="#fff"/></svg><span><svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="7" cy="7" r="5"/><path d="M11 11l5 5"/></svg>Dee Emm Hyundai</span></div>
+<div class="h"><b>Happy New Year 2027</b><i>From our family to yours</i></div>
+<div class="foot"><b>DEE EMM HYUNDAI GURGAON</b><i>SECTOR 14 &nbsp;|&nbsp; SECTOR 18 &nbsp;|&nbsp; SECTOR 49 &nbsp;|&nbsp; DAULATABAD</i><span>97736 47900</span></div>
+<script src="newyear_fx.js"></script><script src="newyear_family.js"></script><script>
+const T=318,B=420,G=930;
+let g=`<defs>${DEFS}<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4d3"/><stop offset=".45" stop-color="#b9dbe8"/><stop offset="1" stop-color="#f1e6d2"/></linearGradient><linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6472"/><stop offset="1" stop-color="#333b47"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe3d2"/><stop offset="1" stop-color="#cdbfae"/></linearGradient></defs>`;
+// clouds
+g+=[[180,268,1],[905,250,.8]].map(c=>`<g transform="translate(${c[0]},${c[1]}) scale(${c[2]})" fill="#fff" opacity=".75"><ellipse rx="70" ry="13"/><ellipse cx="-18" cy="-12" rx="30" ry="15"/><ellipse cx="18" cy="-15" rx="24" ry="17"/></g>`).join('');
+// glass hall with lit ceiling, desk and brand wall
+g+=`<rect x="34" y="${B}" width="1012" height="${G-B}" fill="url(#gl)"/>`;
+for(let r=0;r<3;r++)for(let i=0;i<13;i++)g+=`<ellipse cx="${540+(i-6)*(78-r*12)}" cy="${B+20+r*20}" rx="${9-r*2}" ry="${3.4-r*.7}" fill="#fffbe8"/>`;
+g+=`<rect x="380" y="520" width="320" height="270" fill="#dfe9ef" stroke="#93a9b8" stroke-width="2"/><rect x="380" y="520" width="320" height="6" fill="#00aad2"/><rect x="34" y="800" width="1012" height="${G-800}" fill="#f6ecdb" opacity=".8"/>`+plant(330,880,1,'#f4f1ea','#3f8a4c')+plant(752,880,1,'#f4f1ea','#3f8a4c');
+for(const X of[34,176,318,460,620,762,904,1046])g+=`<rect x="${X-2.5}" y="${B}" width="5" height="${G-B}" fill="#8fa7b5"/>`+[500,640,780].map(Y=>`<circle cx="${X}" cy="${Y}" r="6" fill="#cfdbe2" stroke="#6c8291" stroke-width="1.6"/>`).join('');
+g+=`<path d="M60 ${B}L170 ${B}L70 ${G-40}L38 ${G-40}L38 700ZM330 ${B}L380 ${B}L322 700L322 480ZM780 ${B}L880 ${B}L790 ${G-60}L766 ${G-60}L766 640ZM930 ${B}L960 ${B}L908 760L908 560Z" fill="#fff" opacity=".34"/>`;
+g+=`<rect x="0" y="${B}" width="38" height="${G-B}" fill="#4a5360"/><rect x="1042" y="${B}" width="38" height="${G-B}" fill="#4a5360"/><rect x="0" y="${T}" width="1080" height="${B-T}" fill="url(#bd)" stroke="${INK}" stroke-width="3"/><rect x="0" y="${B-10}" width="1080" height="10" fill="#aeb9c4"/>`;
+// real sign: emblem and HYUNDAI cut from the client's own logo file
+g+=`<svg x="50" y="340" width="112" height="56" viewBox="0 0 472 236"><image href="DEH_white_hr.png" width="1252" height="236"/></svg><svg x="180" y="346" width="262" height="44" viewBox="545 128 705 108" preserveAspectRatio="xMidYMid meet"><image href="DEH_white_hr.png" width="1252" height="236"/></svg><text x="1032" y="378" text-anchor="end" font-family="Mont" font-weight="600" font-size="30" fill="#fff">Dee Emm Hyundai</text>`;
+const fl=['#00aad2','#ffffff','#ffc94d','#002c5f'];const bun=(x0,x1,y)=>{let s=ln(`M${x0} ${y}Q${(x0+x1)/2} ${y+62} ${x1} ${y}`,'#3a4653',2);for(let i=0;i<9;i++){const t=(i+.5)/9,X=x0+(x1-x0)*t,Y=y+4*31*t*(1-t);s+=`<path d="M${X-13} ${Y}L${X+13} ${Y}L${X} ${Y+27}Z" fill="${fl[i%4]}" stroke="${INK}" stroke-width="1.6"/>`}return s};
+g+=bun(12,372,B)+bun(708,1068,B)+bun(372,708,B);
+// forecourt
+g+=`<rect x="0" y="${G}" width="1080" height="${1350-G}" fill="url(#fl)"/>`;for(let i=-9;i<=9;i++)g+=ln(`M${540+i*70} ${G}L${540+i*170} 1350`,'#b3a38f',1.6,.6);for(const Y of[958,1000,1060,1140])g+=ln(`M0 ${Y}L1080 ${Y}`,'#b3a38f',1.6,.6);
+g+=`<rect x="0" y="${G-8}" width="1080" height="14" fill="#b9ab98" stroke="${INK}" stroke-width="2"/>`;
+for(const[X,k]of[[38,-1],[1042,1]]){const S=[[0,600,38,'#00aad2'],[k*-46,640,33,'#ffffff'],[k*-4,684,36,'#1c5fae'],[k*-50,722,31,'#ffc94d'],[k*-10,762,32,'#ffffff']];g+=S.map(b=>ln(`M${X+b[0]} ${b[1]+b[2]}Q${X-k*20} 830 ${X-k*16} 960`,'#6c7f8c',1.6,.8)).join('')+S.map(b=>balloon(X+b[0],b[1],b[2],b[3],k*6)).join('')}
+const F=[[132,1130,.93,'man','sonB',{kind:'blazer',top:'#1c4f8f',shirt:'#ffffff',pant:'#e6dccb',pose:'down',sq:'#ffffff',shoe:'#5a3520'}],[948,1130,.93,'man','sonA',{kind:'bandhgala',top:'#efe6d4',pant:'#efe6d4',pose:'down',sq:'#e8641b',shoe:'#5a3520'}],
+[282,1132,.97,'woman','wifeB',{kind:'saree',top:'#0f6d8c',skirt:'#1590b0',drape:'#23a6c6',pose:'half',bangle:'#0f6d8c'}],[798,1132,.97,'woman','wifeA',{kind:'suit',top:'#d64a72',drape:'#fbe3ea',pant:'#fff3f5',pose:'down'}],[540,1120,.98,'woman','sister',{kind:'gown',top:'#5a3f8f',pose:'clasp'}]];
+const D=[[404,1196,1,'dadA',{kind:'blazer',top:'#24355a',shirt:'#fbf7ef',tie:'#0f7fa8',pant:'#24355a',seat:'#1c5fae',sq:'#fff'}],[676,1196,1,'dadB',{kind:'kurta',top:'#ffffff',jacket:'#6d5440',pant:'#ffffff',seat:'#1c5fae',sq:'#ffc94d'}]];
+g+=F.map(f=>shadow(f[0]+10,f[1]-4,96*f[2],.3)).join('')+F.map(f=>at(f[0],f[1],f[2],(f[3]=='man'?man:woman)({...P[f[4]],...f[5]}))).join('')+D.map(d=>shadow(d[0]+8,d[1]-2,140,.34)).join('')+D.map(d=>at(d[0],d[1],d[2],seated({...P[d[3]],...d[4]}))).join('');
+document.getElementById('s').innerHTML=g;
 </script>

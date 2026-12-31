@@ -106,20 +106,18 @@ for a background, so it isn't used for this.
 - Dee Emm Mahindra (DEM-FST-2611-01, `gurpurab6.html`, 24 Nov 2026): full photo + portrait card. The first version (Kartarpur photo cut by a diagonal, Guru Ji as a cut-out on charcoal) was rejected: "this cutout style is not looking good". Now the photo of Gurdwara Darbar Sahib, Kartarpur (Shahzaib Damn Cruze, CC BY-SA 4.0, 3840 px thumb cropped to 4:5 with the gurdwara right of centre so its spire stays clear of the headline) fills the post; the Anton wish sits over the sky on the left; the Guru Nanak Dev Ji illustration is shown inside a gold-framed portrait card on its own warm sunburst background (not cut out on the photo; fit it so the palm with ੴ shows); red label naming the gurdwara and the teaching Sewa over the darkened marble; twin-peaks white logo 86 px; footer with the six locations and the phone. Rejected for this post: the Janamsakhi Sacha Sauda paintings (unclothed ascetics), a 19th-century painting of Guru Nanak with a tilak (may offend), and a langar photo (conflicting credit, identifiable people).
 - Car & Bike (CB-FST-2611-01, `gurpurab7.html`, 24 Nov 2026): black and gold. The Guru Nanak Dev Ji illustration gradient-mapped to a gold tone (`gn_gold.png`: luminance mapped black > bronze > gold > cream, 15% of the original colour kept) blending into the black on the right, Playfair italic gold wish on the left, the teaching Sach with Guru Nanak Dev Ji's words "Truth is high, but higher still is truthful living.", a night photo of Sri Harmandir Sahib (Sasha India, CC BY-SA 2.0) across the bottom with a dark `shade` so the place name and credit read over the reflections. car&bike logo 51 px (20% under 64). Caption in English, no emojis (Car & Bike style).
 
-## New Year 2027, one design per client: `newyear_m.html`, `newyear_hy.html` (1 Jan 2027)
-**Rejected first version (user: "This is very plain"):** a flat 2027 over a desert Thar photo, and an odometer on a light
-studio. The user asked to follow what the brands and the clients' own pages post (December feed of Dee Emm Mahindra, @mahindra_auto,
-@mahindrathar): cinematic night scenes, headlights on, city lights, fireworks, a centred headline with a thin ornament
-line, the Google Maps search pill top right, "BOOK YOURS WITH ..." and the phone at the bottom.
-`node render_newyear.js` renders both at 2160x2700, then `python save.py out_ny/ --ig`. Build folder: Montserrat and Anton
-from @fontsource, `newyear_fx.js` (fireworks, stars, drone show, headlight glow, all drawn in code, no AI), the layers from
-`newyear_prep.py`, `DEM_ice_white.png` and `DEH_white_hr.png` (the repo's black and blue logos turned white).
-- Dee Emm Mahindra (DEM-FST-2701-01): Mahindra's own night photo of the red XUV 3XO ZNG above the city, new sky with
-  fireworks, a glowing gold 2027 behind the car. `xuv3xo.jpg`: https://auto.mahindra.com/dw/image/v2/BKRC_PRD/on/demandware.static/-/Sites-amc-Library/default/dwb588047f/X3XO/02-BACAP-3XO-1080x1794.webp
-- Dee Emm Hyundai (DEH-FST-2701-01): BAYON, Creta and Venue on Hyundai's own night plaza, a drone show writes 2027.
-  `plaza.jpg`: https://www.hyundai.com/content/dam/hyundai/in/en/data/find-a-car/venue/night_bg.jpg
-  Cars: 360 viewer frame 8 (path in the Gurpurab notes): `bayon` fiery-red, `Creta` atlas-white, `Venue` mystic-sapphire,
-  saved as `car_<name>.png`. The plaza is made for these cut-outs: use it for other night line-ups too.
+## New Year 2027, showroom and family: `newyear_m.html`, `newyear_hy.html` (1 Jan 2027)
+Verdicts so far: a flat 2027 over a car photo was "very plain"; night scenes with cars (in git history, commit "night
+scenes in the brands' own style") were replaced because the user asked for "showroom driven, and the Dee Emm family driven",
+cars can be left out. The family: two older Sikh fathers, two sons, their wives, and the sister. No mothers.
+`newyear_family.js` draws the seven people in SVG (`man`, `woman`, `seated`, looks in `P`), so a festival post can reuse them.
+Their looks are based on the clients' reels (Raksha Bandhan 2025, pre-owned showroom opening, team awards night).
+No single photo of all seven was found on either page. It is a drawing: never paste real people into a scene they were not in.
+- Dee Emm Mahindra (DEM-FST-2701-01): lit showroom at night, all standing, the fathers in front with folded hands.
+- Dee Emm Hyundai (DEH-FST-2701-01): first morning of the year, family portrait with the fathers seated.
+`node render_newyear.js`, then `python save.py out_ny/ --ig`. Build folder: Montserrat and Anton from @fontsource,
+`newyear_fx.js`, `dem_mark.png` and `dem_word.png` (= `video_reels/story_kit/ek-seat/mark.png`, `word.png`),
+`DEM_ice_white.png`, `DEH_white_hr.png`, `DEH_blue_hr.png`.
 
 ## Capital Hyundai house style v2 (`ch2.html`, 25 Nov 2026)
 
