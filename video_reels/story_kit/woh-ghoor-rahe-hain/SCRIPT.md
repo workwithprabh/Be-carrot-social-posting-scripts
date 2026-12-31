@@ -1,11 +1,13 @@
 # Woh uncle ghoor rahe hain (Dee Emm Hyundai, New Year 2027)
 
-**Status, 31 Dec 2026:** script shown to the user, waiting for a yes. No voice recorded. Replaces "Barah baje se pehle" (rejected). The user liked the traffic jam
+**Status, 31 Dec 2026:** script approved, voice recorded, voice and pictures shown to the user, waiting for a yes. Replaces "Barah baje se pehle" (rejected). The user liked the traffic jam
 idea and asked for the service advisor to help, "so we can highlight the after sale service". Version 2: "write something like he helped them quickly ... the battery wire may be loose" (the jump cable is gone).
+
+**Voice:** Aarohi `rqIg3iVrlZOAkxCMdelQ`, `eleven_v4`, 611 credits, 83.5 s. "31 December" comes from her Barah baje se pehle take (the new one swallowed it); the whole take runs 7% quicker (it was 89 s).
 
 **Object:** the headlights. First picture: bright in the jam. Middle: they flicker. Last picture: the whole jam flashes its headlights at midnight.
 **Turn:** the man in front was not staring at the family, he was watching their headlights flicker.
-**People:** new, none from an earlier film: Verma ji, his wife, Dadi with the cake, Pihu; Vikas, Dee Emm Hyundai service advisor.
+**People:** new, none from an earlier film: Verma ji, Dadi with the cake, Pihu; Vikas, Dee Emm Hyundai service advisor.
 
 1. 31 December, raat ke 11:40. Verma family party ke liye nikli thi. Aur jam mein phas gayi.
 2. Engine band. Lights on. Gaane full. Cake Dadi ki god mein.
