@@ -14,6 +14,9 @@ def put(x, t, vol, to=None):
     to = fx if to is None else to; i = int(t * SR); x = x[:max(0, N - i)]; to[i:i + len(x)] += vol * x
 def gate(a, b, fade=.25):
     t = np.arange(N) / SR; return np.clip((t - a) / fade, 0, 1) * np.clip((b - t) / fade, 0, 1)
+def clip(path, hit, t, vol, a=0, b=None, to=None, fade=.04):  # a recorded sound, peak 1: seconds a to b of the file, with its moment `hit` at film time t
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'f4')[int(a * SR):int(b * SR) if b else None].astype(float)
+    n, k = len(x), int(fade * SR); x *= np.minimum(1, np.minimum(np.arange(n) / 90, (n - np.arange(n)) / k)) / np.abs(x).max(); put(x, t - hit + a, vol, to)
 def tone(f, d, decay, harm=(1,)):
     t = np.arange(int(SR * d)) / SR; return sum(h * np.sin(2 * np.pi * f * (i + 1) * t) for i, h in enumerate(harm)) * np.exp(-t * decay) * np.minimum(1, t / .004)
 def hiss(d, lo, hi, decay):

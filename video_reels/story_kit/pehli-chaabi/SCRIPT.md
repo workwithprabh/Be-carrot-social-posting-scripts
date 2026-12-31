@@ -37,3 +37,10 @@
 ## Film
 
 `node render.js "film.html?pehli-chaabi" silent.mp4 51.9 30 4`, `python3 pehli-chaabi/sound.py pehli-chaabi/voice.mp3 mix.wav`, `bash pack.sh silent.mp4 mix.wav out.mp4`. Pen and watercolour (`ink.js`, `flat.js`); `world.js` also uses the SUV of `yahi-horn-chahiye`. The map is a drawing, not to scale, with no place names.
+
+## Version 2 (31 Dec 2026)
+
+- User: "in the text we are saying gurgaon but in the audio we are saying gurugram". The first place now says Gurgaon (`गुड़गाँव` in the voice text, never `गुरुग्राम` or "Gurgaon"); the second already did.
+- The opening line is a clearer take, about 11 dB louder than before; "Chaabi humne di… aapne khole" is a little louder too.
+- Real music and effects from ElevenLabs in `audio/` (user, 31 Dec 2026: "we have taken creator plan for eleven labs, please make a full use of it").
+- The Mahindra Arav board is never cut at the edge (0:43 and the 2027 road).
