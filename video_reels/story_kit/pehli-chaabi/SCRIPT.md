@@ -1,6 +1,6 @@
 # Pehli chaabi (Mahindra Arav, New Year 2027)
 
-**Status, 31 Dec 2026:** script waiting for the user's yes. No voice, no pictures yet. Replaces "Yahi horn chahiye" for New Year (user: "let's do something different").
+**Status, 31 Dec 2026:** script approved (user: "Please go ahead with this. I like this story."). Voice recorded, film made, waiting for the user's final yes. Not posted. Replaces "Yahi horn chahiye" for New Year (user: "let's do something different").
 
 **User's brief:** thank Gurgaon for believing in us; from one showroom to three showrooms and two service centres; every key handed over became part of our journey; 2027 brings new cars and new roads; "from our family to yours". An emotional version is welcome.
 
@@ -18,7 +18,7 @@
 
 **End:** only HAPPY NEW YEAR! and the showroom's own board, as the user asked for Dee Emm Mahindra.
 
-**Voice text (one take, about 250 of the 259 credits left; no second take before 13 Jan 2027):**
+**Voice:** ElevenLabs Aarohi `rqIg3iVrlZOAkxCMdelQ`, `eleven_v4`, one take, 41.36 s, 249 credits (10 left until 13 Jan 2027). Text:
 
 ```
 [softly] पहली चाबी देते वक़्त, हाथ काँप रहे थे। [warmly] आपके नहीं... हमारे।
@@ -33,3 +33,7 @@
 ```
 
 **Sources:** one showroom to three, two service centres: the user, 31 Dec 2026. It fits `statics/clients.json` (Manesar, Sector 95, Sector 83; service in Sector 81A and Sector 83). The trembling hands are our storytelling: the client should be happy with that line. No price, offer or model.
+
+## Film
+
+`node render.js "film.html?pehli-chaabi" silent.mp4 51.9 30 4`, `python3 pehli-chaabi/sound.py pehli-chaabi/voice.mp3 mix.wav`, `bash pack.sh silent.mp4 mix.wav out.mp4`. Pen and watercolour (`ink.js`, `flat.js`); `world.js` also uses the SUV of `yahi-horn-chahiye`. The map is a drawing, not to scale, with no place names.
