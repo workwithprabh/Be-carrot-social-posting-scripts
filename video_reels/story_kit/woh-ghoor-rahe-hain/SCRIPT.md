@@ -1,5 +1,7 @@
 # Woh uncle ghoor rahe hain (Dee Emm Hyundai, New Year 2027)
 
+**Posted, 31 Dec 2026, 7:54 pm IST:** Facebook only, at the user's yes ("Post all 4 on Facebook"): https://www.facebook.com/reel/1137458459341169/ . The user uploads to Instagram. Don't post it again.
+
 **Status, 31 Dec 2026:** script, voice and pictures approved. Film sent; the user asked for a QC (subtitles off the middle line, Vikas overlapping his car). Both fixed in every scene; end card now says "Service Centres" (user asked to check the places: the four match deeemmhyundai.com, 31 Dec); waiting for the final yes. Not posted. Replaces "Barah baje se pehle" (rejected). The user liked the traffic jam
 idea and asked for the service advisor to help, "so we can highlight the after sale service". Version 2: "write something like he helped them quickly ... the battery wire may be loose" (the jump cable is gone).
 

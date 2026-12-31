@@ -1,5 +1,7 @@
 # Apni gaadi (Dee Emm Mahindra, New Year 2027)
 
+**Posted, 31 Dec 2026, 7:54 pm IST:** Facebook only, at the user's yes ("Post all 4 on Facebook"): https://www.facebook.com/reel/2117768952238471/ . The user uploads to Instagram. Don't post it again.
+
 **Status, 31 Dec 2026:** the user approved the script with one change (line 6: no "mehnga model"; the advisor says the car is right for his budget and usage) and asked for few credits. Voice recorded once (535 credits; "31 December" and "Happy New Year" come from the replaced "Agle saal pakka" take), film made, **waiting for the final yes, not posted**.
 
 **Object:** Papa's yearly diary. First picture: the line "Is saal, apni gaadi", crossed out. Last picture: the same line with a tick, held up by Papa in front of the new car.

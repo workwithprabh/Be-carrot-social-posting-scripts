@@ -1,6 +1,8 @@
 # Pehli chaabi (Mahindra Arav, New Year 2027)
 
-**Status, 31 Dec 2026:** script approved (user: "Please go ahead with this. I like this story."). Voice recorded, film made, waiting for the user's final yes. Not posted. Replaces "Yahi horn chahiye" for New Year (user: "let's do something different").
+**Posted, 31 Dec 2026, 7:54 pm IST:** Facebook only, at the user's yes ("Post all 4 on Facebook"): https://www.facebook.com/reel/1044928314756756/ . The user uploads to Instagram. Don't post it again.
+
+**Status, 31 Dec 2026:** script approved (user: "Please go ahead with this. I like this story."). Voice recorded, film made. Replaces "Yahi horn chahiye" for New Year (user: "let's do something different").
 
 **User's brief:** thank Gurgaon for believing in us; from one showroom to three showrooms and two service centres; every key handed over became part of our journey; 2027 brings new cars and new roads; "from our family to yours". An emotional version is welcome.
 

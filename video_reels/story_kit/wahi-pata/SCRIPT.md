@@ -1,6 +1,8 @@
 # Wahi pata (M R Hyundai, New Year 2027)
 
-**Status, 31 Dec 2026:** film made (user: "make the video for mr hyundai"), 46 s. Not posted; waiting for the final yes. Replaces "Kuch reh gaya" for New Year.
+**Posted, 31 Dec 2026, 7:54 pm IST:** Facebook only, at the user's yes ("Post all 4 on Facebook"): https://www.facebook.com/reel/1721933435973489/ . The user uploads to Instagram. Don't post it again.
+
+**Status, 31 Dec 2026:** film made (user: "make the video for mr hyundai"), 46 s. Replaces "Kuch reh gaya" for New Year.
 
 **User's brief:** a short story; one showroom and service centre, in Shalimar Garden for very long; thank customers for their continuous support and trust; Happy New Year.
 
