@@ -17,7 +17,7 @@ const LINE = paint(900, 330, c => { c.fillStyle = BLUE; c.fillRect(0, 0, 900, 33
 export const vikas = g => { // late twenties, navy service jacket with sky-blue shoulders, short beard
   const h = '#1b181a', p = put(g, { skin: SKIN, top: BLUE, legs: '#39404f', hair: h, shoe: '#1c1a1a' }); curls(p, h, [[-.11, .22, .04, .08], [0, .265, .05, .095], [.11, .23, .02, .08]]);
   for (const s of [-1, 1]) { limb(p.g, [s * .11, 1.335, .02], [s * .22, 1.27, .01], .062, SKY); limb(p.g, [s * .02, 1.27, .165], [s * .085, 1.345, .1], .022, SKY); } limb(p.g, [0, 1.0, .18], [0, .8, .178], .008, '#e8edf2');
-  quad(p.g, .34, .125, LINE, [0, 1.09, .212]); quad(p.g, .36, .132, LINE, [0, 1.1, -.19], { rot: [0, Math.PI, 0] }); return p;
+  const n = quad(p.g, .34, .125, LINE, [0, 1.09, .212]), b = quad(p.g, .36, .132, LINE, [0, 1.1, -.19], { rot: [0, Math.PI, 0] }); p.sign = on => n.visible = b.visible = on; return p; // off until the story says what his jacket reads
 };
 
 /* ---------- cars: lamps can go dark, flicker and flash ---------- */
@@ -66,3 +66,8 @@ export function road(back) { // back: the same road, looking at the cars' tail l
 }
 export const sit = (p, x, z, o = {}, y = .16) => { if (p.skirt) p.skirt.visible = false; if (p.hem) p.hem.visible = false; p.pose({ sit: 1, at: [x, y, z], mood: 'smile', brow: .5, l: [.12, .95, .4], r: [-.12, .95, .4], ...o }).shoes.forEach(q => q.parent.parent.visible = false); }; // legs would show under the car
 export const WHEEL = { l: [.15, 1.33, .44], r: [-.15, 1.33, .44] };
+export const slice = g => { const s = group(g); cyl(s, .13, .11, .012, '#ffffff', [0, 0, 0]); for (const [y, h, col] of [[.045, .07, '#fff6ee'], [.09, .02, SKY]]) add(s, new THREE.CylinderGeometry(.13, .13, h, 12, 1, false, -.38, .76), col, [0, y, -.06]); ball(s, .024, '#ff8fb8', [0, .115, .03]); return s; };
+export const tunes = g => { // music notes floating out of the car. t.play(time, 0..1)
+  const all = [...Array(7)].map((_, i) => quad(g, .3, .36, paint(150, 180, c => { c.strokeStyle = c.fillStyle = ['#ffc527', '#ffffff', SKY, '#ff8fb8'][i % 4]; c.lineWidth = 14; c.beginPath(); c.ellipse(48, 142, 32, 24, -.35, 0, 7); c.fill(); c.beginPath(); c.moveTo(74, 136); c.lineTo(74, 22); c.quadraticCurveTo(92, 62, 126, 66); c.stroke(); }), [0, 0, 0]));
+  return { play: (t, k) => all.forEach((n, i) => { const q = (t * .55 + i / 7) % 1, s = i % 2 ? 1 : -1; n.visible = k > 0; n.position.set(s * (.15 + .75 * R(i) + .2 * q), 1.95 + 1.5 * q, .3); n.rotation.z = .3 * Math.sin(t * 5 + i); n.scale.setScalar(k * (.7 + .8 * k * R(i + 5)) * Math.min(1, q * 6)); n.material.opacity = Math.min(1, (1 - q) * 3); }) };
+};
