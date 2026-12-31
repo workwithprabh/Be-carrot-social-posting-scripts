@@ -15,7 +15,7 @@ const N = road(), B = road(true), car = mine4(N, '#f3f5f7'), his = mine4(B, '#3d
 const hP = papa(car), hD = dadi(car), hK = pihu(car), hV = vikas(his), ck = cake(N), cC = cake(car), mi = mirror(his), sl = slice(N), mus = tunes(N), sp = spanner(me), hand = mine({ sleeve: BLUE, cuff: SKY, skin: SKIN });
 belt(hP, -1); belt(hD, 1); mi.position.set(.08, 1.63, .1); mi.rotation.y = Math.PI; his.position.set(0, 0, -.4); his.rotation.y = Math.PI; ck.scale.setScalar(1.25); cC.scale.setScalar(.95);
 const home = N.cars.map(c => c.position.z);
-const flick = t => wave(t * 23) + wave(t * 37.7) > .85 ? .12 : 1; // the loose wire
+const flick = t => { const q = t % 1.6; return q < .1 || (q > .28 && q < .4) || (q > 1 && q < 1.14) ? .12 : 1; }; // the loose wire; never more than three blinks a second (photosensitive viewers)
 const clear = (time, lamps = 1, roll = 0) => {
   N.time(time); N.jam(1); N.dark(); mus.play(0, 0); for (const p of [P, D, K, V, hP, hD, hK]) p.g.visible = false; V.sign(true); ck.visible = cC.visible = sl.visible = false; car.bonnet(0); car.lamps(lamps); car.battery.loose(1); car.position.set(0, 0, 0); car.rotation.set(0, 0, 0);
   N.cars.forEach((c, i) => c.position.z = home[i] + (Math.abs(c.position.x) > 1 ? 1.5 * roll : 0));
