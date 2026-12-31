@@ -32,8 +32,9 @@ function strike(t, a, b, year, o = {}) { // his pen goes along both lines
   const k = clamp((t - v(a)) / (v(b) - v(a))), h = clamp(k * 2 - (k > .5)), row = k > .5 ? 1 : 0, come = ramp(t, v(a) - .5, v(a) - .05) * (1 - ramp(t, v(b) + .15, v(b) + .6)), x = mix(-.206, .21, h), y = .1 + .082 - row * .106; eyes(false, [hk, pn]); held(hk); hk.show({ year, cut: k, ...o });
   const tip = mix3([.3, -.42, .03], [x, y, .02], come); pn.position.set(...tip); PH({ l: mix3([.275, -.2, .02], [tip[0] + .06, tip[1] + .045, .04], 0), r: [-.275, -.2, .02] }); return tip;
 }
+const breathe = (t, push = 0) => { me.position.y += .006 * wave(t * 1.7); me.position.z += push; me.rotation.z += .007 * wave(t * 1.1); }; // held in his hands, so never quite still
 const writer = tip => PH({ r: [-.275, -.2, .02], l: [tip[0] + .085, tip[1] + .06, .05], thumb: [.05, .03, .03] });
-function everyYear(t) { night(11.7); H.open.visible = false; const tip = strike(t, 12.6, 13.5, '2019'); hk.show({ year: pages(t, hk), cut: clamp((t - v(12.6)) / (v(13.5) - v(12.6))) }); writer(t > v(11.9) ? tip : [.275 - .085, -.26, -.03]); pn.visible = t > v(11.9); }
+function everyYear(t) { night(11.7); H.open.visible = false; const tip = strike(t, 12.6, 13.5, '2019'); hk.show({ year: pages(t, hk), cut: clamp((t - v(12.6)) / (v(13.5) - v(12.6))) }); writer(t > v(11.9) ? tip : [.275 - .085, -.26, -.03]); pn.visible = t > v(11.9); breathe(t); }
 function oneLine(t) { night(11.7); H.open.visible = false; writer(strike(t, 22.65, 23.45, '2021')); }
 function reads(t) { night(9.2); H.cal.visible = false; H.open.visible = false; const k = on(t, 24.9, 25.3); B.pose({ at: [0, 0, 1.55], mood: k > .5 ? 0 : 'sad', brow: mix(.8, 1, k), look: [.15 * wave(t * 2.4) * (1 - k), mix(-.6, .1, k)], head: [mix(.2, 0, k), 0, 0], l: [.2, 1.02, .42], r: [-.2, 1.02, .42], cry: k > .3 ? .3 : 0, shut: wink(t) }); read.visible = true; read.scale.setScalar(.42); read.position.set(-.1, 1.12, 2.02); read.rotation.set(-.35, Math.PI, 0); }
 
@@ -59,7 +60,7 @@ function updates(t) { fb.g.visible = fa.g.visible = false; eyes(true, [ph]); ph.
 /* ---------- twelve o'clock ---------- */
 const near = o => B.pose({ at: [-.66, 0, .02], yaw: .42, ...o });
 function twelve(t) { night(t < v(44.6) ? 11.98 : 12, t > v(44.6)); boom(t); const o = on(t, 46.2, 46.7); H.open.visible = o > .5; H.closed.visible = o <= .5; sit({ mood: 0, brow: .3, look: [0, -.6], head: [.16, 0, 0], l: mix3([.16, 1.13, .44], [.2, 1.13, .44], o), r: mix3([-.05, 1.17, .44], [-.2, 1.13, .44], o), shut: wink(t) }); near({ mood: 'smile', brow: .8, look: [.4, -.3], shut: wink(t, 1) }); }
-function already(t) { night(12, true); H.open.visible = false; eyes(false, [nk]); held(nk); nk.show({ year: '2027', by: 'beta' }); PH({ l: [.275, -.2, .02], r: [-.275, -.2, .02] }); }
+function already(t) { night(12, true); H.open.visible = false; eyes(false, [nk]); held(nk); nk.show({ year: '2027', by: 'beta' }); PH({ l: [.275, -.2, .02], r: [-.275, -.2, .02] }); breathe(t, .05 * clamp((t - v(47.3)) / 4.3)); }
 function mineIs(t) { night(12, true); boom(t); sit({ mood: 0, brow: 1, look: [-.1, -.5], head: [.12, -.1, 0] }); near({ mood: 'smile', brow: 1, look: [mix(.4, .1, on(t, 52, 52.4)), -.1], head: [.03, 0, .05], shut: wink(t) }); }
 function penUp(t) { night(12, true); H.open.visible = false; eyes(false, [nk, pn]); held(nk); nk.show({ year: '2027', by: 'beta' }); const k = on(t, 53.5, 54.6), tip = mix3([.3, -.42, .03], [-.17, .175, .035], k); tip[0] += .006 * wave(t * 9) * k; pn.position.set(...tip); writer(tip); }
 function stop(t) { // the son's hand comes down on Papa's
