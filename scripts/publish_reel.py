@@ -70,14 +70,15 @@ def already_posted(token, caption, ig_user=None, page_id=None, page_token=None, 
             if _hook(m.get('caption')) == hook:
                 found.append({'platform': 'ig', 'link': m.get('permalink'), 'time': m.get('timestamp')})
     if 'fb' in platforms and page_id:
-        try:
-            posts = call('GET', f'{GRAPH}/{page_id}/posts', page_token or token,
-                         {'fields': 'message,permalink_url,created_time', 'limit': limit}).get('data', [])
-        except RuntimeError:
-            posts = []  # some Page tokens can't read the feed; the Instagram check and the sheet still apply
-        for m in posts:
-            if _hook(m.get('message')) == hook:
-                found.append({'platform': 'fb', 'link': m.get('permalink_url'), 'time': m.get('created_time')})
+        for edge, text in (('posts', 'message'), ('video_reels', 'description')):  # Meta refuses /posts on some Pages (31 Dec 2026), so look at the reels too
+            try:
+                posts = call('GET', f'{GRAPH}/{page_id}/{edge}', page_token or token,
+                             {'fields': f'{text},permalink_url,created_time', 'limit': limit}).get('data', [])
+            except RuntimeError:
+                continue  # the other edge, the Instagram check and the sheet still apply
+            for m in posts:
+                if _hook(m.get(text)) == hook:
+                    found.append({'platform': 'fb', 'link': m.get('permalink_url'), 'time': m.get('created_time')})
     return found
 
 
