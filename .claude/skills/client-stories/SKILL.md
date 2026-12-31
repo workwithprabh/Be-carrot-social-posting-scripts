@@ -38,6 +38,8 @@ The first four verdicts are from story reels for another brand (Dec 2026); the r
 
 - **Voice (user, 30 Dec 2026):** the Viraj voice of the Christmas films is "okay", but "everybody is using this same voice" on Instagram. Use a
   different voice for each client, women's voices too, and send short samples of the story's own lines before recording the full voice.
+- **Dee Emm Mahindra, 31 Dec 2026 ("Apni gaadi"):** the user's own outline (a father gives up his dream for his son, the son fulfils it). "This is nice", but never
+  have staff or customers call a car expensive ("do not mention mehngi gaadi"): say the car is right for the customer's budget and usage.
 - **Rejected (Hyundai jam film, 31 Dec 2026):** subtitles "not middle line" and the service advisor "overlapping the car". Subtitles: one text size, centred in one box on
   one fixed line, never over a face (`woh-ghoor-rahe-hain/film.js`). People walk beside a car, never through its corner: check every scene for body parts inside a car, neighbours' cars too.
 
