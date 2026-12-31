@@ -19,6 +19,6 @@
 11. Papa kuch nahi bole. Bas diary kholi. Aur us line pe, pehli baar, tick lagaya.
 12. Time pe gaadi. Saaf baat. Sachchi salah. Thank you, Dee Emm Mahindra. Naya saal, nayi shuruaat. Happy New Year!
 
-**End card:** Test drive book kijiye | 95995 58379 | Gurgaon mein 6 showrooms | "Kahani kaalpanik hai. Cartoon car, asli gaadi alag dikhti hai." Then HAPPY NEW YEAR! above the showroom's own board.
+**End:** only HAPPY NEW YEAR! above the showroom's own board (user, 31 Dec 2026: "just write happy new year in the end and remove the test drive thing"). Phone, showrooms and "Kahani kaalpanik hai" go in the caption.
 
 **Sources:** phone and six showrooms from `captions/STYLE.md` and `statics/clients.json`. No price, offer or model name. **To confirm with the client:** the showroom gives deliveries on 1 January.

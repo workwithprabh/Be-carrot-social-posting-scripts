@@ -128,9 +128,7 @@ const SUBS = [
 ].map(([a, b, s]) => [a ? v(a) : 0, v(b), s]);
 const $ = q => document.querySelector(q);
 document.head.insertAdjacentHTML('beforeend', `<style>#sub{left:50%;top:1345px;transform:translate(-50%,-50%);width:max-content;font:800 56px/1.36 Jakarta;word-spacing:.06em;color:#fff;-webkit-text-stroke:0;background:#0b0b0d;border-radius:26px;padding:14px 36px 20px}#sub:empty{display:none}#sub b{font-size:inherit;color:#fff;background:${RED};padding:0 .16em .05em;border-radius:.14em;-webkit-box-decoration-break:clone}
-#card{background:#0b0b0d;top:150px;left:90px;width:900px;padding:34px 40px 36px}#card h2{background:${RED};color:#fff;font:400 84px/1.15 Anton;margin:0;white-space:nowrap}#card h3{font:800 76px/1.2 Jakarta;margin:16px 0 4px}#card small{display:block;margin-top:14px;font:700 30px/1.4 Jakarta;color:#b9bdc6}
-#wish{position:absolute;inset:0;text-align:center;opacity:0}#wish h1{position:absolute;top:150px;width:1080px;white-space:nowrap;font:400 126px/1.2 Anton;color:#fff;-webkit-text-stroke:20px ${RED};paint-order:stroke fill}</style>`);
-$('#card').innerHTML = '<h2>TEST DRIVE BOOK KIJIYE</h2><h3>95995 58379</h3><p>Gurgaon mein 6 showrooms</p><small>Kahani kaalpanik hai.<br>Cartoon car, asli gaadi alag dikhti hai.</small>'; document.body.insertAdjacentHTML('beforeend', `<div id="wish"><h1>HAPPY NEW YEAR!</h1></div>`);
-const OUT = v(76.55) - .35;
-film({ shots: SHOTS, subs: SUBS, rooms: [H, Y, F, S], end: END, card: [v(72.6), OUT + .4], lens: .2 });
-const draw = window.render; window.render = t => { draw(t); $('#card').style.opacity *= 1 - ramp(t, OUT, OUT + .35); const k = ramp(t, v(76.6) - .05, v(76.6) + .3); $('#wish').style.opacity = k; $('#wish').style.transform = `translateY(${60 * (1 - k)}px)`; }; window.END = END; window.v = v;
+#wish{position:absolute;inset:0;text-align:center;opacity:0}#wish h1{position:absolute;top:96px;width:1080px;white-space:nowrap;font:400 150px/1.2 Anton;color:#fff;-webkit-text-stroke:20px ${RED};paint-order:stroke fill}</style>`);
+document.body.insertAdjacentHTML('beforeend', `<div id="wish"><h1>HAPPY NEW YEAR!</h1></div>`);
+film({ shots: SHOTS, subs: SUBS, rooms: [H, Y, F, S], end: END, card: [END, END], lens: .2 });
+const draw = window.render; window.render = t => { draw(t); const k = ramp(t, v(74.3) - .1, v(74.3) + .3); $('#wish').style.opacity = k; $('#wish').style.transform = `translateY(${60 * (1 - k)}px)`; }; window.END = END; window.v = v;
