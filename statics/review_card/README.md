@@ -115,8 +115,10 @@ Their looks are based on the clients' reels (Raksha Bandhan 2025, pre-owned show
 No single photo of all seven was found on either page. It is a drawing: never paste real people into a scene they were not in.
 - Dee Emm Mahindra (DEM-FST-2701-01): lit showroom at night, all standing, the fathers in front with folded hands.
 - Dee Emm Hyundai (DEH-FST-2701-01): first morning of the year, family portrait with the fathers seated.
-- Dee Emm Group (DEE-EMM-GROUP-FST-2701-01, `newyear_group.html`): one common post for both pages, asked for by the user:
-  both logos, both showrooms wall to wall, the family in the middle, each dealer's own number.
+- Dee Emm Group (DEE-EMM-GROUP-FST-2701-01, `newyear_group.html`): one common post for both pages, both logos and both
+  showrooms. The user then asked to take the owner's family out of it and show the staff celebrating: `newyear_team.js`
+  (`staff`: Mahindra team in charcoal polos, Hyundai team in blue waistcoats, front row holding 2-0-2-7). The uniforms are
+  invented, not the dealers' real ones.
 `node render_newyear.js`, then `python save.py out_ny/ --ig`. Build folder: Montserrat and Anton from @fontsource,
 `newyear_fx.js`, `dem_mark.png` and `dem_word.png` (= `video_reels/story_kit/ek-seat/mark.png`, `word.png`),
 `DEM_ice_white.png`, `DEH_white_hr.png`, `DEH_blue_hr.png`.

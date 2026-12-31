@@ -7,9 +7,9 @@
 .l{position:absolute;left:0;top:0;width:1080px;height:1350px}
 .lg{position:absolute;left:0;right:0;top:30px;height:80px;display:flex;justify-content:center;align-items:center;gap:44px}.lg i{width:2px;height:62px;background:#ffd889;opacity:.8}
 body{background:#0a1030;color:#fff}
-.h{position:absolute;left:0;right:0;top:130px;text-align:center}.h i{display:block;font:600 30px/1 Mont;font-style:normal}
-.h b{display:block;font:800 76px/1 Mont;letter-spacing:3px;margin-top:8px;background:linear-gradient(#fff 20%,#ffe3a0 60%,#f0b54a);-webkit-background-clip:text;color:transparent}
-.h u{display:block;text-decoration:none;font:700 36px/1 Mont;margin-top:122px;text-shadow:0 2px 14px #0a1030}
+.h{position:absolute;left:0;right:0;top:138px;text-align:center}.h i{display:block;font:600 32px/1 Mont;font-style:normal}
+.h b{display:block;font:800 90px/1 Mont;letter-spacing:2px;margin-top:12px;background:linear-gradient(#fff 20%,#ffe3a0 60%,#f0b54a);-webkit-background-clip:text;color:transparent}
+.h u{display:block;text-decoration:none;font:700 40px/1 Mont;margin-top:20px;text-shadow:0 2px 14px #0a1030}
 .f1{position:absolute;left:48px;right:48px;bottom:30px;display:flex;justify-content:space-between}.f1 div:last-child{text-align:right}.f1 span{display:block;font:700 23px/1 Mont;letter-spacing:.8px}.f1 b{display:block;font:800 40px/1 Mont;margin-top:9px}.f1:before{content:"";position:absolute;left:50%;top:2px;width:2px;height:68px;background:#ffd889;opacity:.7}
 </style>
 <div class="l" style="background:linear-gradient(#0a1030,#1b2358 30%,#4b2f6b 48%,#a4534f 62%)"></div><canvas class="l" id="sky"></canvas>
@@ -18,16 +18,14 @@ body{background:#0a1030;color:#fff}
 <div class="lg"><img src="DEM_ice_white.png" style="height:80px"><i></i><img src="DEH_white_hr.png" style="height:52px"></div>
 <div class="h"><i>Wishing you a</i><b>HAPPY NEW YEAR</b><u>from Dee Emm Group</u></div>
 <div class="f1"><div><span>DEE EMM MAHINDRA</span><b>95995 58379</b></div><div><span>DEE EMM HYUNDAI</span><b>97736 47900</b></div></div>
-<script src="newyear_fx.js"></script><script src="newyear_family.js"></script><script>
-let x=ctx2('sky');stars(x,200,420,7);burst(x,96,318,90,'255,190,92',3,76);burst(x,984,318,90,'150,190,255',5,78);burst(x,266,330,62,'255,120,96',13,52);burst(x,816,330,62,'255,214,140',37,54);
+<script src="newyear_fx.js"></script><script src="newyear_family.js"></script><script src="newyear_team.js"></script><script>
+let x=ctx2('sky');stars(x,200,420,7);burst(x,104,338,86,'255,190,92',3,76);burst(x,976,338,86,'150,190,255',5,78);burst(x,262,366,50,'255,120,96',13,48);burst(x,818,366,50,'255,214,140',37,48);
 const T=426,B=512,G=905;                                                                        // sign top, sign bottom, ground
 let g=`<defs>${DEFS}<linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset=".5" stop-color="#ffcf7d"/><stop offset="1" stop-color="#e99a48"/></linearGradient>
 <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a4c"/><stop offset=".35" stop-color="#4a3350"/><stop offset="1" stop-color="#17143a"/></linearGradient>
 <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d4e"/><stop offset="1" stop-color="#1d1f2c"/></linearGradient>
 <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#ffd569"/><stop offset="1" stop-color="#e08a1e"/></linearGradient>
 <linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".6"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></linearGradient><linearGradient id="cp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b84a"/><stop offset="1" stop-color="#8a5a1c"/></linearGradient></defs>`;
-// 2027 standing on the roof
-g+=`<g font-family="Anton" font-size="112" letter-spacing="16" text-anchor="middle"><text x="548" y="352" fill="#ffb43a" filter="url(#b16)" opacity=".95">2027</text><text x="548" y="352" fill="url(#gd)" stroke="#fff6d8" stroke-width="2.5">2027</text></g>`;
 // inside of the showroom
 g+=`<rect x="40" y="${B}" width="1000" height="${G-B}" fill="url(#in)"/><rect x="540" y="${B}" width="500" height="${G-B}" fill="#cfe9ff" opacity=".5"/>`;
 for(let i=0;i<4;i++)for(const k of[-1,1]){const a=120+i*96;g+=`<path d="M${540+k*a} ${B+10}L${540+k*(a+58)} ${B+10}L${540+k*(a*.72+36)} ${B+62}L${540+k*a*.72} ${B+62}Z" fill="#fffdf0" opacity=".95"/>`}
@@ -46,10 +44,10 @@ g+=`<rect x="0" y="${G}" width="1080" height="${1350-G}" fill="url(#fl)"/><g fil
 g+=`<path d="M405 ${G}L675 ${G}L880 1290L200 1290Z" fill="url(#cp)"/>`+ln('M413 905L214 1290','#fff0c0',5)+ln('M667 905L866 1290','#fff0c0',5);
 for(const[X,k]of[[40,-1],[1040,1]]){const S=[[0,650,40,'#ffc83d'],[k*-52,690,36,'#d8283a'],[k*-8,730,38,'#fff4dc'],[k*-58,770,34,'#ffc83d'],[k*-14,806,34,'#d8283a']];g+=S.map(b=>ln(`M${X+b[0]} ${b[1]+b[2]}Q${X-k*24} 850 ${X-k*20} 950`,'#fff3d0',1.6,.7)).join('')+S.map(b=>balloon(X+b[0],b[1],b[2],b[3],k*6)).join('')}
 const q=rng(9);for(let i=0;i<70;i++){const X=q()*1080,Y=520+q()*560;g+=`<rect x="${X}" y="${Y}" width="${5+q()*5}" height="${3+q()*3}" fill="${['#ffd35a','#fff2cf','#ff6a4d'][i%3]}" opacity="${.5+q()*.4}" transform="rotate(${q()*180} ${X} ${Y})"/>`}
-// the family
-const F=[[118,1160,.9,'man','sonA',{kind:'blazer',top:'#23262f',shirt:'#f6f2ea',pant:'#c9b28c',pose:'down',sq:'#e8641b'}],[962,1160,.9,'man','sonB',{kind:'bandhgala',top:'#22345c',pant:'#22345c',pose:'down',sq:'#f6f2ea'}],
-[262,1172,.92,'woman','wifeA',{kind:'saree',top:'#8f1d35',skirt:'#b3223f',drape:'#c42a48',pose:'clasp'}],[818,1172,.92,'woman','wifeB',{kind:'suit',top:'#d98a1e',drape:'#f7e3b4',pose:'down'}],[540,1166,.93,'woman','sister',{kind:'gown',top:'#136047',pose:'clasp'}],
-[400,1196,.95,'man','dadA',{kind:'blazer',top:'#7d8290',vest:'#2c2f3a',shirt:'#fbf7ef',check:1,pant:'#2b2d38',pose:'namaste'}],[680,1196,.95,'man','dadB',{kind:'kurta',top:'#f4ecdc',jacket:'#2d3b63',pant:'#f4ecdc',pose:'namaste',sq:'#c42a48'}]];
-g+=F.map(f=>shadow(f[0]+10,f[1]-4,96*f[2])).join('')+`<g style="filter:drop-shadow(0 0 9px rgba(255,214,130,.75))">${F.map(f=>at(f[0],f[1],f[2],(f[3]=='man'?man:woman)({...P[f[4]],...f[5]}))).join('')}</g>`;
+// the two teams: back row celebrates, front row holds 2027
+const BK=[[128,{side:'m',cut:'short',hair:'#1c1412',tache:1,skin:'#c98a5c',arms:['pop','wave'],hat:['#ffc83d','#e31837']}],[322,{side:'m',woman:1,style:'open',hair:'#2a1712',happy:1,arms:['spark','wave']}],[540,{side:'m',cut:'quiff',hair:'#231713',stubble:1,happy:1,arms:['spark','spark'],hat:['#e31837','#ffd35a']}],[758,{side:'h',woman:1,style:'open',hair:'#1f1310',arms:['wave','spark']}],[952,{side:'h',cut:'side',hair:'#191210',happy:1,skin:'#cf9264',arms:['wave','pop'],hat:['#00aad2','#ffffff']}]];
+const FR=[[205,{side:'m',cut:'side',hair:'#2b1b14',happy:1,digit:'2'}],[430,{side:'m',woman:1,style:'bun',hair:'#4a2416',digit:'0',hat:['#ffc83d','#e31837']}],[652,{side:'h',cut:'quiff',hair:'#1a1311',stubble:1,skin:'#cf9264',digit:'2'}],[876,{side:'h',woman:1,style:'open',hair:'#2a1712',happy:1,digit:'7',hat:['#1c5fae','#ffd35a']}]];
+g+=BK.map(p=>shadow(p[0]+8,1108,80)).join('')+`<g style="filter:drop-shadow(0 0 8px rgba(255,214,130,.7))">${BK.map(p=>at(p[0],1112,.84,staff(p[1]))).join('')}</g>`+FR.map(p=>shadow(p[0]+10,1200,92)).join('')+FR.map(p=>at(p[0],1204,.9,staff({...p[1],arms:['hold','hold']}))).join('');
+{const q=rng(23),C=['#ffd35a','#fff2cf','#ff5a4d','#8fd3ff'];for(let i=0;i<120;i++){const X=q()*1080,Y=520+q()*690;if(FR.concat(BK).some(p=>Math.abs(X-p[0])<62&&Y>560&&Y<800)||FR.some(p=>Math.abs(X-p[0])<78&&Y>820&&Y<1045))continue;g+=`<rect x="${X}" y="${Y}" width="${7+q()*6}" height="${4+q()*4}" rx="1" fill="${C[i%4]}" transform="rotate(${q()*180} ${X} ${Y})"/>`}}
 document.getElementById('s').innerHTML=g;
 </script>
