@@ -1,7 +1,7 @@
 import { film, view, W } from '../flat.js';
 import { grade } from '../cut.js';
-import { papa, beti, adviser, oldcar, newcar, keys, FRONT, INSIDE, HOME, burst } from './world.js';
-const cam = [540, 960, 1], bg = (x, c, img, far = .9, dx = 0) => view(x, c, far, x => x.drawImage(img, -(img.width - W) / 2 + dx, 0));
+import { papa, beti, adviser, oldcar, newcar, keys, FRONT as front, INSIDE as inside, HOME as home, burst } from './world.js';
+const FRONT = front(), INSIDE = inside(), HOME = home(), cam = [540, 960, 1], bg = (x, c, img, far = .9, dx = 0) => view(x, c, far, x => x.drawImage(img, -(img.width - W) / 2 + dx, 0));
 film({ shots: [
   [0, (x) => { bg(x, cam, FRONT); view(x, cam, 1, x => { oldcar(x, { at: [560, 1640], s: 1.08 }); papa(x, { at: [400, 1800], s: 1.02, turn: .7, tilt: .1, look: [.6, .8], mood: 0, brow: .9, specs: 'head', l: [150, -270], r: [-168, -250] }); }); grade(x, '#ffe2c4', .5, .55); }],
   [1, (x) => { const c = [560, 1130, 1.18]; bg(x, c, FRONT); view(x, c, 1, x => { oldcar(x, { at: [720, 1650], s: 1.16 }); papa(x, { at: [330, 1760], s: 1.02, turn: .75, tilt: .07, look: [.7, .3], mood: 'sad', brow: 1, specs: 'eyes', l: [150, -300] }); beti(x, { at: [890, 1850], s: 1.02, turn: -.7, mood: 0, look: [-.7, 0], brow: 1, l: [38, -280], r: [-34, -290] }); }); grade(x, '#ffe2c4', .5, .55); }],
