@@ -1,0 +1,24 @@
+# Apni gaadi (Dee Emm Mahindra, New Year 2027)
+
+**Status, 31 Dec 2026:** script written from the user's outline (a middle-class father gave up his dream of a car for his son; the son surprises him on New Year and thanks Dee Emm Mahindra), waiting for a yes. No voice, no pictures yet. Replaces "Agle saal pakka".
+
+**Object:** Papa's yearly diary. First picture: the line "Is saal, apni gaadi", crossed out. Last picture: the same line with a tick, on the dashboard of the new car.
+**Question:** why does he cross out his own dream every year? **Turn:** each crossed-out line paid for something the son had asked for.
+**Voice:** Gaurav, as the son. **People:** new, none from an earlier film.
+
+1. 31 December ki raat. Papa purani diary dekh rahe the. Aankhein nam thi.
+2. Har saal, pehle panne pe woh ek hi line likhte. "Is saal, apni gaadi." Aur phir, khud hi kaat dete.
+3. Kyunki mujhe cycle chahiye thi. Phir school trip. Phir laptop. Phir college ki fees.
+4. Papa ne kabhi mana nahi kiya. Bas ek line kaat di.
+5. Jis din maine woh diary padhi, main seedha Dee Emm Mahindra gaya.
+6. Maine kaha, "Budget chhota hai." Advisor bole, "Phir mehnga model kyun? Aapke liye yeh kaafi hai." Aur har kharcha, kaagaz pe saaf likh diya.
+7. "Ek January ko milegi?" "Milegi." Aur har update, mere poochne se pehle aaya.
+8. Raat barah baje, Papa ne nayi diary kholi. Pehli line, pehle se likhi thi. "Is saal, apni gaadi." Meri likhawat mein.
+9. Papa ne kaatne ke liye pen uthaya. Maine haath pakad liya. "Is baar nahi, Papa."
+10. Subah, gaadi time pe taiyaar thi. Advisor ne chaabi mujhe nahi, Papa ko di.
+11. Papa kuch nahi bole. Bas diary kholi. Aur us line pe, pehli baar, tick lagaya.
+12. Time pe gaadi. Saaf baat. Sachchi salah. Thank you, Dee Emm Mahindra. Naya saal, nayi shuruaat. Happy New Year!
+
+**End card:** Test drive book kijiye | 95995 58379 | Gurgaon mein 6 showrooms | "Kahani kaalpanik hai. Cartoon car, asli gaadi alag dikhti hai." Then HAPPY NEW YEAR! with the client's logo.
+
+**Sources:** phone and six showrooms from `captions/STYLE.md` and `statics/clients.json`. No price, offer or model name. **To confirm with the client:** the showroom gives deliveries on 1 January.

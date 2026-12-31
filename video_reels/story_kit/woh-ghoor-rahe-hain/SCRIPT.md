@@ -1,6 +1,6 @@
 # Woh uncle ghoor rahe hain (Dee Emm Hyundai, New Year 2027)
 
-**Status, 31 Dec 2026:** script, voice and pictures approved. Film sent; the user asked for a QC (subtitles off the middle line, Vikas overlapping his car). Both fixed in every scene; waiting for the user's yes on the final video. Not posted. Replaces "Barah baje se pehle" (rejected). The user liked the traffic jam
+**Status, 31 Dec 2026:** script, voice and pictures approved. Film sent; the user asked for a QC (subtitles off the middle line, Vikas overlapping his car). Both fixed in every scene; end card now says "Service Centres" (user asked to check the places: the four match deeemmhyundai.com, 31 Dec); waiting for the final yes. Not posted. Replaces "Barah baje se pehle" (rejected). The user liked the traffic jam
 idea and asked for the service advisor to help, "so we can highlight the after sale service". Version 2: "write something like he helped them quickly ... the battery wire may be loose" (the jump cable is gone).
 
 **Voice:** Aarohi `rqIg3iVrlZOAkxCMdelQ`, `eleven_v4`, 611 credits, 83.5 s. "31 December" comes from her Barah baje se pehle take (the new one swallowed it); the whole take runs 7% quicker (it was 89 s).

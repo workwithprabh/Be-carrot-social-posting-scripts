@@ -1,6 +1,6 @@
 # Agle saal pakka (Dee Emm Mahindra, New Year 2027)
 
-**Status, 30 Dec 2026:** script approved by the user. New voice (`voice.mp3`) and still pictures (`stills.js`) sent, waiting for a yes. No film yet. The people are made up, not real customers.
+**Status, 31 Dec 2026: replaced by "Apni gaadi" (the user's own outline). No film.** Before that, 30 Dec 2026: script approved by the user. New voice (`voice.mp3`) and still pictures (`stills.js`) sent, waiting for a yes. No film yet. The people are made up, not real customers.
 
 **Object:** The meter at 900 km. First picture and last picture (then 1,250).
 

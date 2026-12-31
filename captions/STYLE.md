@@ -66,7 +66,7 @@ greeting of 4-6 short lines that echoes the reel, then the contact block and fes
 - Hinglish. Sales reels:
   ```
   📞 97736 47900
-  📍 Showrooms: Sector 16 | Sector 49 | Sector 18 | Sikanderpur | Daulatabad
+  📍 Showrooms: Sector 14 | Sector 18 | Sector 49 | Daulatabad
   ```
   Service reels:
   ```
@@ -74,6 +74,8 @@ greeting of 4-6 short lines that echoes the reel, then the contact block and fes
   📍 Service Centres: Sector 14 | Sector 16 | Udyog Vihar Phase 2 | Daulatabad
   ```
   Website https://deeemmhyundai.com/
+  Sikanderpur showroom temporarily closed (client notice, 17 Dec 2026): leave it out until the user says it is open again. Showrooms and service centres are
+  different places, so always write which one the list is (checked on the website, 31 Dec 2026).
 - Hashtags start `#DeeEmmHyundai`, then #Hyundai #HyundaiIndia, model, #Gurgaon #Gurugram.
 
 ### M R Hyundai (@hyundaimr_sg)
