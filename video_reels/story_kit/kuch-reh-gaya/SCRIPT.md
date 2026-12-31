@@ -1,5 +1,7 @@
 # Kuch reh gaya (M R Hyundai, New Year 2027)
 
+**On hold, 31 Dec 2026:** the user asked for a short thank-you film instead (`wahi-pata`). Voice and pictures are kept.
+
 **Status, 30 Dec 2026:** script approved by the user. The user asked for a look different from the other clients: now cut paper (`cut.js`). New voice (`voice.mp3`) and new still pictures (`stills.js`) sent, waiting for a yes. No film yet. The people are made up, not real customers.
 
 **Object:** Papa's glasses. First picture: on his head while he looks for them. Last picture: he turns back to the new car.
