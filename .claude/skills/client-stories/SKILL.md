@@ -25,6 +25,9 @@ The first four verdicts are from story reels for another brand (Dec 2026); the r
   jumping". Use pauses and soft scene changes; "we can extend the length that is not a problem".
 - **Rejected (Hyundai):** heads or hair coming out of a car's roof. Look at every in-car scene close up, from the front and the side.
 - **Asked for (Hyundai):** Santa and a Christmas tree outside the showroom in the closing wish.
+- **Rejected (Dee Emm Hyundai, 31 Dec 2026, after the film was made):** "Barah Baje Se Pehle". "She is working with [the dealer] and she doesn't know how to drive a
+  car. So it shows bad thing, and you just copied Christmas script as is." Never give the dealer's staff a weakness in their own trade, and never reuse a line, a
+  joke or the people of an earlier film. Before a film is made, show the storyline in plain steps, not only the voice lines.
 - **Rejected (all, 30 Dec 2026):** the same cartoon for every client ("for every client, we are creating the same sort of cartoons"). M R Hyundai now has
   cut paper (`story_kit/cut.js`), Mahindra Arav pen and watercolour (`story_kit/ink.js`); both run on `story_kit/flat.js`. Dee Emm Hyundai, Dee Emm
   Mahindra and Car & Bike keep the 3D cartoon (`kit.js`, `look.js`). Also: a voice of its own per film, no two dealers of one brand alike.

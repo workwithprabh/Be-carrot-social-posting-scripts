@@ -1,6 +1,6 @@
 # Barah baje se pehle kholna (Dee Emm Hyundai, New Year 2027)
 
-**Status, 30 Dec 2026:** script approved by the user; film made (79.8 s: `film.js`, `gaps.js`, `lips.js`, `sound.py`), waiting for a yes. Not posted. The user wants the five films one at a time, each approved before the next is made. The people are made up, not real customers.
+**Status, 31 Dec 2026:** REJECTED by the user after the film was made: a dealer employee who cannot drive looks bad for the dealer, and "Thoda dheere chalao" was copied from the Christmas film. Do not post. A new story is being chosen.
 
 **Object:** The passenger seat and the car key. First picture: Neha hands over the key. Last picture: the key in her own hand.
 
