@@ -106,6 +106,15 @@ for a background, so it isn't used for this.
 - Dee Emm Mahindra (DEM-FST-2611-01, `gurpurab6.html`, 24 Nov 2026): full photo + portrait card. The first version (Kartarpur photo cut by a diagonal, Guru Ji as a cut-out on charcoal) was rejected: "this cutout style is not looking good". Now the photo of Gurdwara Darbar Sahib, Kartarpur (Shahzaib Damn Cruze, CC BY-SA 4.0, 3840 px thumb cropped to 4:5 with the gurdwara right of centre so its spire stays clear of the headline) fills the post; the Anton wish sits over the sky on the left; the Guru Nanak Dev Ji illustration is shown inside a gold-framed portrait card on its own warm sunburst background (not cut out on the photo; fit it so the palm with ੴ shows); red label naming the gurdwara and the teaching Sewa over the darkened marble; twin-peaks white logo 86 px; footer with the six locations and the phone. Rejected for this post: the Janamsakhi Sacha Sauda paintings (unclothed ascetics), a 19th-century painting of Guru Nanak with a tilak (may offend), and a langar photo (conflicting credit, identifiable people).
 - Car & Bike (CB-FST-2611-01, `gurpurab7.html`, 24 Nov 2026): black and gold. The Guru Nanak Dev Ji illustration gradient-mapped to a gold tone (`gn_gold.png`: luminance mapped black > bronze > gold > cream, 15% of the original colour kept) blending into the black on the right, Playfair italic gold wish on the left, the teaching Sach with Guru Nanak Dev Ji's words "Truth is high, but higher still is truthful living.", a night photo of Sri Harmandir Sahib (Sasha India, CC BY-SA 2.0) across the bottom with a dark `shade` so the place name and credit read over the reflections. car&bike logo 51 px (20% under 64). Caption in English, no emojis (Car & Bike style).
 
+## New Year 2027, one design per client: `newyear_m.html`, `newyear_hy.html` (1 Jan 2027)
+`render_newyear.js` renders both at 2160x2700, then `python save.py out_ny/ --ig`. Build folder: `newyear_prep.py` (makes
+sky.jpg, land.png, creta.png), Montserrat and Anton from @fontsource, `DEH_blue_hr.png`, and `DEM_ice_black.png` turned
+white as `DEM_ice_white.png`. Greetings only: no offer or sales line; logos 20% smaller than on other statics.
+- Dee Emm Mahindra (DEM-FST-2701-01): "2027" stands behind the ridge of Mahindra's own Thar photo, sky extended upwards and
+  the rock spire at the photo's edge removed. Photo (4500x7475, `thar.jpg`): https://auto.mahindra.com/dw/image/v2/BKRC_PRD/on/demandware.static/-/Sites-amc-Library/default/dw577ec006/THRN-W511/Key-highlights/Terrain-Modes-mob.jpg
+- Dee Emm Hyundai (DEH-FST-2701-01): a car odometer rolling from 2026 to 2027, official studio Creta with its own shadow
+  (hyundai.com 360 viewer, `starry-night`, frame 6, `creta_360.png`).
+
 ## Capital Hyundai house style v2 (`ch2.html`, 25 Nov 2026)
 
 Client feedback (via the user, 25 Nov 2026): the Capital posts looked "too AI"; the Google reviews did not look like
