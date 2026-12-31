@@ -2,24 +2,37 @@
 @font-face{font-family:Mont;font-weight:500;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2)}
 @font-face{font-family:Mont;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
 @font-face{font-family:Mont;font-weight:700;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2)}
-*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Mont;color:#002C5F;
- background:linear-gradient(#f6f7f8 0,#eceff2 900px,#dfe3e7 975px,#eceef1 1130px,#f4f5f6 1350px)}
-.logo{position:absolute;left:60px;top:56px;height:59px}
-.h{position:absolute;left:60px;top:168px}.h i{font:600 27px/1 Mont;color:#00AAD2;display:block;margin-bottom:16px}
-.h b{font:700 100px/1.02 Mont;letter-spacing:-3px}
-.odo{position:absolute;left:60px;top:360px;width:960px;height:318px;border-radius:30px;background:#0b0f15;padding:20px;display:flex;gap:12px}
-.d{position:relative;flex:1;border-radius:14px;overflow:hidden;background:#262e3a}
-.d u{position:absolute;left:0;right:0;text-align:center;text-decoration:none;font:700 268px/278px Mont;color:#f7f8f9;height:278px}
-.d.n{background:#00AAD2}.d.n u{color:#fff}
-.d:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.08) 24%,rgba(255,255,255,.07) 46%,rgba(0,0,0,.06) 74%,rgba(0,0,0,.55))}
-.d.n:after{background:linear-gradient(rgba(0,30,60,.5),rgba(0,30,60,0) 24%,rgba(255,255,255,.1) 46%,rgba(0,30,60,0) 74%,rgba(0,30,60,.42))}
-.t{position:absolute;left:60px;top:704px;font:600 34px/1.3 Mont}
-.car{position:absolute;left:165px;top:768px;width:780px}
-.f{position:absolute;left:60px;right:60px;bottom:44px;border-top:1.5px solid #b9c3ce;padding-top:20px;display:flex;justify-content:space-between;font:600 23px/1 Mont}
+@font-face{font-family:Mont;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;position:relative;overflow:hidden;background:#050a18;color:#fff;font-family:Mont}
+.l{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.pill{position:absolute;right:48px;top:50px;display:flex;align-items:center;gap:12px}.pill span{border:2px solid #fff;border-radius:30px;height:46px;padding:0 24px 0 18px;display:flex;align-items:center;gap:11px;font:600 21px/1 Mont}
+.shade{position:absolute;left:0;right:0;bottom:0}
+.logo{position:absolute;left:48px;top:44px;height:59px}
+.h{position:absolute;left:0;right:0;top:146px;text-align:center}.h b{display:block;font:700 92px/1.05 Mont;letter-spacing:-2.5px}.h i{display:block;margin-top:14px;font:500 32px/1.3 Mont;font-style:normal;color:#dff4fb}
+.car{position:absolute}
+.ft{position:absolute;left:48px;right:48px;bottom:40px;display:grid;grid-template-columns:1fr auto;row-gap:13px;align-items:end}
+.ft b{font:800 30px/1 Mont}.ft b+b{font-size:38px}.ft i{font:600 20px/1 Mont;font-style:normal;letter-spacing:.6px;color:#d5dfea}
 </style>
-<img class="logo" src="DEH_blue_hr.png">
-<div class="h"><i>1 January 2027</i><b>Happy New Year</b></div>
-<div class="odo"><div class="d"><u>2</u></div><div class="d"><u>0</u></div><div class="d"><u>2</u></div><div class="d n"><u style="top:-176px">6</u><u style="top:40px">7</u></div></div>
-<div class="t">Here’s to every new kilometre, together.</div>
-<img class="car" src="creta.png">
-<div class="f"><span>Sector 14 &nbsp;|&nbsp; Sector 18 &nbsp;|&nbsp; Sector 49 &nbsp;|&nbsp; Daulatabad</span><span>97736 47900</span></div>
+<img class="l" src="h_bg.jpg"><canvas class="l" id="sky"></canvas><canvas class="l" id="pool" style="mix-blend-mode:screen"></canvas>
+<div id="cars"></div>
+<div class="shade" style="height:250px;background:linear-gradient(transparent,rgba(3,8,20,.8) 55%,rgba(3,8,20,.96))"></div>
+<canvas class="l" id="glow" style="mix-blend-mode:screen"></canvas>
+<img class="logo" src="DEH_white_hr.png"><div class="pill"><svg width="24" height="30" viewBox="0 0 24 30"><path d="M12 0a12 12 0 0 1 12 12c0 7-7 10-12 18C7 22 0 19 0 12A12 12 0 0 1 12 0z" fill="#34A853"/><path d="M12 0a12 12 0 0 1 10 5.4L12 12z" fill="#4285F4"/><path d="M12 0v12L2 5.4A12 12 0 0 1 12 0z" fill="#EA4335"/><path d="M2 5.4 12 12 3 20A12 12 0 0 1 2 5.4z" fill="#FBBC04"/><circle cx="12" cy="12" r="4.4" fill="#fff"/></svg><span><svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="7" cy="7" r="5"/><path d="M11 11l5 5"/></svg>Dee Emm Hyundai</span></div>
+<div class="h"><b>Happy New Year</b><i>Here’s to every new kilometre, together.</i></div>
+<div class="ft"><b>DEE EMM HYUNDAI GURGAON</b><b>97736 47900</b><i>SECTOR 14 &nbsp;|&nbsp; SECTOR 18 &nbsp;|&nbsp; SECTOR 49 &nbsp;|&nbsp; DAULATABAD</i></div>
+<script src="newyear_fx.js"></script><script>
+// cars: s = css px per photo px, cx = centre, fy = y where the tyres stand; lamps in photo px
+const CARS=[{n:'bayon',s:.80,cx:203,fy:1108,tyre:398,lamps:[[402,214],[718,214]]},{n:'venue',s:.80,cx:877,fy:1108,tyre:405,lamps:[[424,276],[696,276]]},{n:'creta',s:.93,cx:540,fy:1146,tyre:398,lamps:[[384,190],[736,190]]}];
+let g=ctx2('glow'),p=ctx2('pool');
+for(const c of CARS){const l=c.cx-560*c.s,t=c.fy-c.tyre*c.s;const i=new Image();i.src='h_'+c.n+'.png';i.className='car';i.style.cssText=`left:${l}px;top:${t}px;width:${1120*c.s}px;filter:brightness(${c.n=='creta'?.9:.95}) contrast(1.05)`;document.getElementById('cars').append(i);
+ for(const [a,b] of c.lamps){lamp(g,l+a*c.s,t+b*c.s,c.n=='creta'?70:58,'214,236,255')}
+ p.save();p.translate(c.cx,c.fy+30);p.scale(1,.2);glow(p,0,0,480*c.s,'170,205,245',.26);p.restore()}
+let x=ctx2('sky');stars(x,170,560,9);
+// drone show: the number as evenly spaced lights
+const o=document.createElement('canvas');o.width=1080;o.height=420;const q=o.getContext('2d');q.font='800 372px Mont';q.textAlign='center';q.textBaseline='middle';q.letterSpacing='6px';
+document.fonts.load('800 372px Mont').then(()=>{q.fillText('2027',543,215);const d=q.getImageData(0,0,1080,420).data,r=rng(4),S=11.5;glow(x,540,545,470,'0,140,200',.34);
+ for(let a=0,row=0;a<420;a+=S*.866,row++)for(let b=(row%2)*S/2;b<1080;b+=S){if(d[(Math.round(a)*1080+Math.round(b))*4+3]<128)continue;const X=b+(r()-.5)*1.6,Y=a+330+(r()-.5)*1.6,k=.85+.15*r();glow(x,X,Y,10,'60,200,250',.8*k);x.fillStyle=`rgba(235,252,255,${k})`;x.beginPath();x.arc(X,Y,2.7,0,7);x.fill()}
+ for(let i=0;i<46;i++){const X=r()*1080,Y=680+r()*60*(1-Math.abs(X-540)/900);glow(x,X,Y,6,'120,215,250',.5);x.fillStyle='rgba(235,252,255,.8)';x.beginPath();x.arc(X,Y,1.2,0,7);x.fill()}
+ burst(x,88,296,76,'255,214,150',3,60);burst(x,994,298,80,'255,214,150',6,62);burst(x,205,706,40,'255,214,150',11,40);burst(x,742,700,36,'255,214,150',17,38);
+ document.body.dataset.ready=1});
+</script>

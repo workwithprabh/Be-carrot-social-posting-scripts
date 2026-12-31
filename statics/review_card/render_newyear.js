@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:2});
  fs.mkdirSync(path.join(__dirname,'out_ny'),{recursive:true});
  for(const [id,f] of [['DEM-FST-2701-01','newyear_m.html'],['DEH-FST-2701-01','newyear_hy.html']]){
-  await p.goto('file://'+path.join(__dirname,f),{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);
+  await p.goto('file://'+path.join(__dirname,f),{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);if(f.includes('_hy'))await p.waitForSelector('body[data-ready]');
   const bad=await p.evaluate(()=>[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src).concat([...document.fonts].filter(f=>f.status!='loaded').map(f=>f.family+f.weight)));
   await p.screenshot({path:path.join(__dirname,'out_ny',id+'.png')});console.log(id,bad.length?'MISSING '+bad:'ok');}
  await b.close();})();

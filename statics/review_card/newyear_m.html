@@ -1,15 +1,40 @@
 <!doctype html><meta charset="utf-8"><style>
-@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mont;font-weight:500;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2)}
 @font-face{font-family:Mont;font-weight:600;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
-*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;position:relative;overflow:hidden;background:#24476f}
-img.full{position:absolute;inset:0;width:1080px;height:1350px}
-.yr{position:absolute;left:0;right:0;top:128px;text-align:center;font:400 496px/1 Anton;color:#fff}
-.logo{position:absolute;left:54px;top:38px;height:86px}
-.shade{position:absolute;left:0;right:0;bottom:0;height:290px;background:linear-gradient(transparent,rgba(14,6,3,.5) 45%,rgba(14,6,3,.9))}
-.wish{position:absolute;left:54px;right:54px;bottom:34px;display:flex;align-items:center;gap:34px;color:#fff}
-.wish b{font:400 80px/1 Anton;background:#E31837;padding:10px 24px 14px;white-space:nowrap}
-.wish span{font:600 27px/1.36 Mont}
+@font-face{font-family:Mont;font-weight:700;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:Anton;src:url(node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1350px;position:relative;overflow:hidden;background:#050a18;color:#fff;font-family:Mont}
+.l{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.pill{position:absolute;right:48px;top:50px;display:flex;align-items:center;gap:12px}.pill span{border:2px solid #fff;border-radius:30px;height:46px;padding:0 24px 0 18px;display:flex;align-items:center;gap:11px;font:600 21px/1 Mont}
+.shade{position:absolute;left:0;right:0;bottom:0}
+.logo{position:absolute;left:48px;top:36px;height:86px}
+.h{position:absolute;left:0;right:0;top:152px;text-align:center}
+.h b{display:block;font:800 78px/1 Mont;letter-spacing:3px;background:linear-gradient(#fff 20%,#ffe3a0 60%,#f0b54a);-webkit-background-clip:text;color:transparent}
+.orn{width:470px;height:2px;margin:22px auto 18px;background:linear-gradient(90deg,transparent,#ffd889,transparent);position:relative}.orn:after{content:"";position:absolute;left:50%;top:-5px;width:11px;height:11px;margin-left:-6px;background:#ffd889;transform:rotate(45deg)}
+.h i{font:500 32px/1.3 Mont;font-style:normal;letter-spacing:.3px}
+.yr{position:absolute;left:0;right:0;top:350px;text-align:center;font:400 430px/1 Anton;letter-spacing:8px}
+.yr.g{color:#ffb63d;filter:blur(26px);opacity:.75}
+.yr.o{color:transparent;-webkit-text-stroke:9px #fff3cf;filter:drop-shadow(0 0 7px #ffb84a) drop-shadow(0 0 20px #ff9a1f)}
+.yr.f{background:linear-gradient(#fffdf2 16%,#ffe39a 34%,#d98c1c 52%,#ffe9ae 60%,#c87512 78%,#7d3f05 92%);-webkit-background-clip:text;color:transparent}
+.f1{position:absolute;left:48px;right:48px;bottom:42px;display:flex;justify-content:space-between;align-items:center;font:700 26px/1 Mont;letter-spacing:.8px}.f1 span:last-child{font:800 40px/1 Mont;letter-spacing:0}
+.mod{position:absolute;right:48px;bottom:112px;font:700 21px/1 Mont;letter-spacing:11px;margin-right:-11px}
 </style>
-<img class="full" src="sky.jpg"><div class="yr">2027</div><img class="full" src="land.png"><div class="shade"></div>
-<img class="logo" src="DEM_ice_white.png">
-<div class="wish"><b>HAPPY NEW YEAR</b><span>New roads are waiting.<br>May your family enjoy<br>every one of them.</span></div>
+<img class="l" src="m_sky.jpg"><canvas class="l" id="sky"></canvas>
+<div class="yr g">2027</div><div class="yr o">2027</div><div class="yr f">2027</div>
+<canvas class="l" id="front"></canvas>
+<img class="l" src="m_land.png" style="filter:contrast(1.06) saturate(1.06)">
+<div class="l" style="mix-blend-mode:soft-light;background:radial-gradient(760px 420px at 50% 52%,rgba(255,190,90,.5),transparent)"></div>
+<div class="shade" style="height:330px;background:linear-gradient(transparent,rgba(4,8,26,.72) 48%,rgba(4,8,26,.96))"></div>
+<canvas class="l" id="glow" style="mix-blend-mode:screen"></canvas>
+<img class="logo" src="DEM_ice_white.png"><div class="pill"><svg width="24" height="30" viewBox="0 0 24 30"><path d="M12 0a12 12 0 0 1 12 12c0 7-7 10-12 18C7 22 0 19 0 12A12 12 0 0 1 12 0z" fill="#34A853"/><path d="M12 0a12 12 0 0 1 10 5.4L12 12z" fill="#4285F4"/><path d="M12 0v12L2 5.4A12 12 0 0 1 12 0z" fill="#EA4335"/><path d="M2 5.4 12 12 3 20A12 12 0 0 1 2 5.4z" fill="#FBBC04"/><circle cx="12" cy="12" r="4.4" fill="#fff"/></svg><span><svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="7" cy="7" r="5"/><path d="M11 11l5 5"/></svg>Dee Emm Mahindra</span></div>
+<div class="h"><b>HAPPY NEW YEAR</b><div class="orn"></div><i>May every road light up for you.</i></div>
+<div class="mod">XUV 3XO ZNG</div>
+<div class="f1"><span>BOOK YOURS WITH DEE EMM MAHINDRA</span><span>95995 58379</span></div>
+<script src="newyear_fx.js"></script><script>
+let x=ctx2('sky');stars(x,240,700,7);
+trail(x,190,700,150,430,'255,205,130');trail(x,900,700,945,420,'255,205,130');
+burst(x,128,440,150,'255,190,92',3,96);burst(x,966,425,165,'255,120,96',5,104);burst(x,548,520,175,'255,214,140',8,110);burst(x,790,590,105,'150,190,255',13,70);burst(x,275,610,100,'255,130,150',21,66);
+x=ctx2('front');burst(x,60,590,84,'255,214,140',31,56);burst(x,1030,600,78,'255,214,140',37,52);
+x=ctx2('glow');lamp(x,478,922,120);lamp(x,152,905,92);
+</script>

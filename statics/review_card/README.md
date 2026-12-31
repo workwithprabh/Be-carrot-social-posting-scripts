@@ -107,13 +107,19 @@ for a background, so it isn't used for this.
 - Car & Bike (CB-FST-2611-01, `gurpurab7.html`, 24 Nov 2026): black and gold. The Guru Nanak Dev Ji illustration gradient-mapped to a gold tone (`gn_gold.png`: luminance mapped black > bronze > gold > cream, 15% of the original colour kept) blending into the black on the right, Playfair italic gold wish on the left, the teaching Sach with Guru Nanak Dev Ji's words "Truth is high, but higher still is truthful living.", a night photo of Sri Harmandir Sahib (Sasha India, CC BY-SA 2.0) across the bottom with a dark `shade` so the place name and credit read over the reflections. car&bike logo 51 px (20% under 64). Caption in English, no emojis (Car & Bike style).
 
 ## New Year 2027, one design per client: `newyear_m.html`, `newyear_hy.html` (1 Jan 2027)
-`render_newyear.js` renders both at 2160x2700, then `python save.py out_ny/ --ig`. Build folder: `newyear_prep.py` (makes
-sky.jpg, land.png, creta.png), Montserrat and Anton from @fontsource, `DEH_blue_hr.png`, and `DEM_ice_black.png` turned
-white as `DEM_ice_white.png`. Greetings only: no offer or sales line; logos 20% smaller than on other statics.
-- Dee Emm Mahindra (DEM-FST-2701-01): "2027" stands behind the ridge of Mahindra's own Thar photo, sky extended upwards and
-  the rock spire at the photo's edge removed. Photo (4500x7475, `thar.jpg`): https://auto.mahindra.com/dw/image/v2/BKRC_PRD/on/demandware.static/-/Sites-amc-Library/default/dw577ec006/THRN-W511/Key-highlights/Terrain-Modes-mob.jpg
-- Dee Emm Hyundai (DEH-FST-2701-01): a car odometer rolling from 2026 to 2027, official studio Creta with its own shadow
-  (hyundai.com 360 viewer, `starry-night`, frame 6, `creta_360.png`).
+**Rejected first version (user: "This is very plain"):** a flat 2027 over a desert Thar photo, and an odometer on a light
+studio. The user asked to follow what the brands and the clients' own pages post (December feed of Dee Emm Mahindra, @mahindra_auto,
+@mahindrathar): cinematic night scenes, headlights on, city lights, fireworks, a centred headline with a thin ornament
+line, the Google Maps search pill top right, "BOOK YOURS WITH ..." and the phone at the bottom.
+`node render_newyear.js` renders both at 2160x2700, then `python save.py out_ny/ --ig`. Build folder: Montserrat and Anton
+from @fontsource, `newyear_fx.js` (fireworks, stars, drone show, headlight glow, all drawn in code, no AI), the layers from
+`newyear_prep.py`, `DEM_ice_white.png` and `DEH_white_hr.png` (the repo's black and blue logos turned white).
+- Dee Emm Mahindra (DEM-FST-2701-01): Mahindra's own night photo of the red XUV 3XO ZNG above the city, new sky with
+  fireworks, a glowing gold 2027 behind the car. `xuv3xo.jpg`: https://auto.mahindra.com/dw/image/v2/BKRC_PRD/on/demandware.static/-/Sites-amc-Library/default/dwb588047f/X3XO/02-BACAP-3XO-1080x1794.webp
+- Dee Emm Hyundai (DEH-FST-2701-01): BAYON, Creta and Venue on Hyundai's own night plaza, a drone show writes 2027.
+  `plaza.jpg`: https://www.hyundai.com/content/dam/hyundai/in/en/data/find-a-car/venue/night_bg.jpg
+  Cars: 360 viewer frame 8 (path in the Gurpurab notes): `bayon` fiery-red, `Creta` atlas-white, `Venue` mystic-sapphire,
+  saved as `car_<name>.png`. The plaza is made for these cut-outs: use it for other night line-ups too.
 
 ## Capital Hyundai house style v2 (`ch2.html`, 25 Nov 2026)
 
